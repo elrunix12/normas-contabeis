@@ -1,0 +1,32 @@
+{
+  "nbc-tg-15": {
+    "titulo": "Combinação de Negócios",
+    "arquivo_original": "NBCTG15(R4).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG15(R4).doc",
+    "revisao": "R4",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-16": {
+    "titulo": "Estoques",
+    "arquivo_original": "NBCTG16(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG16(R2).doc",
+    "revisao": "R1",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-25": {
+    "titulo": "Provisões, Passivos Contingentes e Ativos Contingentes",
+    "arquivo_original": "NBCTG25(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG25(R2).doc",
+    "revisao": "R2",
+    "data_publicacao": "2017-11-24",
+    "status": "convertida"
+  },
+  "nbc-tg-06": {
+    "titulo": "Operações de Arrendamento Mercantil",
+    "url_fonte": "",
+    "revisao": "",
+    "status": "pendente"
+  }
+}

@@ -1,0 +1,54 @@
+# Override da NBC TG 25 (R2)
+# Aplicado em ordem. Cada regra é uma regex sobre o HTML bruto.
+
+rules:
+  # Remove a linha de lixo que aparece no topo de cada página
+  - name: "remove cabeçalho fantasma"
+    find: "^[¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿À-ÿ\\s]{40,}$"
+    replace: ""
+    flags: [multiline]
+
+  # Colapsa linhas em branco triplicadas (Pandoc costuma gerar)
+  - name: "normaliza linhas em branco"
+    find: "\\n{3,}"
+    replace: "\n\n"
+    flags: [multiline]
+
+  # Restaura a árvore de decisão (Apêndice B) com SVG manual
+  - name: "restaura árvore de decisão (Apêndice B)"
+    find: |
+      <p>Início</p>.*?<p>Não fazer nada</p>
+    replace: |
+      <figure class="fluxograma">
+        <img src="media/arvore-decisao.svg" alt="Fluxograma de decisão do Apêndice B. Começa em 'Início', segue para 'Obrigação presente como resultado de evento que gera obrigação'. Se sim, verifica saída provável; se sim, verifica estimativa confiável; se sim, reconhecer. Se saída não provável, verifica se obrigação é possível; se remota, não fazer nada; caso contrário, divulgar passivo contingente.">
+        <figcaption>Árvore de decisão — Apêndice B</figcaption>
+      </figure>
+    flags: [dotall]
+
+# Âncoras para entradas do sumário que NÃO têm número de item
+ancoras:
+  - id: "objetivo"
+    antes_de: "Objetivo"
+    tag: "h2"
+
+  - id: "apendice-a"
+    antes_de: "Apêndice A"
+
+  - id: "apendice-b"
+    antes_de: "Árvore de decisão"
+
+  - id: "apendice-c"
+    antes_de: "Exemplos: reconhecimento"
+
+  - id: "apendice-d"
+    antes_de: "Exemplos: divulgação"
+
+# Mapeamento das entradas do sumário sem número
+# (match por substring, case-insensitive)
+sumario:
+  ids_manuais:
+    "OBJETIVO": "objetivo"
+    "APÊNDICE A": "apendice-a"
+    "Apêndice B": "apendice-b"
+    "Apêndice C": "apendice-c"
+    "Apêndice D": "apendice-d"

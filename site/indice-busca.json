@@ -1,0 +1,987 @@
+[
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-1",
+    "texto": "1. O objetivo desta Norma é aprimorar a relevância, a confiabilidade\ne a comparabilidade das informações que a entidade fornece em suas\ndemonstrações contábeis acerca de combinação de negócios e sobre seus\nefeitos. Para esse fim, esta Norma estabelece princípios e exigências da\nforma como o adquirente:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-2",
+    "texto": "2. Esta Norma é aplicável às operações ou a outros eventos que\natendam à definição de combinação de negócios. Esta Norma não se\naplica:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-3",
+    "texto": "3. A entidade deve determinar se uma operação, ou outro evento, é uma\ncombinação de negócios pela aplicação da definição utilizada nesta\nNorma, a qual exige que os ativos adquiridos e os passivos assumidos\nconstituam um negócio. Se os ativos adquiridos não constituem um\nnegócio, a entidade deve contabilizar a operação ou o evento como\naquisição de ativos. Os itens B5 a B12D fornecem orientações sobre a\nidentificação da combinação de negócios e a definição de negócio.\n(Alterado pela Revisão NBC 0…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-4",
+    "texto": "4. A entidade deve contabilizar cada combinação de negócios pela\naplicação do método de aquisição."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-5",
+    "texto": "5. A aplicação do método de aquisição exige:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-6",
+    "texto": "6. Para cada combinação de negócios, uma das entidades envolvidas na\ncombinação deve ser identificada como o adquirente."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-7",
+    "texto": "7. As orientações da NBC TG 36 devem ser utilizadas para identificar\no adquirente, que é a entidade que obtém o controle da adquirida. Quando\nocorrer uma combinação de negócios e essas orientações da NBC TG 36 não\nindicarem claramente qual das entidades da combinação é o adquirente, os\nfatores indicados nos itens B14 a B18 devem ser considerados nessa\ndeterminação."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-8",
+    "texto": "8. O adquirente deve identificar a data de aquisição, que é a data em\nque o controle da adquirida é obtido."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-9",
+    "texto": "9. A data em que o adquirente obtém o controle da adquirida\ngeralmente é a data em que o adquirente legalmente transfere a\ncontraprestação pelo controle da adquirida, adquire os ativos e assume\nos passivos da adquirida – a data de fechamento do negócio. Contudo, o\nadquirente pode obter o controle em data anterior ou posterior à data de\nfechamento. Por exemplo, a data de aquisição antecede a data de\nfechamento se o contrato escrito determinar que o adquirente venha a\nobter o controle da adquirida…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-10",
+    "texto": "10. A partir da data de aquisição, o adquirente deve reconhecer,\nseparadamente do ágio por expectativa de rentabilidade futura\n( goodwill ), os ativos identificáveis adquiridos, os passivos\nassumidos e quaisquer participações de não controladores na adquirida. O\nreconhecimento de ativos identificáveis adquiridos e de passivos\nassumidos está sujeito às condições especificadas nos itens 11 e 12 ."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-11",
+    "texto": "11. Para se qualificarem para reconhecimento, como parte da aplicação\ndo método de aquisição, os ativos identificáveis adquiridos e os\npassivos assumidos devem atender, na data da aquisição, às definições de\nativo e de passivo dispostas na NBC TG ESTRUTURA CONCEITUAL – Estrutura\nConceitual para Relatório Financeiro. Por exemplo, os custos que o\nadquirente espera, porém não está obrigado a incorrer no futuro, para\nefetivar um plano para encerrar uma atividade da adquirida, ou os custos\npara realo…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-12",
+    "texto": "12. Adicionalmente, para fins de reconhecimento, como parte da\naplicação do método de aquisição, os ativos identificáveis adquiridos e\nos passivos assumidos devem fazer parte do que o adquirente e a\nadquirida (ou seus ex-proprietários) trocam na operação de combinação de\nnegócios, em vez de serem resultado de operações separadas. O adquirente\ndeve aplicar as orientações dos itens 51 a 53 para determinar quais\nativos adquiridos e passivos assumidos fazem parte da operação de troca\npara obtenção d…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-13",
+    "texto": "13. A aplicação do princípio e as condições de reconhecimento pelo\nadquirente podem resultar no reconhecimento de alguns ativos e passivos\nque não tenham sido anteriormente reconhecidos como tais nas\ndemonstrações contábeis da adquirida. Por exemplo, o adquirente deve\nreconhecer os ativos intangíveis identificáveis adquiridos, como uma\nmarca ou uma patente ou um relacionamento com clientes, os quais não\nforam reconhecidos como ativos nas demonstrações contábeis da adquirida\npor terem sido desenv…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-14",
+    "texto": "14. Os itens B31 a B40 fornecem orientações para o reconhecimento de\nativos intangíveis. Os itens 22 a 28B especificam os tipos de ativos\nidentificáveis e os passivos assumidos, os quais incluem itens para os\nquais esta norma prevê limitadas exceções ao princípio e às condições de\nreconhecimento. (Alterado pela Revisão NBC 01)"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-15",
+    "texto": "15. Na data da aquisição, o adquirente deve classificar ou designar\nos ativos identificáveis adquiridos e os passivos assumidos da forma\nnecessária para aplicar subsequentemente outras normas, interpretações e\ncomunicados técnicos do CFC. O adquirente deve fazer essas\nclassificações ou designações com base nos termos contratuais, nas\ncondições econômicas, nas políticas contábeis ou operacionais e em\noutras condições pertinentes que existiam na data da aquisição."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-16",
+    "texto": "16. Em algumas situações, as normas, as interpretações e os\ncomunicados do CFC podem exigir tratamentos contábeis diferenciados,\ndependendo da forma como a entidade classifica ou faz a designação de\ndeterminado ativo ou passivo. Exemplos de classificação ou designação\nque o adquirente deve fazer com base nas condições pertinentes,\nexistentes à data da aquisição, incluem, porém não se limitam a:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-17",
+    "texto": "17. Esta norma prevê duas exceções ao princípio do item 15:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-18",
+    "texto": "18. O adquirente deve mensurar os ativos identificáveis adquiridos e\nos passivos assumidos pelos respectivos valores justos da data da\naquisição."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-19",
+    "texto": "19. Em cada combinação de negócios, o adquirente deve mensurar, na\ndata da aquisição, os componentes da participação de não controladores\nna adquirida que representem nessa data efetivamente instrumentos\npatrimoniais e confiram a seus detentores uma participação proporcional\nnos ativos líquidos da adquirida em caso de sua liquidação, por um dos\nseguintes critérios:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-20",
+    "texto": "20. Os itens 24 a 31 especificam os tipos de ativos identificáveis e\npassivos assumidos que incluem itens para os quais esta Norma prevê\nlimitadas exceções ao princípio de mensuração. (Alterado pela NBC TG 15\n(R1))"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-21",
+    "texto": "21. Esta Norma prevê limitadas exceções aos princípios de\nreconhecimento e de mensuração. Os itens 22 a 31 determinam os itens\nespecíficos para os quais são previstas exceções e também a natureza\ndessas exceções. O adquirente deve contabilizar esses itens pela\naplicação das exigências dispostas nos itens 22 a 31 , o que vai resultar\nem alguns itens sendo:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-22",
+    "texto": "22. A NBC TG 25 – Provisões, Passivos Contingentes e Ativos\nContingentes define “passivo contingente” como:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-23",
+    "texto": "23. As exigências da NBC TG 25 não se aplicam na determinação de\nquais passivos contingentes devem ser reconhecidos na data da aquisição.\nEm vez disso, o adquirente deve reconhecer, na data da aquisição, um\npassivo contingente assumido em combinação de negócios se ele for uma\nobrigação presente que surge de eventos passados e se o seu valor justo\npuder ser mensurado com confiabilidade. Portanto, de forma contrária à NBC TG 25 , o adquirente deve reconhecer, na data da aquisição, um\npassivo conti…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-24",
+    "texto": "24. O adquirente deve reconhecer e mensurar ativos e passivos fiscais\ndiferidos, advindos dos ativos adquiridos e dos passivos assumidos em\numa combinação de negócios, de acordo com a NBC TG 32 – Tributos sobre o\nLucro."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-25",
+    "texto": "25. O adquirente deve contabilizar os potenciais efeitos fiscais de\ndiferenças temporárias e de prejuízos fiscais (ou bases negativas de\ncontribuição social sobre o lucro líquido) da adquirida existentes na\ndata da aquisição ou originados da aquisição, de acordo com a NBC TG\n32."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-26",
+    "texto": "26. O adquirente deve reconhecer e mensurar um passivo (ou ativo, se\nhouver) relacionado aos contratos da adquirida relativos a benefícios a\nempregados, conforme a NBC TG 33 – Benefícios a Empregados."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-27",
+    "texto": "27. Em combinação de negócios, o vendedor pode ser contratualmente\nobrigado a indenizar o adquirente pelo resultado de uma incerteza ou\ncontingência relativa a todo ou parte de ativo ou passivo específico.\nPor exemplo, o vendedor pode indenizar o adquirente contra perdas que\nfiquem acima de um determinado valor ou relativas a um passivo\ndecorrente de contingência específica; em outras palavras, a vendedora\ngarante que a obrigação da adquirente não excede determinado valor. Como\nresultado, o adqu…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-28",
+    "texto": "28. Em algumas circunstâncias, a indenização pode estar relacionada a\nativo ou passivo abrangidos pela exceção aos princípios de\nreconhecimento e mensuração. Por exemplo, uma indenização pode decorrer\nde passivo contingente não reconhecido na data da aquisição por não ter\nsido possível mensurar o seu valor justo com confiabilidade nessa data.\nAlternativamente, um ativo de indenização pode decorrer de ativo ou\npassivo não mensurado ao valor justo na data da aquisição, como por\nexemplo, os proveni…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-29",
+    "texto": "29. O adquirente deve mensurar o valor de direito readquirido,\nreconhecido como ativo intangível, com base no prazo contratual\nremanescente do contrato que lhe deu origem, independentemente de os\nparticipantes do mercado considerarem a potencial renovação do contrato\nna mensuração do valor justo desse ativo intangível. Os itens B35 e B36\nfornecem orientações para aplicação dessa exigência. (Alterado pela NBC\nTG 15 (R1))"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-30",
+    "texto": "30. O adquirente deve mensurar um passivo ou um instrumento\npatrimonial relacionado a plano de benefício com pagamento baseado em\nações da adquirida ou à substituição de plano de benefício com pagamento\nbaseado em ações da adquirida por plano de benefício com pagamento\nbaseado em ações da adquirente de acordo com o método previsto na NBC TG\n10 – Pagamento Baseado em Ações na data da aquisição (essa Norma faz\nreferência ao resultado da aplicação desse método como a “mensuração\nbaseada no mercado”…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-31",
+    "texto": "31. O adquirente deve mensurar um ativo não circulante da adquirida\n(ou um grupo destinado à venda) que estiver classificado como mantido\npara venda na data da aquisição de acordo com a NBC TG 31 – Ativo Não\nCirculante Mantido para Venda e Operação Descontinuada, pelo seu valor\njusto menos as despesas de venda, conforme previsto nos itens 15 a 18 da\ncitada Norma."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-32",
+    "texto": "32. O adquirente deve reconhecer o ágio por expectativa de\nrentabilidade futura ( goodwill ), na data da aquisição,\nmensurado pelo montante que (a) exceder (b) abaixo:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-33",
+    "texto": "33. Em combinação de negócios em que o adquirente e a adquirida (ou\nseus ex-proprietários) trocam somente participações societárias, o valor\njusto, na data da aquisição, da participação na adquirida pode ser\nmensurado com maior confiabilidade que o valor justo da participação\nsocietária no adquirente. Se for esse o caso, o adquirente deve\ndeterminar o valor do ágio por expectativa de rentabilidade futura\n( goodwill ) utilizando o valor justo, na data da aquisição, da\nparticipação societária na a…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-34",
+    "texto": "34. Ocasionalmente, um adquirente pode realizar uma compra vantajosa,\nassim entendida como sendo uma combinação de negócios cujo valor\ndeterminado pelo item 32(b) é maior que a soma dos valores especificados\nno item 32(a). Caso esse excesso de valor permaneça após a aplicação das\nexigências contidas no item 36, o adquirente deve reconhecer o ganho\nresultante, na demonstração de resultado do exercício, na data da\naquisição. O ganho deve ser atribuído ao adquirente."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-35",
+    "texto": "35. Uma compra vantajosa pode acontecer, por exemplo, em combinação\nde negócios que resulte de uma venda forçada, na qual o vendedor é\ncompelido a agir dessa forma. Contudo, as exceções de reconhecimento e\nmensuração para determinados itens, como disposto nos itens 22 a 31 ,\ntambém podem resultar no reconhecimento de ganho (ou mudar o valor do\nganho reconhecido) em compra vantajosa."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-36",
+    "texto": "36. Antes de reconhecer o ganho decorrente de compra vantajosa, o\nadquirente deve promover uma revisão para se certificar de que todos os\nativos adquiridos e todos os passivos assumidos foram corretamente\nidentificados e, portanto, reconhecer quaisquer ativos ou passivos\nadicionais identificados na revisão. O adquirente também deve rever os\nprocedimentos utilizados para mensurar os valores a serem reconhecidos\nna data da aquisição, como exigido por esta Norma, para todos os itens\nabaixo:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-37",
+    "texto": "37. A contraprestação transferida em troca do controle da adquirida\nem combinação de negócios deve ser mensurada pelo seu valor justo, o\nqual deve ser calculado pela soma dos valores justos na data da\naquisição: a) dos ativos transferidos pelo adquirente; b) dos passivos\nincorridos pelo adquirente junto aos ex-proprietários da adquirida; e c)\ndas participações societárias emitidas pelo adquirente. (Contudo,\nqualquer parcela de plano de benefício com pagamento baseado em ações do\nadquirente troca…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-38",
+    "texto": "38. A contraprestação transferida pode incluir itens do ativo ou\npassivo do adquirente cujos valores contábeis sejam diferentes de seus\nvalores justos na data da aquisição (por exemplo, ativo não monetário ou\num negócio do adquirente). Nesse caso, o adquirente deve remensurar, na\ndata da aquisição, os ativos ou os passivos transferidos pelos\nrespectivos valores justos e reconhecer o ganho ou a perda resultante,\nse houver, na demonstração do resultado. Contudo, quando os ativos e os\npassivos tran…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-39",
+    "texto": "39. A contraprestação que o adquirente transfere em troca do controle\nsobre a adquirida deve incluir qualquer ativo ou passivo resultante de\nacordo com uma contraprestação contingente ( ver item 37 ). O adquirente\ndeve reconhecer a contraprestação contingente pelo seu valor justo na\ndata da aquisição como parte da contraprestação transferida em troca do\ncontrole da adquirida."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-40",
+    "texto": "40. O adquirente deve classificar a obrigação de pagar uma\ncontraprestação contingente que satisfaça a definição de instrumento\nfinanceiro como passivo financeiro ou como componente do patrimônio\nlíquido, com base nas definições de instrumento patrimonial e passivo\nfinanceiro, constantes do item 11 da NBC TG 39 – Instrumentos\nFinanceiros: Apresentação. O adquirente deve classificar uma\ncontraprestação contingente como ativo quando o acordo conferir ao\nadquirente o direito de reaver parte da cont…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-41",
+    "texto": "41. O adquirente pode obter o controle de uma adquirida na qual ele\nmantinha uma participação de capital imediatamente antes da data da\naquisição. Por exemplo, em 31 de dezembro de 20X1, a entidade “A” possui\n35% de participação no capital (votante e total) da entidade “B”, sem\ncontrolá-la. Nessa data, a entidade “A” compra mais 40% de participação\nde capital (votante e total) na entidade “B”, obtendo o controle sobre\nela. Esta Norma denomina essa operação como combinação de negócios\nrealizada e…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-42",
+    "texto": "42. Em combinação de negócios realizada em estágios, o adquirente\ndeve mensurar novamente sua participação anterior na adquirida pelo\nvalor justo na data da aquisição e deve reconhecer no resultado do\nperíodo o ganho ou a perda resultante, se houver, ou em outros\nresultantes abrangentes, conforme apropriado. Em períodos contábeis\nanteriores, o adquirente pode ter reconhecido ajustes no valor contábil\nde sua participação anterior na adquirida, cuja contrapartida tenha sido\ncontabilizada como outr…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-43",
+    "texto": "43. O adquirente pode obter o controle de uma adquirida sem efetuar a\ntransferência de contraprestação. O método de aquisição para\ncontabilizar uma combinação de negócios também se aplica a esse tipo de\ncombinação. Tais circunstâncias incluem:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-44",
+    "texto": "44. Em combinação alcançada por meio de acordo puramente contratual,\no adquirente deve atribuir aos proprietários da adquirida o valor dos\nativos líquidos da adquirida reconhecidos conforme esta Norma. Em outras\npalavras, a participação societária na adquirida mantida por outras\npartes que não o adquirente constitui a participação de não\ncontroladores na adquirida, a ser apresentada nas demonstrações\ncontábeis do adquirente pós-combinação, mesmo que 100% da participação\nde capital na adquirida s…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-45",
+    "texto": "45. Quando a contabilização inicial de uma combinação de negócios\nestiver incompleta ao término do período de reporte em que a combinação\nocorrer, o adquirente deve, em suas demonstrações contábeis, reportar os\nvalores provisórios para os itens cuja contabilização estiver\nincompleta. Durante o período de mensuração, o adquirente deve ajustar\nretrospectivamente os valores provisórios reconhecidos na data da\naquisição para refletir qualquer nova informação obtida relativa a fatos\ne circunstâncias …"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-46",
+    "texto": "46. O período de mensuração é o período que se segue à data da\naquisição, durante o qual o adquirente pode ajustar os valores\nprovisórios reconhecidos para uma combinação de negócios. O período de\nmensuração fornece um tempo razoável para que o adquirente obtenha as\ninformações necessárias para identificar e mensurar, na data da\naquisição, e de acordo com esta Norma, os seguintes itens:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-47",
+    "texto": "47. O adquirente deve considerar todos os fatores pertinentes para\ndeterminar se a informação obtida após a data de aquisição teria\nresultado em ajuste nos valores provisórios reconhecidos ou se essa\ninformação é proveniente de eventos que ocorreram após a data da\naquisição. Fatores pertinentes incluem a data em que a informação\nadicional é obtida, bem como se o adquirente consegue identificar uma\nrazão para a alteração dos valores provisórios. É mais provável que uma\ninformação obtida logo após…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-48",
+    "texto": "48. O adquirente deve reconhecer aumento (ou redução) nos valores\nprovisórios reconhecidos para um ativo identificável (ou passivo\nassumido) por meio de aumento (ou redução) no ágio por expectativa de\nrentabilidade futura ( goodwill ). Contudo, por vezes, uma nova\ninformação obtida durante o período de mensuração pode resultar em\najuste nos valores provisórios de mais de um ativo ou de um passivo. Por\nexemplo, o adquirente pode ter assumido um passivo em função do\npagamento de perdas e danos rel…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-49",
+    "texto": "49. Durante o período de mensuração, o adquirente deve reconhecer os\najustes nos valores provisórios como se a contabilização da combinação\nde negócios tivesse sido completada na data da aquisição. Portanto, o\nadquirente deve revisar e ajustar a informação comparativa para períodos\nanteriores ao apresentado em suas demonstrações contábeis, sempre que\nnecessário, incluindo mudança na depreciação, na amortização ou em\nqualquer outro efeito reconhecido na demonstração de resultado, ao\ncompletar a c…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-50",
+    "texto": "50. Após o encerramento do período de mensuração, o adquirente deve\nrevisar os registros contábeis da combinação de negócios somente para\ncorrigir erros, em conformidade com o disposto na NBC TG 23 – Políticas\nContábeis, Mudança de Estimativa e Retificação de Erro."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-51",
+    "texto": "51. Adquirente e adquirida podem ter relacionamento ou acordo\ncontratual prévio antes do início das negociações para a combinação de\nnegócios, ou ainda podem fazer acordos, durante as negociações, que são\ndistintos da combinação de negócios. Em qualquer dessas situações, o\nadquirente deve identificar todos os valores que não fazem parte do que\nadquirente e adquirida (ou seus ex-proprietários) trocaram para efetivar\na combinação de negócios, ou seja, valores que não fazem parte da troca\npara obte…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-52",
+    "texto": "52. Uma operação realizada pelo adquirente ou em seu nome, ou ainda\numa operação realizada primordialmente em benefício do adquirente ou da\nentidade combinada, e não em benefício da adquirida (ou de seus\nex-proprietários) antes da combinação, provavelmente é uma operação\nseparada. Os itens abaixo são exemplos de operações separadas que não\ndevem ser incluídas na aplicação do método de aquisição:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-53",
+    "texto": "53. Os custos diretamente relacionados à aquisição são custos que o\nadquirente incorre para efetivar a combinação de negócios. Esses custos\nincluem honorários de profissionais e consultores, tais como advogados,\ncontadores, peritos, avaliadores; custos administrativos gerais,\ninclusive custos decorrentes da manutenção de departamento de\naquisições; e custos de registro e emissão de títulos de dívida e de\ntítulos patrimoniais. O adquirente deve contabilizar os custos\ndiretamente relacionados à aq…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-54",
+    "texto": "54. Em geral, o adquirente deve mensurar e contabilizar,\nsubsequentemente, os ativos adquiridos, os passivos assumidos ou\nincorridos e os instrumentos patrimoniais emitidos em combinação de\nnegócios conforme outras normas, interpretações e comunicados técnicos\ndo CFC pertinentes, dependendo de suas respectivas naturezas. Contudo,\nesta Norma fornece orientações sobre mensuração e contabilização\nsubsequentes para os seguintes ativos adquiridos, passivos assumidos ou\nincorridos e instrumentos patri…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-55",
+    "texto": "55. O direito readquirido reconhecido como ativo intangível deve ser\namortizado pelo prazo remanescente do contrato pelo qual o direito tiver\nsido outorgado. O adquirente que, subsequentemente, vender o direito\nreadquirido para terceiro deve incluir o valor contábil líquido do ativo\nintangível na determinação do ganho ou da perda decorrente da alienação\ndo mesmo."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-56",
+    "texto": "56. Após o reconhecimento inicial e até que o passivo seja liquidado,\ncancelado ou extinto, o adquirente deve mensurar qualquer passivo\ncontingente reconhecido em combinação de negócios pelo maior valor\nentre:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-57",
+    "texto": "57. Ao final de cada exercício social subsequente, o adquirente deve\nmensurar qualquer ativo de indenização reconhecido na data da aquisição\nnas mesmas bases do ativo ou do passivo indenizável, sujeito a qualquer\nlimite contratual sobre o seu valor e, para o caso de um ativo por\nindenização não mensurado subsequentemente pelo valor justo, sujeito à\navaliação da administração acerca de seu valor recuperável. O adquirente\ndeve baixar o ativo por indenização somente se o ativo for realizado,\npelo r…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-58",
+    "texto": "58. Algumas alterações no valor justo da contraprestação contingente,\nque o adquirente venha a reconhecer após a data da aquisição, podem ser\nresultantes de informações adicionais que o adquirente obtém após a data\nda aquisição sobre fatos e circunstâncias já existentes nessa data.\nEssas alterações são ajustes do período de mensuração, conforme disposto nos itens 45 a 49 . Todavia, alterações decorrentes de eventos ocorridos\napós a data de aquisição, tais como o cumprimento de meta de lucros; o\n…"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-59",
+    "texto": "59. O adquirente deve divulgar informações que permitam aos usuários\ndas demonstrações contábeis avaliarem a natureza e os efeitos\nfinanceiros de combinação de negócios que ocorra:"
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-60",
+    "texto": "60. Para cumprir os objetivos do item 59, o adquirente deve divulgar\nas informações especificadas nos itens B64 a B66."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-61",
+    "texto": "61. O adquirente deve divulgar as informações que permitam aos\nusuários das demonstrações contábeis avaliar os efeitos financeiros dos\najustes reconhecidos no período de reporte corrente pertinentes às\ncombinações de negócios que ocorreram no período corrente ou em períodos\nanteriores."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-62",
+    "texto": "62. Para cumprir os objetivos do item 61, o adquirente deve divulgar\nas informações especificadas no item B67."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-63",
+    "texto": "63. Se as divulgações exigidas por este e outras normas,\ninterpretações e comunicados técnicos do CFC não forem suficientes para\ncumprir os objetivos estabelecidos nos itens 59 e 61 , o adquirente deve\ndivulgar toda e qualquer informação adicional necessária para que esses\nobjetivos sejam cumpridos."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-64",
+    "texto": "64. Esta Norma deve ser aplicada prospectivamente para as combinações\nde negócios a partir da data indicada pelo órgão regulador que\naprová-lo."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-65",
+    "texto": "65. Os ativos e os passivos que surgirem de combinações de negócios,\ncujas datas de aquisição sejam anteriores à aplicação desta Norma, não\ndevem ser ajustados por conta de sua aplicação."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-66",
+    "texto": "66. A entidade, como a entidade de mútuo, que não tiver aplicado esta\nNorma e tiver contabilizado uma ou mais combinações de negócios pelo\nmétodo de aquisição deve aplicar as disposições transitórias previstas\nnos itens B68 e B69."
+  },
+  {
+    "norma": "nbc-tg-15",
+    "anchor": "#item-67",
+    "texto": "67. Para combinações de negócios cuja data de aquisição seja anterior\nà data de início de vigência desta Norma, o adquirente deve cumprir\nprospectivamente as exigências que constam do item 68 da NBC TG 32. Isso\nsignifica que o adquirente não deve ajustar a contabilização de\ncombinações de negócios anteriores por conta de alterações anteriormente\nreconhecidas nos ativos fiscais diferidos registrados. Contudo, a partir\nda data em que esta Norma for aplicada, o adquirente deve reconhecer\ncomo ajust…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-1",
+    "texto": "1. O objetivo desta Norma é estabelecer o tratamento contábil para os\nestoques. A questão fundamental na contabilização dos estoques é quanto\nao valor do custo a ser reconhecido como ativo e mantido nos registros\naté que as respectivas receitas sejam reconhecidas. Esta Norma\nproporciona orientação sobre a determinação do valor de custo dos\nestoques e sobre o seu subsequente reconhecimento como despesa em\nresultado, incluindo qualquer redução ao valor realizável líquido.\nTambém proporciona orient…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-2",
+    "texto": "2. Esta norma aplica-se a todos os estoques, com exceção dos\nseguintes:"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-3",
+    "texto": "3. Esta norma não se aplica também à mensuração dos estoques mantidos\npor:"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-4",
+    "texto": "4. Os estoques referidos no item 3(a) devem ser mensurados pelo valor\nrealizável líquido em determinadas fases de produção. Isso ocorre, por\nexemplo, quando as culturas agrícolas tenham sido colhidas ou os\nminerais tenham sido extraídos e a venda esteja assegurada pelos termos\nde um contrato futuro ou por garantia governamental ou quando exista um\nmercado ativo e haja um risco baixo de fracasso de venda. Esses estoques\ndevem ser excluídos apenas dos requisitos de mensuração desta Norma."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-5",
+    "texto": "5. Os operadores ( broker-traders) de commodities são aqueles que compram ou vendem commodities para outros ou\npor sua própria conta. Os estoques referidos no item 3(b) são\nessencialmente adquiridos com a finalidade de venda no futuro próximo e\nde gerar lucro com base nas variações dos preços ou na margem dos\noperadores. Quando esses estoques são mensurados pelo valor justo menos\nos custos de venda, eles são excluídos apenas dos requisitos de\nmensuração desta Norma."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-6",
+    "texto": "6. Os seguintes termos são usados nesta Norma, com os significados\nespecificados:"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-7",
+    "texto": "7. O valor realizável líquido refere-se à quantia líquida que a\nentidade espera realizar com a venda do estoque no curso normal dos\nnegócios. O valor justo reflete o preço pelo qual uma transação ordenada\npara a venda do mesmo estoque no mercado principal (ou mais vantajoso)\npara esse estoque ocorreria entre participantes do mercado na data de\nmensuração. O primeiro é um valor específico para a entidade, ao passo\nque o segundo já não é. Por isso, o valor realizável líquido dos\nestoques pode não …"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-8",
+    "texto": "8. Os estoques compreendem bens adquiridos e destinados à venda,\nincluindo, por exemplo, mercadorias compradas por varejista para revenda\nou terrenos e outros imóveis para revenda. Os estoques também\ncompreendem produtos acabados e produtos em processo de produção pela\nentidade e incluem matérias-primas e materiais, aguardando utilização no\nprocesso de produção, tais como: componentes, embalagens e material de\nconsumo. Os custos incorridos para cumprir o contrato com o cliente, que\nnão resultam …"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-9",
+    "texto": "9. Os estoques objeto desta Norma devem ser mensurados pelo valor de\ncusto ou pelo valor realizável líquido, dos dois o menor."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-10",
+    "texto": "10. O valor de custo do estoque deve incluir todos os custos de\naquisição e de transformação, bem como outros custos incorridos para\ntrazer os estoques à sua condição e localização atuais."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-11",
+    "texto": "11. O custo de aquisição dos estoques compreende o preço de compra,\nos impostos de importação e outros tributos (exceto os recuperáveis\nperante o fisco), bem como os custos de transporte, seguro, manuseio e\noutros diretamente atribuíveis à aquisição de produtos acabados,\nmateriais e serviços. Descontos comerciais, abatimentos e outros itens\nsemelhantes devem ser deduzidos na determinação do custo de aquisição.\n(Redação dada pela Resolução CFC nº. 1.273/10)"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-12",
+    "texto": "12. Os custos de transformação de estoques incluem os custos\ndiretamente relacionados com as unidades produzidas ou com as linhas de\nprodução, como pode ser o caso da mão de obra direta. Também incluem a\nalocação sistemática de custos indiretos de produção, fixos e variáveis,\nque sejam incorridos para transformar os materiais em produtos acabados.\nOs custos indiretos de produção fixos são aqueles que permanecem\nrelativamente constantes independentemente do volume de produção, tais\ncomo a depreci…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-13",
+    "texto": "13. A alocação de custos fixos indiretos de fabricação às unidades\nproduzidas deve ser baseada na capacidade normal de produção. A\ncapacidade normal é a produção média que se espera atingir ao longo de\nvários períodos em circunstâncias normais; com isso, leva-se em\nconsideração, para a determinação dessa capacidade normal, a parcela da\ncapacidade total não-utilizada por causa de manutenção preventiva, de\nférias coletivas e de outros eventos semelhantes considerados normais\npara a entidade. O nív…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-14",
+    "texto": "14. Um processo de produção pode resultar em mais de um produto\nfabricado simultaneamente. Este é, por exemplo, o caso quando se\nfabricam produtos em conjunto ou quando há um produto principal e um ou\nmais subprodutos. Quando os custos de transformação de cada produto não\nsão separadamente identificáveis, eles devem ser atribuídos aos produtos\nem base racional e consistente. Essa alocação pode ser baseada, por\nexemplo, no valor relativo da receita de venda de cada produto, seja na\nfase do proces…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-15",
+    "texto": "15. Outros custos que não de aquisição nem de transformação devem ser\nincluídos nos custos dos estoques somente na medida em que sejam\nincorridos para colocar os estoques no seu local e na sua condição\natuais. Por exemplo, pode ser apropriado incluir no custo dos estoques\ngastos gerais que não sejam de produção ou os custos de desenho de\nprodutos para clientes específicos."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-16",
+    "texto": "16. Exemplos de itens não-incluídos no custo dos estoques e\nreconhecidos como despesa do período em que são incorridos:"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-17",
+    "texto": "17. A NBC TG 20 - Custos de Empréstimos identifica as circunstâncias\nespecíficas em que os encargos financeiros de empréstimos obtidos são\nincluídos no custo do estoque."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-18",
+    "texto": "18. A entidade geralmente compra estoques com condição para pagamento\na prazo. A negociação pode efetivamente conter um elemento de\nfinanciamento, como, por exemplo, uma diferença entre o preço de\naquisição em condição normal de pagamento e o valor pago; essa diferença\ndeve ser reconhecida como despesa de juros durante o período do\nfinanciamento."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-20",
+    "texto": "20. Segundo a NBC TG 29 – Ativo Biológico e Produto Agrícola, os\nestoques que compreendam o produto agrícola que a entidade tenha\ncolhido, proveniente dos seus ativos biológicos, devem ser mensurados no\nreconhecimento inicial pelo seu valor justo deduzido dos gastos\nestimados no ponto de venda no momento da colheita. Esse é o custo dos\nestoques naquela data para aplicação desta Norma."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-21",
+    "texto": "21. Outras formas para mensuração do custo de estoque, tais como o\ncusto-padrão ou o método de varejo, podem ser usadas por conveniência se\nos resultados se aproximarem do custo. O custo-padrão leva em\nconsideração os níveis normais de utilização dos materiais e bens de\nconsumo, da mão-de-obra e da eficiência na utilização da capacidade\nprodutiva. Ele deve ser regularmente revisto à luz das condições\ncorrentes. As variações relevantes do custo-padrão em relação ao custo\ndevem ser alocadas nas co…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-22",
+    "texto": "22. O método de varejo é muitas vezes usado no setor de varejo para\nmensurar estoques de grande quantidade de itens que mudam rapidamente,\nitens que têm margens semelhantes e para os quais não é praticável usar\noutros métodos de custeio. O custo do estoque deve ser determinado pela\nredução do seu preço de venda na percentagem apropriada da margem bruta.\nA percentagem usada deve levar em consideração o estoque que tenha tido\nseu preço de venda reduzido abaixo do preço de venda original. É usada\nm…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-23",
+    "texto": "23. O custo dos estoques de itens que não são normalmente\nintercambiáveis e de bens ou serviços produzidos e segregados para\nprojetos específicos deve ser atribuído pelo uso da identificação\nespecífica dos seus custos individuais."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-24",
+    "texto": "24. A identificação específica do custo significa que são atribuídos\ncustos específicos a itens identificados do estoque. Este é o tratamento\napropriado para itens que sejam segregados para um projeto específico,\nindependentemente de eles terem sido comprados ou produzidos. Porém,\nquando há grandes quantidades de itens de estoque que sejam geralmente\nintercambiáveis, a identificação específica de custos não é apropriada.\nEm tais circunstâncias, um critério de valoração dos itens que\npermanecem n…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-25",
+    "texto": "25. O custo dos estoques, que não sejam os tratados nos itens 23 e\n24 , deve ser atribuído pelo uso do critério primeiro a entrar, primeiro\na sair (PEPS) ou pelo critério do custo médio ponderado. A entidade deve\nusar o mesmo critério de custeio para todos os estoques que tenham\nnatureza e uso semelhantes para a entidade. Para os estoques que tenham\noutra natureza ou uso, podem justificar-se diferentes critérios de\nvaloração."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-26",
+    "texto": "26. Por exemplo, os estoques usados em um segmento de negócio podem\nter um uso para a entidade diferente do mesmo tipo de estoques usados em\noutro segmento de negócio. Porém, uma diferença na localização\ngeográfica dos estoques (ou nas respectivas normas fiscais), por si só,\nnão é suficiente para justificar o uso de diferentes critérios de\nvaloração do estoque."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-27",
+    "texto": "27. O critério PEPS (Primeiro a Entrar, Primeiro a Sair) pressupõe\nque os itens de estoque que foram comprados ou produzidos primeiro sejam\nvendidos em primeiro lugar e, consequentemente, os itens que\npermanecerem em estoque no fim do período sejam os mais recentemente\ncomprados ou produzidos. Pelo critério do custo médio ponderado, o custo\nde cada item é determinado a partir da média ponderada do custo de itens\nsemelhantes no começo de um período e do custo dos mesmos itens\ncomprados ou produzi…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-28",
+    "texto": "28. O custo dos estoques pode não ser recuperável se esses estoques\nestiverem danificados, se se tornarem total ou parcialmente obsoletos ou\nse os seus preços de venda tiverem diminuído. O custo dos estoques pode\ntambém não ser recuperável se os custos estimados de acabamento ou os\ncustos estimados a serem incorridos para realizar a venda tiverem\naumentado. A prática de reduzir o valor de custo dos estoques (write\ndown) para o valor realizável líquido é consistente com o ponto de vista\nde que os…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-29",
+    "texto": "29. Os estoques geralmente devem ser reduzidos para o seu valor\nrealizável líquido, item a item. Em algumas circunstâncias, porém, pode\nser apropriado agrupar unidades semelhantes ou relacionadas. Pode ser o\ncaso de itens do estoque relacionados com a mesma linha de produtos que\ntenham finalidades ou usos finais semelhantes, que sejam produzidos e\ncomercializados na mesma área geográfica e não possam ser avaliados\nseparadamente de outros itens dessa linha de produtos. Não é apropriado\nreduzir o …"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-30",
+    "texto": "30. As estimativas do valor realizável líquido devem ser baseadas nas\nevidências mais confiáveis disponíveis no momento em que são feitas as\nestimativas do valor dos estoques que se espera realizar. Essas\nestimativas devem levar em consideração variações nos preços e nos\ncustos diretamente relacionados com eventos que ocorram após o fim do\nperíodo, à medida que tais eventos confirmem as condições existentes no\nfim do período."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-31",
+    "texto": "31. As estimativas do valor realizável líquido também devem levar em\nconsideração a finalidade para a qual o estoque é mantido. Por exemplo,\no valor realizável líquido da quantidade de estoque mantido para atender\ncontratos de venda ou de prestação de serviços deve ser baseado no preço\ndo contrato. Se os contratos de venda dizem respeito a quantidades\ninferiores às quantidades de estoque possuídas, o valor realizável\nlíquido do excesso deve basear-se em preços gerais de venda. Podem\nsurgir provi…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-32",
+    "texto": "32. Os materiais e os outros bens de consumo mantidos para uso na\nprodução de estoques ou na prestação de serviços não serão reduzidos\nabaixo do custo se for previsível que os produtos acabados em que eles\ndevem ser incorporados ou os serviços em que serão utilizados sejam\nvendidos pelo custo ou acima do custo. Porém, quando a diminuição no\npreço dos produtos acabados ou no preço dos serviços prestados indicar\nque o custo de elaboração desses produtos ou serviços excederá seu valor\nrealizável lí…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-33",
+    "texto": "33. Em cada período subseqüente deve ser feita uma nova avaliação do\nvalor realizável líquido. Quando as circunstâncias que anteriormente\nprovocaram a redução dos estoques abaixo do custo deixarem de existir ou\nquando houver uma clara evidência de um aumento no valor realizável\nlíquido devido à alteração nas circunstâncias econômicas, a quantia da\nredução deve ser revertida (a reversão é limitada à quantia da redução\noriginal) de modo a que o novo montante registrado do estoque seja o\nmenor valo…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-34",
+    "texto": "34. Quando os estoques são vendidos, o custo escriturado desses itens\ndeve ser reconhecido como despesa do período em que a respectiva receita\né reconhecida. A quantia de qualquer redução dos estoques para o valor\nrealizável líquido e todas as perdas de estoques devem ser reconhecidas\ncomo despesa do período em que a redução ou a perda ocorrerem. A quantia\nde toda reversão de redução de estoques, proveniente de aumento no valor\nrealizável líquido, deve ser registrada como redução do item em que …"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-35",
+    "texto": "35. Alguns itens de estoques podem ser transferidos para outras\ncontas do ativo, como, por exemplo, estoques usados como componentes de\nativos imobilizados de construção própria. Os estoques alocados ao custo\nde outro ativo devem ser reconhecidos como despesa durante a vida útil e\nna proporção da baixa desse ativo."
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-36",
+    "texto": "36. As demonstrações contábeis devem divulgar:"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-37",
+    "texto": "37. A informação relativa a valores contábeis contabilizados em\ndiferentes classificações de estoques e a proporção de alterações nesses\nativos são úteis para os usuários das demonstrações contábeis. As\nclassificações comuns de estoques são: mercadorias, bens de consumo de\nprodução, materiais, produtos em elaboração e produtos acabados.\n(Alterado pela NBC TG 16 (R2))"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-38",
+    "texto": "38. O valor do estoque baixado, reconhecido como despesa durante o\nperíodo, o qual é denominado frequentemente como custo dos produtos, das\nmercadorias ou dos serviços vendidos, consiste nos custos que estavam\nincluídos na mensuração do estoque que agora é vendido. Os custos\nindiretos de produção eventualmente não-alocados aos produtos e os\nvalores anormais de custos de produção devem ser reconhecidos como\ndespesa do período em que ocorrem, sem transitar pelos estoques, dentro\ndesse mesmo grupo,…"
+  },
+  {
+    "norma": "nbc-tg-16",
+    "anchor": "#item-39",
+    "texto": "39. Algumas entidades adotam um formato para a demonstração do\nresultado que resulta na divulgação de valores que não sejam os custos\ndos estoques reconhecidos como despesa durante o período. De acordo com\nesse formato, a entidade deve apresentar a demonstração do custo das\nvendas usando uma classificação baseada na natureza desses custos,\nelemento a elemento. Nesse caso, a entidade deve divulgar os custos\nreconhecidos como despesa item a item, por natureza: matérias-primas e\noutros materiais, e…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-1",
+    "texto": "1. Esta norma deve ser aplicada por todas as entidades na\ncontabilização de provisões, e de passivos e ativos contingentes,\nexceto:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-2",
+    "texto": "2. Esta norma não se aplica a instrumentos financeiros (incluindo\ngarantias) que se encontrem dentro do alcance da NBC TG 48 –\nInstrumentos Financeiros. (Alterada pela NBC TG 25 (R2))"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-3",
+    "texto": "3. Contratos a executar são contratos pelos quais nenhuma parte\ncumpriu qualquer das suas obrigações ou ambas as partes só tenham\nparcialmente cumprido as suas obrigações em igual extensão. Esta Norma\nnão se aplica a contratos a executar a menos que eles sejam\nonerosos."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-4",
+    "texto": "4. Eliminado."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-5",
+    "texto": "5. Quando outra norma tratar de um tipo específico de provisão ou de\npassivo ou ativo contingente, a entidade deve aplicar essa norma em vez\nda presente norma. Por exemplo, certos tipos de provisões são tratados\nnas normas relativos a:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-6",
+    "texto": "6. Alguns valores tratados como provisão podem relacionar-se com\no reconhecimento de receita; por exemplo, quando a entidade dá garantias\nem troca de remuneração. Esta Norma não trata do reconhecimento de\nreceita. A NBC TG 30 – Receitas identifica as circunstâncias em que a\nreceita é reconhecida e proporciona orientação sobre a aplicação dos\ncritérios de reconhecimento. Esta Norma não altera os requisitos da NBC\nTG 30. (Eliminada pela NBC TG 25 (R2))"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-7",
+    "texto": "7. Esta norma define provisão como passivo de prazo ou valor\nincertos. Em alguns países o termo “provisão” é também usado no contexto\nde itens tais como depreciação, redução ao valor recuperável de ativos e\ncréditos de liquidação duvidosa: estes são ajustes dos valores contábeis\nde ativos e não são tratados nesta Norma."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-8",
+    "texto": "8. Outras normas especificam se os gastos são tratados como ativo ou\ncomo despesa. Esses assuntos não são tratados nesta Norma.\nConsequentemente, esta Norma não proíbe nem exige a capitalização dos\ncustos reconhecidos quando a provisão é feita."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-9",
+    "texto": "9. Esta norma aplica-se a provisões para reestruturações (incluindo\nunidades operacionais descontinuadas). Quando uma reestruturação atende\nà definição de unidade operacional descontinuada, a NBC TG 31 – Ativo\nNão Circulante Mantido para Venda e Operação Descontinuada pode exigir\ndivulgação adicional."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-10",
+    "texto": "10. Os seguintes termos são usados nesta Norma, com os significados\nespecificados:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-11",
+    "texto": "11. As provisões podem ser distintas de outros passivos tais como\ncontas a pagar e passivos derivados de apropriações por competência\n( accruals ) porque há incerteza sobre o prazo ou o valor do\ndesembolso futuro necessário para a sua liquidação. Por contraste:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-12",
+    "texto": "12. Em sentido geral, todas as provisões são contingentes porque são\nincertas quanto ao seu prazo ou valor. Porém, nesta Norma o termo\n“contingente” é usado para passivos e ativos que não sejam reconhecidos\nporque a sua existência somente será confirmada pela ocorrência ou não\nde um ou mais eventos futuros incertos não totalmente sob o controle da\nentidade. Adicionalmente, o termo passivo contingente é usado para\npassivos que não satisfaçam os critérios de reconhecimento."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-13",
+    "texto": "13. Esta norma distingue entre:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-14",
+    "texto": "14. Uma provisão deve ser reconhecida quando:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-15",
+    "texto": "15. Em casos raros não é claro se existe ou não uma obrigação\npresente. Nesses casos, presume-se que um evento passado dá origem a uma\nobrigação presente se, levando em consideração toda a evidência\ndisponível, é mais provável que sim do que não que existe uma obrigação\npresente na data do balanço."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-16",
+    "texto": "16. Em quase todos os casos será claro se um evento passado deu\norigem a uma obrigação presente. Em casos raros – como em um processo\njudicial, por exemplo –, pode-se discutir tanto se certos eventos\nocorreram quanto se esses eventos resultaram em uma obrigação presente.\nNesse caso, a entidade deve determinar se a obrigação presente existe na\ndata do balanço ao considerar toda a evidência disponível incluindo, por\nexemplo, a opinião de peritos. A evidência considerada inclui qualquer\nevidência a…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-17",
+    "texto": "17. Um evento passado que conduz a uma obrigação presente é chamado\nde um evento que cria obrigação. Para um evento ser um evento que cria\nobrigação, é necessário que a entidade não tenha qualquer alternativa\nrealista senão liquidar a obrigação criada pelo evento. Esse é o caso\nsomente:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-18",
+    "texto": "18. As demonstrações contábeis tratam da posição financeira da\nentidade no fim do seu período de divulgação e não da sua possível\nposição no futuro. Por isso, nenhuma provisão é reconhecida para\ndespesas que necessitam ser incorridas para operar no futuro. Os únicos\npassivos reconhecidos no balanço da entidade são os que já existem na\ndata do balanço."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-19",
+    "texto": "19. São reconhecidas como provisão apenas as obrigações que surgem de\neventos passados que existam independentemente de ações futuras da\nentidade (isto é, a conduta futura dos seus negócios). São exemplos de\ntais obrigações as penalidades ou os custos de limpeza de danos\nambientais ilegais, que em ambos os casos dariam origem na liquidação a\numa saída de recursos que incorporam benefícios econômicos\nindependentemente das ações futuras da entidade. De forma similar, a\nentidade reconhece uma provi…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-20",
+    "texto": "20. Uma obrigação envolve sempre outra parte a quem se deve a\nobrigação. Não é necessário, porém, saber a identidade da parte a quem\nse deve a obrigação – na verdade, a obrigação pode ser ao público em\ngeral. Em virtude de obrigação envolver sempre compromisso com outra\nparte, isso implica que a decisão da diretoria ou do conselho de\nadministração não dá origem a uma obrigação não formalizada na data do\nbalanço, a menos que a decisão tenha sido comunicada antes daquela data\naos afetados por ela …"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-21",
+    "texto": "21. Um evento que não gera imediatamente uma obrigação pode gerá-la\nem data posterior, por força de alterações na lei ou porque um ato da\nentidade (por exemplo, uma declaração pública suficientemente\nespecífica) dá origem a uma obrigação não formalizada. Por exemplo,\nquando forem causados danos ambientais, pode não haver obrigação para\nremediar as consequências. Porém, o fato de ter havido o dano torna-se\num evento que cria obrigações quando uma nova lei exige que o dano\nexistente seja retificad…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-22",
+    "texto": "22. Quando os detalhes de nova lei proposta ainda tiverem de ser\nfinalizados, a obrigação surgirá somente quando for praticamente certo\nque a legislação será promulgada conforme a minuta divulgada. Para a\nfinalidade desta Norma, tal obrigação é tratada como obrigação legal. As\ndiferenças de circunstâncias relativas à promulgação tornam impossível\nespecificar um único evento que torna a promulgação de lei praticamente\ncerta. Em muitos casos será impossível estar praticamente certo da\npromulgação …"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-23",
+    "texto": "23. Para que um passivo se qualifique para reconhecimento, é\nnecessário haver não somente uma obrigação presente, mas também a\nprobabilidade de saída de recursos que incorporam benefícios econômicos\npara liquidar essa obrigação. Para a finalidade desta Norma, uma saída\nde recursos ou outro evento é considerado como provável se o evento for\nmais provável que sim do que não de ocorrer, isto é, se a probabilidade\nde que o evento ocorrerá for maior do que a probabilidade de isso não\nacontecer. Quand…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-24",
+    "texto": "24. Quando há várias obrigações semelhantes (por exemplo, garantias\nsobre produtos ou contratos semelhantes), a avaliação da probabilidade\nde que uma saída de recursos será exigida na liquidação deverá\nconsiderar o tipo de obrigação como um todo. Embora possa ser pequena a\nprobabilidade de uma saída de recursos para qualquer item isoladamente,\npode ser provável que alguma saída de recursos ocorra para o tipo de\nobrigação. Se esse for o caso, uma provisão é reconhecida (se os outros\ncritérios par…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-25",
+    "texto": "25. O uso de estimativas é uma parte essencial da elaboração de\ndemonstrações contábeis e não prejudica a sua confiabilidade. Isso é\nespecialmente verdadeiro no caso de provisões, que pela sua natureza são\nmais incertas do que a maior parte de outros elementos do balanço.\nExceto em casos extremamente raros, a entidade é capaz de determinar um\nconjunto de desfechos possíveis e, dessa forma, fazer uma estimativa da\nobrigação que seja suficientemente confiável para ser usada no\nreconhecimento da pr…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-26",
+    "texto": "26. Nos casos extremamente raros em que nenhuma estimativa confiável\npossa ser feita, existe um passivo que não pode ser reconhecido. Esse\npassivo é divulgado como passivo contingente ( ver item 86 )."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-27",
+    "texto": "27. A entidade não deve reconhecer um passivo contingente."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-28",
+    "texto": "28. O passivo contingente é divulgado, como exigido pelo item 86, a\nmenos que seja remota a possibilidade de uma saída de recursos que\nincorporam benefícios econômicos."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-29",
+    "texto": "29. Quando a entidade for conjunta e solidariamente responsável por\nobrigação, a parte da obrigação que se espera que as outras partes\nliquidem é tratada como passivo contingente. A entidade reconhece a\nprovisão para a parte da obrigação para a qual é provável uma saída de\nrecursos que incorporam benefícios econômicos, exceto em circunstâncias\nextremamente raras em que nenhuma estimativa suficientemente confiável\npossa ser feita."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-30",
+    "texto": "30. Os passivos contingentes podem desenvolver-se de maneira não\ninicialmente esperada. Por isso, são periodicamente avaliados para\ndeterminar se uma saída de recursos que incorporam benefícios econômicos\nse tornou provável. Se for provável que uma saída de benefícios\neconômicos futuros serão exigidos para um item previamente tratado como\npassivo contingente, a provisão deve ser reconhecida nas demonstrações\ncontábeis do período no qual ocorre a mudança na estimativa da\nprobabilidade (exceto em …"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-31",
+    "texto": "31. A entidade não deve reconhecer um ativo contingente."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-32",
+    "texto": "32. Os ativos contingentes surgem normalmente de evento não planejado\nou de outros não esperados que dão origem à possibilidade de entrada de\nbenefícios econômicos para a entidade. Um exemplo é uma reivindicação\nque a entidade esteja reclamando por meio de processos legais, em que o\ndesfecho seja incerto."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-33",
+    "texto": "33. Os ativos contingentes não são reconhecidos nas demonstrações\ncontábeis, uma vez que pode tratar-se de resultado que nunca venha a ser\nrealizado. Porém, quando a realização do ganho é praticamente certa,\nentão o ativo relacionado não é um ativo contingente e o seu\nreconhecimento é adequado."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-34",
+    "texto": "34. O ativo contingente é divulgado, como exigido pelo item 89,\nquando for provável a entrada de benefícios econômicos."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-35",
+    "texto": "35. Os ativos contingentes são avaliados periodicamente para garantir\nque os desenvolvimentos sejam apropriadamente refletidos nas\ndemonstrações contábeis. Se for praticamente certo que ocorrerá uma\nentrada de benefícios econômicos, o ativo e o correspondente ganho são\nreconhecidos nas demonstrações contábeis do período em que ocorrer a\nmudança de estimativa. Se a entrada de benefícios econômicos se tornar\nprovável, a entidade divulga o ativo contingente ( ver item 89 )."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-36",
+    "texto": "36. O valor reconhecido como provisão deve ser a melhor estimativa do\ndesembolso exigido para liquidar a obrigação presente na data do\nbalanço."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-37",
+    "texto": "37. A melhor estimativa do desembolso exigido para liquidar a\nobrigação presente é o valor que a entidade racionalmente pagaria para\nliquidar a obrigação na data do balanço ou para transferi-la para\nterceiros nesse momento. É muitas vezes impossível ou proibitivamente\ndispendioso liquidar ou transferir a obrigação na data do balanço.\nPorém, a estimativa do valor que a entidade racionalmente pagaria para\nliquidar ou transferir a obrigação produz a melhor estimativa do\ndesembolso exigido para liqu…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-38",
+    "texto": "38. As estimativas do desfecho e do efeito financeiro são\ndeterminadas pelo julgamento da administração da entidade,\ncomplementados pela experiência de transações semelhantes e, em alguns\ncasos, por relatórios de peritos independentes. As evidências\nconsideradas devem incluir qualquer evidência adicional fornecida por\neventos subsequentes à data do balanço."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-39",
+    "texto": "39. As incertezas que rodeiam o valor a ser reconhecido como provisão\nsão tratadas por vários meios de acordo com as circunstâncias. Quando a\nprovisão a ser mensurada envolve uma grande população de itens, a\nobrigação deve ser estimada ponderando-se todos os possíveis desfechos\npelas suas probabilidades associadas. O nome para esse método\nestatístico de estimativa é “valor esperado”. Portanto, a provisão será\ndiferente dependendo de a probabilidade da perda de um dado valor ser,\npor exemplo, de …"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-40",
+    "texto": "40. Quando uma única obrigação estiver sendo mensurada, o desfecho\nindividual mais provável pode ser a melhor estimativa do passivo. Porém,\nmesmo em tal caso, a entidade considera outras consequências possíveis.\nQuando outras consequências possíveis forem principalmente mais altas ou\nprincipalmente mais baixas do que a consequência mais provável, a melhor\nestimativa será um valor mais alto ou mais baixo. Por exemplo, se a\nentidade tiver de reparar um defeito grave em uma fábrica importante que\nt…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-41",
+    "texto": "41. A provisão deve ser mensurada antes dos impostos; as\nconsequências fiscais da provisão, e alterações nela, são tratadas pela\nNBC TG 32."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-42",
+    "texto": "42. Os riscos e incertezas que inevitavelmente existem em torno de\nmuitos eventos e circunstâncias devem ser levados em consideração para\nse alcançar a melhor estimativa da provisão."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-43",
+    "texto": "43. O risco descreve a variabilidade de desfechos. Uma nova avaliação\ndo risco pode aumentar o valor pelo qual um passivo é mensurado. É\npreciso ter cuidado ao realizar julgamentos em condições de incerteza,\npara que as receitas ou ativos não sejam superavaliados e as despesas ou\npassivos não sejam subavaliados. Porém, a incerteza não justifica a\ncriação de provisões excessivas ou uma superavaliação deliberada de\npassivos. Por exemplo, se os custos projetados de desfecho\nparticularmente adverso …"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-44",
+    "texto": "44. A divulgação das incertezas que cercam o valor do desembolso é\nfeita de acordo com o item 85(b)."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-45",
+    "texto": "45. Quando o efeito do valor do dinheiro no tempo é material, o valor\nda provisão deve ser o valor presente dos desembolsos que se espera que\nsejam exigidos para liquidar a obrigação."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-46",
+    "texto": "46. Em virtude do valor do dinheiro no tempo, as provisões\nrelacionadas com saídas de caixa que surgem logo após a data do balanço\nsão mais onerosas do que aquelas em que as saídas de caixa de mesmo\nvalor surgem mais tarde. Em função disso, as provisões são descontadas,\nquando o efeito é material."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-47",
+    "texto": "47. A taxa de desconto deve ser a taxa antes dos impostos que reflita\nas atuais avaliações de mercado quanto ao valor do dinheiro no tempo e\nos riscos específicos para o passivo. A taxa de desconto não deve\nrefletir os riscos relativamente aos quais as estimativas de fluxos de\ncaixa futuros tenham sido ajustadas. (Ver a NBC TG 12 – Ajuste a Valor\nPresente)."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-48",
+    "texto": "48. Os eventos futuros que possam afetar o valor necessário para\nliquidar a obrigação devem ser refletidos no valor da provisão quando\nhouver evidência objetiva suficiente de que eles ocorrerão."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-49",
+    "texto": "49. Os eventos futuros esperados podem ser particularmente\nimportantes ao mensurar as provisões. Por exemplo, a entidade pode\nacreditar que o custo de limpar um local no fim da sua vida útil será\nreduzido em função de mudanças tecnológicas futuras. O valor reconhecido\nreflete uma expectativa razoável de observadores tecnicamente\nqualificados e objetivos, tendo em vista toda a evidência disponível\nquanto à tecnologia que estará disponível no momento da limpeza.\nPortanto, é apropriado incluir, por…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-50",
+    "texto": "50. O efeito de possível legislação nova deve ser considerado na\nmensuração da obrigação existente quando existe evidência objetiva\nsuficiente de que a promulgação da lei é praticamente certa. A variedade\nde circunstâncias que surgem na prática torna impossível especificar um\nevento único que proporcionará evidência objetiva suficiente em todos os\ncasos. Exige-se evidência do que a legislação vai exigir e também de que\na sua promulgação e a sua implementação são praticamente certas. Em\nmuitos ca…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-51",
+    "texto": "51. Os ganhos da alienação esperada de ativos não devem ser levados\nem consideração ao mensurar a provisão."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-52",
+    "texto": "52. Os ganhos na alienação esperada de ativos não devem ser levados\nem consideração ao mensurar a provisão, mesmo se a alienação esperada\nestiver intimamente ligada ao evento que dá origem à provisão. Em vez\ndisso, a entidade deve reconhecer ganhos nas alienações esperadas de\nativos no momento determinado pela norma que trata dos respectivos\nativos."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-53",
+    "texto": "53. Quando se espera que algum ou todos os desembolsos necessários\npara liquidar uma provisão sejam reembolsados por outra parte, o\nreembolso deve ser reconhecido quando, e somente quando, for\npraticamente certo que o reembolso será recebido se a entidade liquidar\na obrigação. O reembolso deve ser tratado como ativo separado. O valor\nreconhecido para o reembolso não deve ultrapassar o valor da\nprovisão."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-54",
+    "texto": "54. Na demonstração do resultado, a despesa relativa a uma provisão\npode ser apresentada líquida do valor reconhecido de reembolso."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-55",
+    "texto": "55. Algumas vezes, a entidade é capaz de esperar que outra parte\npague parte ou todo o desembolso necessário para liquidar a provisão\n(por exemplo, por intermédio de contratos de seguro, cláusulas de\nindenização ou garantias de fornecedores). A outra parte pode reembolsar\nvalores pagos pela entidade ou pagar diretamente os valores."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-56",
+    "texto": "56. Na maioria dos casos, a entidade permanece comprometida pela\ntotalidade do valor em questão de forma que a entidade teria que\nliquidar o valor inteiro se a terceira parte deixasse de efetuar o\npagamento por qualquer razão. Nessa situação, é reconhecida uma provisão\npara o valor inteiro do passivo e é reconhecido um ativo separado pelo\nreembolso esperado, desde que seu recebimento seja praticamente certo se\na entidade liquidar o passivo."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-57",
+    "texto": "57. Em alguns casos, a entidade não está comprometida pelos custos em\nquestão se a terceira parte deixar de efetuar o pagamento. Nesse caso, a\nentidade não tem nenhum passivo relativo a esses custos, não sendo assim\nincluídos na provisão."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-58",
+    "texto": "58. Como referido no item 29, a obrigação pela qual a entidade esteja\nconjunta e solidariamente responsável é um passivo contingente, uma vez\nque se espera que a obrigação seja liquidada pelas outras partes."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-59",
+    "texto": "59. As provisões devem ser reavaliadas em cada data de balanço e\najustadas para refletir a melhor estimativa corrente. Se já não for mais\nprovável que seja necessária uma saída de recursos que incorporam\nbenefícios econômicos futuros para liquidar a obrigação, a provisão deve\nser revertida."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-60",
+    "texto": "60. Quando for utilizado o desconto a valor presente, o valor\ncontábil da provisão aumenta a cada período para refletir a passagem do\ntempo. Esse aumento deve ser reconhecido como despesa financeira."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-61",
+    "texto": "61. Uma provisão deve ser usada somente para os desembolsos para os\nquais a provisão foi originalmente reconhecida."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-62",
+    "texto": "62. Somente os desembolsos que se relacionem com a provisão original\nsão compensados com a mesma provisão. Reconhecer os desembolsos contra\numa provisão que foi originalmente reconhecida para outra finalidade\nesconderia o impacto de dois eventos diferentes."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-63",
+    "texto": "63. Provisões para perdas operacionais futuras não devem ser\nreconhecidas."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-64",
+    "texto": "64. As perdas operacionais futuras não satisfazem à definição de\npassivo do item 10, nem os critérios gerais de reconhecimento\nestabelecidos no item 14."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-65",
+    "texto": "65. A expectativa de perdas operacionais futuras é uma indicação de\nque certos ativos da unidade operacional podem não ser recuperáveis. A\nentidade deve testar esses ativos quanto à recuperabilidade segundo a\nNBC TG 01 – Redução ao Valor Recuperável de Ativos."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-66",
+    "texto": "66. Se a entidade tiver um contrato oneroso, a obrigação presente de\nacordo com o contrato deve ser reconhecida e mensurada como\nprovisão."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-67",
+    "texto": "67. Muitos contratos (por exemplo, algumas ordens de compra de\nrotina) podem ser cancelados sem pagar compensação à outra parte e,\nportanto, não há obrigação. Outros contratos estabelecem direitos e\nobrigações para cada uma das partes do contrato. Quando os eventos\ntornam esse contrato oneroso, o contrato deve ser tratado dentro do\nalcance desta Norma, e existirá um passivo que deve ser reconhecido. Os\ncontratos de execução que não sejam onerosos não são abrangidos por esta\nNorma."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-68",
+    "texto": "68. Esta Norma define um contrato oneroso como um contrato em que os\ncustos inevitáveis de satisfazer as obrigações do contrato excedem os\nbenefícios econômicos que se espera sejam recebidos ao longo do mesmo\ncontrato. Os custos inevitáveis do contrato refletem o menor custo\nlíquido de sair do contrato, e este é determinado com base a) no custo\nde cumprir o contrato ou b) no custo de qualquer compensação ou de\npenalidades provenientes do não cumprimento do contrato, dos dois o\nmenor."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-69",
+    "texto": "69. Antes de ser estabelecida uma provisão separada para um contrato\noneroso, a entidade deve reconhecer qualquer perda decorrente de\ndesvalorização que tenha ocorrido nos ativos relativos a esse contrato\n(ver a NBC TG 01)."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-70",
+    "texto": "70. Exemplos de eventos que podem se enquadrar na definição de\nreestruturação são:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-71",
+    "texto": "71. Uma provisão para custos de reestruturação deve ser reconhecida\nsomente quando são cumpridos os critérios gerais de reconhecimento de\nprovisões estabelecidos no item 14. Os itens 72 a 83 demonstram como os\ncritérios gerais de reconhecimento se aplicam às reestruturações."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-72",
+    "texto": "72. Uma obrigação não formalizada para reestruturação surge somente\nquando a entidade:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-73",
+    "texto": "73. A evidência de que a entidade começou a implantar o plano de\nreestruturação seria fornecida, por exemplo, pela desmontagem da\nfábrica, pela venda de ativos ou pela divulgação das principais\ncaracterísticas do plano. A divulgação do plano detalhado para\nreestruturação constitui obrigação não formalizada para reestruturação\nsomente se for feita de tal maneira e em detalhes suficientes (ou seja,\napresentando as principais características do plano) que origine\nexpectativas válidas de outras part…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-74",
+    "texto": "74. Para que o plano seja suficiente para dar origem a uma obrigação\nnão formalizada, quando comunicado àqueles por ele afetados, é\nnecessário que sua implementação comece o mais rápido possível e seja\nconcluída dentro de um prazo que torne improvável a ocorrência de\nmudanças significativas no plano. Entretanto, caso se espere que haja\ngrande atraso antes de a reestruturação começar ou que esta demore tempo\ndemais, deixa de ser provável que o plano crie expectativa válida da\nparte de outros de q…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-75",
+    "texto": "75. Uma decisão de reestruturação da administração ou da diretoria\ntomada antes da data do balanço não dá origem a uma obrigação não\nformalizada na data do balanço, a menos que a entidade tenha, antes da\ndata do balanço:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-76",
+    "texto": "76. Embora uma obrigação não formalizada não seja criada apenas por\ndecisão da administração, ela pode resultar de outros eventos anteriores\ncombinados com essa decisão. Por exemplo, as negociações com\nrepresentantes de empregados para pagamento de demissões, ou com\ncompradores, para a venda de operação, podem ter sido concluídas,\nsujeitas apenas à aprovação da diretoria. Uma vez obtida a aprovação e\ncomunicada às outras partes, a entidade tem uma obrigação não\nformalizada de reestruturar, se as…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-77",
+    "texto": "77. Em alguns casos, a alta administração está inserida no conselho\ncujos membros incluem representantes de interesses diferentes dos de uma\nadministração (por exemplo, empregados) ou a notificação para esses\nrepresentantes pode ser necessária antes de ser tomada a decisão pela\nalta administração. Quando uma decisão desse conselho envolve a\ncomunicação a esses representantes, isso pode resultar em obrigação não\nformalizada de reestruturar."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-78",
+    "texto": "78. Nenhuma obrigação surge pela venda de unidade operacional até que\na entidade esteja comprometida com essa operação, ou seja, quando há um\ncontrato firme de venda."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-79",
+    "texto": "79. Mesmo quando a entidade tiver tomado a decisão de vender uma\nunidade operacional e anunciado publicamente essa decisão, ela pode não\nestar comprometida com a venda até que o comprador tenha sido\nidentificado e houver contrato firme de venda. Até haver contrato firme\nde venda, a entidade pode mudar de idéia e, de fato, terá de tomar\noutras medidas se não puder ser encontrado comprador em termos\naceitáveis. Quando a venda de uma unidade operacional for vista como\nparte da reestruturação, os at…"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-80",
+    "texto": "80. A provisão para reestruturação deve incluir somente os\ndesembolsos diretos decorrentes da reestruturação, que simultaneamente\nsejam:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-81",
+    "texto": "81. A provisão para reestruturação não inclui custos como:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-82",
+    "texto": "82. Perdas operacionais futuras, identificáveis até a data da\nreestruturação não devem ser incluídas em uma provisão, a menos que se\nrelacionem a contrato oneroso, conforme definido no item 10."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-83",
+    "texto": "83. Conforme exigido pelo item 51, os ganhos na alienação esperada de\nativos não devem ser levados em consideração ao mensurar uma provisão\npara reestruturação, mesmo que a venda de ativos seja vista como parte\nda reestruturação."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-84",
+    "texto": "84. Para cada classe de provisão, a entidade deve divulgar:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-85",
+    "texto": "85. A entidade deve divulgar, para cada classe de provisão:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-86",
+    "texto": "86. A menos que seja remota a possibilidade de ocorrer qualquer\ndesembolso na liquidação, a entidade deve divulgar, para cada classe de\npassivo contingente na data do balanço, uma breve descrição da natureza\ndo passivo contingente e, quando praticável:"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-87",
+    "texto": "87. Na determinação de quais provisões ou passivos contingentes podem\nser agregados para formar uma única classe, é necessário considerar se a\nnatureza dos itens é suficientemente similar para divulgação única que\ncumpra as exigências dos itens 85(a) e (b) e 86(a) e (b). Assim, pode\nser apropriado tratar como uma classe única de provisão os valores\nrelacionados a garantias de produtos diferentes, mas não seria\napropriado tratar como uma classe única os valores relacionados a\ngarantias normais e …"
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-88",
+    "texto": "88. Quando a provisão e o passivo contingente surgirem do mesmo\nconjunto de circunstâncias, a entidade deve fazer as divulgações\nrequeridas pelos itens 84 a 86 de maneira que evidencie a ligação entre\na provisão e o passivo contingente."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-89",
+    "texto": "89. Quando for provável a entrada de benefícios econômicos, a\nentidade deve divulgar breve descrição da natureza dos ativos\ncontingentes na data do balanço e, quando praticável, uma estimativa dos\nseus efeitos financeiros, mensurada usando os princípios estabelecidos\npara as provisões nos itens 36 a 52 ."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-90",
+    "texto": "90. É importante que as divulgações de ativos contingentes evitem dar\nindicações indevidas da probabilidade de surgirem ganhos."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-91",
+    "texto": "91. Quando algumas das informações exigidas pelos itens 86 e 89 não\nforem divulgadas por não ser praticável fazê-lo, a entidade deve\ndivulgar esse fato."
+  },
+  {
+    "norma": "nbc-tg-25",
+    "anchor": "#item-92",
+    "texto": "92. Em casos extremamente raros, pode-se esperar que a divulgação de\nalguma ou de todas as informações exigidas pelos itens 84 a 89\nprejudique seriamente a posição da entidade em uma disputa com outras\npartes sobre os assuntos da provisão, passivo contingente ou ativo\ncontingente. Em tais casos, a entidade não precisa divulgar as\ninformações, mas deve divulgar a natureza geral da disputa, juntamente\ncom o fato de que as informações não foram divulgadas, com a devida\njustificativa."
+  }
+]
