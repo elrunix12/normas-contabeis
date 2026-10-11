@@ -452,16 +452,18 @@ def _aplicar_ancoras(html: str, override: dict) -> tuple[str, list[str]]:
 
 
 # ---------------------------------------------------------------------------
-# Padrões de número de item (aceita prefixo alfabético + SP)
+# Padrões de número de item (aceita prefixo alfabético + SP + sufixo)
 # ---------------------------------------------------------------------------
 
-# Bloco que casa um número de item, com prefixo opcional.
+# Bloco que casa um número de item, com prefixo e sufixo opcionais.
 #   '5'    → número puro
 #   '1.1'  → com sub-nível
+#   '2.6'  → com sub-nível
 #   'B18'  → prefixo alfabético (itens de apêndice)
 #   'C3.2' → prefixo + sub-nível
 #   'SP1.1' → prefixo especial (Structure Principles)
-_NUM_PAT = r"(?:SP)?(?:[A-Z])?\d+(?:\.\d+)*"
+#   '112A' → sufixo alfabético
+_NUM_PAT = r"(?:SP)?(?:[A-Z])?\d+(?:\.\d+)*(?:[A-Z])?"
 _NUM = f"({_NUM_PAT})"
 
 
@@ -535,7 +537,7 @@ def achatar_listas_ordenadas(html: str) -> tuple[str, int]:
 def adicionar_anchors(html: str) -> tuple[str, list[str]]:
     """
     Adiciona id em <p>N. ...</p>, <p><strong>N</strong> ...</p>,
-    e variações com prefixo alfabético (B18, C3) ou SP.
+    e variações com prefixo alfabético (B18, C3), SP ou sufixo (112A).
     """
     vistos: set[str] = set()
     ids: list[str] = []
@@ -713,8 +715,27 @@ def linkar_sumario(html: str, override: dict) -> tuple[str, list[str]]:
 
 
 # ---------------------------------------------------------------------------
-# Linkagem de referências
+# Linkagem de referências — blocos reutilizáveis
 # ---------------------------------------------------------------------------
+
+# Espaço normal ou nbsp (U+00A0) — o Pandoc às vezes insere nbsp entre palavras.
+_ESP = r"[\s\u00a0]"
+
+# Verbo introdutório opcional: 'ver', 'vide', 'conforme', 'de acordo com'.
+_VERBO_REF = rf"(?:(?:ver|vide|conforme|de{_ESP}+acordo{_ESP}+com){_ESP}+)?"
+
+# Artigo ou contração opcional: 'no', 'do', 'ao', 'pelo', 'para o',
+# 'o', 'os', 'a', 'as'.
+_ARTIGO_REF = (
+    rf"(?:(?:n[oa]s?|d[oa]s?|a[oa]s?|pel[oa]s?|para{_ESP}+[oa]s?|[oa]s?){_ESP}+)?"
+)
+
+# Palavra 'item' ou 'itens'.
+_PALAVRA_ITEM = r"ite[mn]s?"
+
+# Intervalo opcional depois do primeiro número: 'a 65', 'e 52', 'B8'.
+_INTERVALO_REF = rf"(?:{_ESP}+(?:a|e|até|–|—|-){_ESP}+{_NUM_PAT})?"
+
 
 def _link_item_ref(m: re.Match) -> str:
     num = m.group(1)
@@ -722,36 +743,34 @@ def _link_item_ref(m: re.Match) -> str:
     return f'<a href="{href}">{m.group(0)}</a>'
 
 
-# Espaço normal ou nbsp (U+00A0) — o Pandoc às vezes insere nbsp entre palavras.
-_ESP = r"[\s\u00a0]+"
+# Padrão intra-norma: item da própria norma.
+_RE_INTRA = re.compile(
+    rf"\b{_VERBO_REF}{_ARTIGO_REF}{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_INTERVALO_REF}",
+    re.IGNORECASE,
+)
 
-PADROES_INTRA = [
-    # --- Plural com verbo explícito ---
-    # "ver os itens 36 a 52", "conforme os itens B18 a B22"
-    (re.compile(rf"\b(?:ver|vide){_ESP}+(?:os{_ESP}+)?ite[mn]s?{_ESP}+{_NUM}(?:{_ESP}+(?:a|e|–|—|-|até){_ESP}+{_NUM_PAT})?", re.IGNORECASE), _link_item_ref),
-    (re.compile(rf"\bconforme{_ESP}+(?:os{_ESP}+)?ite[mn]s?{_ESP}+{_NUM}(?:{_ESP}+(?:a|e|–|—|-|até){_ESP}+{_NUM_PAT})?", re.IGNORECASE), _link_item_ref),
-    # "nos itens 84 e 85", "nos itens B18 e B25"
-    (re.compile(rf"\bn[oa]s{_ESP}+ite[mn]s?{_ESP}+{_NUM}(?:{_ESP}+(?:a|e|–|—|-|até){_ESP}+{_NUM_PAT})?", re.IGNORECASE), _link_item_ref),
-    # --- Singular com verbo explícito ---
-    # "ver item 86", "ver o item B18"
-    (re.compile(rf"\b(?:ver|vide){_ESP}+(?:o{_ESP}+)?ite[mn]s?{_ESP}+{_NUM}", re.IGNORECASE), _link_item_ref),
-    (re.compile(rf"\bconforme{_ESP}+(?:o{_ESP}+)?ite[mn]s?{_ESP}+{_NUM}", re.IGNORECASE), _link_item_ref),
-    # --- Contrações: "no item 13", "do item 10", "ao item 14", "pelo item 5" ---
-    (re.compile(rf"\b(?:n[oa]s?|d[oa]s?|a[oa]s?|pel[oa]s?|para{_ESP}+[oa]){_ESP}+ite[mn]s?{_ESP}+{_NUM}", re.IGNORECASE), _link_item_ref),
-    # --- "de acordo com o item 85" ---
-    (re.compile(rf"\bde{_ESP}+acordo{_ESP}+com{_ESP}+o(?:s)?{_ESP}+ite[mn]s?{_ESP}+{_NUM}", re.IGNORECASE), _link_item_ref),
-]
 
+# Cross-norma, norma primeiro:
+#   'NBC TG 38, item 5'
+#   'NBC TG 46, itens B18 a B22'
+RE_NBC_ITEM_NUM_FIRST = re.compile(
+    rf"\bNBC{_ESP}+TG{_ESP}+(\d{{1,3}})"
+    rf"{_ESP}*[,;–—\-]?{_ESP}*"
+    rf"{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_INTERVALO_REF}",
+    re.IGNORECASE,
+)
+
+# Cross-norma, item primeiro:
+#   'no item 60 a 65 da NBC TG 47'
+#   'nos itens B3 a B8 da NBC TG 06'
+#   'no item 112A também da NBC TG 47'
+RE_ITEM_DA_NBC = re.compile(
+    rf"\b{_ARTIGO_REF}{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_INTERVALO_REF}"
+    rf"(?:{_ESP}+também)?{_ESP}+d[ao]{_ESP}+NBC{_ESP}+TG{_ESP}+(\d{{1,3}})",
+    re.IGNORECASE,
+)
 
 RE_NBC = re.compile(r"\bNBC\s+TG\s+(\d{1,3}|ESTRUTURA\s+CONCEITUAL)\b")
-RE_NBC_ITEM_NUM_FIRST = re.compile(
-    rf"\bNBC\s+TG\s+(\d{{1,3}})\s*[,–—\-]?\s*ite[mn]s?\s+({_NUM_PAT})",
-    re.IGNORECASE,
-)
-RE_ITEM_DA_NBC = re.compile(
-    rf"\bite[mn]s?\s+({_NUM_PAT})\s+d[ao]\s+NBC\s+TG\s+(\d{{1,3}})",
-    re.IGNORECASE,
-)
 
 # Expansão de listas: "NBC TG 38, 39 e 40" → três links
 RE_LISTA_NBC = re.compile(
@@ -874,14 +893,8 @@ def linkar_referencias(
     html = _aplicar_fora_de_links(html, passo_cross_geral)
 
     # ---- 3. Intra-norma ----
-    # Aplica cada padrão em sequência, garantindo que o próximo padrão
-    # não toque em links recém-criados (evita aninhamento de <a>).
     def passo_intra(trecho: str) -> str:
-        for padrao, construtor in PADROES_INTRA:
-            def aplicar(t, pad=padrao, cons=construtor):
-                return pad.sub(cons, t)
-            trecho = _aplicar_fora_de_links(trecho, aplicar)
-        return trecho
+        return _RE_INTRA.sub(_link_item_ref, trecho)
 
     html = _aplicar_fora_de_links(html, passo_intra)
 
