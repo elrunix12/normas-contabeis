@@ -107,6 +107,38 @@ def _slugify(texto: str) -> str:
     return texto
 
 
+def _normalizar_slug(slug: str) -> str:
+    """
+    Normaliza slugs de NBC TG (remove zero à esquerda).
+      'nbc-tg-01' → 'nbc-tg-1'
+      'nbc-tg-1'  → 'nbc-tg-1'
+      'nbc-tg-25' → 'nbc-tg-25'
+      'nbc-tg-estrutura-conceitual' → inalterado
+    """
+    m = re.match(r"^nbc-tg-0*(\d+)$", slug)
+    if m:
+        return f"nbc-tg-{int(m.group(1))}"
+    return slug
+
+
+def _carregar_catalogo() -> dict:
+    """Lê catalogo.json e normaliza chaves (nbc-tg-01 → nbc-tg-1)."""
+    bruto = ler_json(CATALOGO)
+    return {_normalizar_slug(slug): info for slug, info in bruto.items()}
+
+
+def _anchor_id(numero: str) -> str:
+    """
+    Converte número de item em id de anchor.
+      '5'    → 'item-5'
+      '1.1'  → 'item-1-1'
+      'B18'  → 'item-b18'
+      'SP1.2' → 'item-sp1-2'
+      'C3.2' → 'item-c3-2'
+    """
+    return "item-" + numero.replace(".", "-").lower()
+
+
 # ---------------------------------------------------------------------------
 # Manifest
 # ---------------------------------------------------------------------------
@@ -142,7 +174,7 @@ class Manifest:
 # ---------------------------------------------------------------------------
 
 def cmd_fetch(slugs: list[str]) -> int:
-    catalogo = ler_json(CATALOGO)
+    catalogo = _carregar_catalogo()
     manifest = Manifest()
     erros = 0
 
@@ -231,7 +263,7 @@ def cmd_convert(slugs: list[str]) -> int:
         print("ERRO: pandoc não encontrado no PATH")
         return 1
 
-    catalogo = ler_json(CATALOGO)
+    catalogo = _carregar_catalogo()
     manifest = Manifest()
     erros = 0
     BRUTO.mkdir(parents=True, exist_ok=True)
@@ -290,6 +322,7 @@ FLAGS_MAP = {
 
 
 def _carregar_override(slug: str) -> dict:
+    slug = _normalizar_slug(slug)
     caminho = OVERRIDES / f"{slug}.yaml"
     if not caminho.exists():
         return {}
@@ -348,13 +381,11 @@ def _aplicar_ancoras(html: str, override: dict) -> tuple[str, list[str]]:
     """
     Injeta ids em elementos localizados por texto (sem regex).
 
-    Uso no override:
-        ancoras:
-          - id: "apendice-a"
-            antes_de: "Apêndice A"
-          - id: "apendice-b"
-            antes_de: "Árvore de decisão"
-            tag: "h2"              # opcional: restringe a um tipo de tag
+    Regras de segurança:
+      - Pula elementos que já têm id (evita sobrescrever)
+      - Pula elementos dentro do sumário
+      - Pula elementos dentro de <a> (evita link dentro de link)
+      - Marca elementos usados nesta rodada pra não reutilizar
     """
     ancoras = override.get("ancoras", []) or []
     if not ancoras:
@@ -374,6 +405,8 @@ def _aplicar_ancoras(html: str, override: dict) -> tuple[str, list[str]]:
                 return True
             p = p.parent
         return False
+
+    usados: set[int] = set()
 
     for regra in ancoras:
         id_ = regra.get("id")
@@ -395,6 +428,10 @@ def _aplicar_ancoras(html: str, override: dict) -> tuple[str, list[str]]:
         encontrado = False
 
         for elem in soup.find_all(tags):
+            if id(elem) in usados:
+                continue
+            if elem.get("id"):
+                continue
             if esta_dentro_de(elem, sumario):
                 continue
             if elem.find_parent("a"):
@@ -402,6 +439,7 @@ def _aplicar_ancoras(html: str, override: dict) -> tuple[str, list[str]]:
             texto_elem = elem.get_text(" ", strip=True).lower()
             if texto_lower in texto_elem:
                 elem["id"] = id_
+                usados.add(id(elem))
                 amostra = elem.get_text(strip=True)[:60]
                 relatorio.append(f"✓  '{id_}' → <{elem.name}> \"{amostra}…\"")
                 encontrado = True
@@ -414,37 +452,132 @@ def _aplicar_ancoras(html: str, override: dict) -> tuple[str, list[str]]:
 
 
 # ---------------------------------------------------------------------------
-# Anchors de itens + restauração de número
+# Padrões de número de item (aceita prefixo alfabético + SP)
 # ---------------------------------------------------------------------------
 
-RE_ITEM_NUM = re.compile(r"<p>(\d{1,3})\.\s", re.MULTILINE)
+# Bloco que casa um número de item, com prefixo opcional.
+#   '5'    → número puro
+#   '1.1'  → com sub-nível
+#   'B18'  → prefixo alfabético (itens de apêndice)
+#   'C3.2' → prefixo + sub-nível
+#   'SP1.1' → prefixo especial (Structure Principles)
+_NUM_PAT = r"(?:SP)?(?:[A-Z])?\d+(?:\.\d+)*"
+_NUM = f"({_NUM_PAT})"
+
+
+RE_ITEM_NUM_PLAIN = re.compile(
+    rf"<p>({_NUM_PAT})(?=\.\s|\s)"
+)
+RE_ITEM_NUM_STRONG = re.compile(
+    rf"<p><strong>({_NUM_PAT})</strong>(?=\.\s|\s)"
+)
+
+
+def achatar_listas_ordenadas(html: str) -> tuple[str, int]:
+    """
+    Converte <ol type="1"> top-level em <p id="item-N">N. texto</p>.
+
+    Preserva:
+      - <ol type="a">, "i", "A", "I" (sub-itens alfabéticos/romanos)
+      - <ol> aninhado dentro de <li>
+      - <ol> dentro de <section class="footnotes"> (notas de rodapé)
+
+    Respeita o atributo start="N".
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    n_achatadas = 0
+
+    for ol in list(soup.find_all("ol")):
+        if ol.attrs is None or ol.parent is None:
+            continue
+        if ol.find_parent("li") is not None:
+            continue
+        if ol.find_parent(class_="footnotes") is not None:
+            continue
+
+        tipo = (ol.get("type") or "1").strip()
+        if tipo != "1":
+            continue
+
+        try:
+            inicio = int(ol.get("start", 1))
+        except (TypeError, ValueError):
+            inicio = 1
+
+        novos_p = []
+        for i, li in enumerate(ol.find_all("li", recursive=False)):
+            if li.attrs is None or li.parent is None:
+                continue
+
+            num = inicio + i
+
+            p_interno = li.find("p", recursive=False)
+            if p_interno is not None:
+                conteudo = p_interno.decode_contents()
+            else:
+                conteudo = li.decode_contents()
+
+            conteudo = re.sub(r"^\s*\d+\.\s*", "", conteudo)
+
+            novo = soup.new_tag("p", id=f"item-{num}")
+            novo.append(BeautifulSoup(conteudo, "html.parser"))
+            novo.insert(0, f"{num}. ")
+            novos_p.append(novo)
+
+        for p in novos_p:
+            ol.insert_before(p)
+        ol.decompose()
+        n_achatadas += 1
+
+    return str(soup), n_achatadas
 
 
 def adicionar_anchors(html: str) -> tuple[str, list[str]]:
-    """Adiciona id="item-N" em <p>N. ...</p>, preservando o número."""
+    """
+    Adiciona id em <p>N. ...</p>, <p><strong>N</strong> ...</p>,
+    e variações com prefixo alfabético (B18, C3) ou SP.
+    """
     vistos: set[str] = set()
     ids: list[str] = []
 
-    def sub(m: re.Match) -> str:
-        num = m.group(1)
-        item_id = f"item-{num}"
-        if item_id in vistos:
-            return m.group(0)
-        vistos.add(item_id)
-        ids.append(item_id)
-        return f'<p id="{item_id}">{num}. '
+    def substituir(padrao, tem_strong: bool):
+        nonlocal html
 
-    return RE_ITEM_NUM.sub(sub, html), ids
+        def sub(m: re.Match) -> str:
+            num = m.group(1)
+            item_id = _anchor_id(num)
+            if item_id in vistos:
+                return m.group(0)
+            vistos.add(item_id)
+            ids.append(item_id)
+            if tem_strong:
+                return f'<p id="{item_id}"><strong>{num}</strong>'
+            return f'<p id="{item_id}">{num}'
 
+        html = padrao.sub(sub, html)
 
-RE_ITEM_SEM_NUM = re.compile(r'(<p id="item-(\d+)">)(?!(?:\2)\.)')
+    substituir(RE_ITEM_NUM_STRONG, True)
+    substituir(RE_ITEM_NUM_PLAIN, False)
+
+    return html, ids
 
 
 def restaurar_numeros(html: str) -> tuple[str, int]:
-    """Garante que todo <p id="item-N"> comece com "N. "."""
-    def sub(m: re.Match) -> str:
-        return f'{m.group(1)}{m.group(2)}. '
-    return RE_ITEM_SEM_NUM.subn(sub, html)
+    """
+    Garante que <p id="item-N"> (apenas números puros, sem prefixo
+    alfabético) comece com o número literal. Prefixos alfabéticos
+    (B18, C3) já carregam o número no texto original — não são tocados.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    count = 0
+    for p in soup.find_all("p", id=re.compile(r"^item-\d+$")):
+        num = p["id"][5:]
+        texto = p.get_text(strip=True)
+        if texto.startswith(f"{num}.") or texto.startswith(f"{num} "):
+            continue
+        p.insert(0, f"{num}. ")
+        count += 1
+    return str(soup), count
 
 
 # ---------------------------------------------------------------------------
@@ -481,27 +614,37 @@ def auto_id_headings(html: str) -> tuple[str, int]:
 
 def linkar_sumario(html: str, override: dict) -> tuple[str, list[str]]:
     """
-    Detecta a tabela de sumário e transforma o texto da primeira célula
-    de cada linha em link. Prioridade:
-      1. número de item extraído de qualquer célula -> #item-N
-      2. ids_manuais do override (match por substring, case-insensitive)
+    Linka entradas de TODAS as tabelas de sumário.
+
+    Detecta tabelas cujo PRIMEIRO <tr> contém uma das palavras-chave:
+    'sumário', 'sumario', 'índice', 'indice', 'conteúdo', 'conteudo'.
+
+    Aceita itens como '5', '1.1', 'SP1.1', 'B18', 'C3.2'.
+    A coluna de título é a primeira célula NÃO-vazia de cada linha
+    (tolera layouts que deixam a primeira célula em branco por decoração).
     """
     soup = BeautifulSoup(html, "html.parser")
 
-    tabela = None
-    for t in soup.find_all("table"):
-        txt = t.get_text(" ", strip=True).lower()
-        if "sumário" in txt or "sumario" in txt:
-            tabela = t
-            break
+    PALAVRAS = ("sumário", "sumario", "índice", "indice", "conteúdo", "conteudo")
+    PALAVRAS_CABECALHO = PALAVRAS + ("item",)
 
-    if tabela is None:
+    tabelas = []
+    for t in soup.find_all("table"):
+        primeira_tr = t.find("tr")
+        if primeira_tr is None:
+            continue
+        texto_linha = primeira_tr.get_text(" ", strip=True).lower()
+        if any(p in texto_linha for p in PALAVRAS):
+            tabelas.append(t)
+
+    if not tabelas:
         return html, ["(nenhuma tabela de sumário detectada)"]
 
-    classes = tabela.get("class") or []
-    if "sumario" not in classes:
-        classes.append("sumario")
-    tabela["class"] = classes
+    for t in tabelas:
+        classes = t.get("class") or []
+        if "sumario" not in classes:
+            classes.append("sumario")
+        t["class"] = classes
 
     ids_manuais = (override.get("sumario") or {}).get("ids_manuais", {}) or {}
     ids_manuais_lower = {str(k).lower(): str(v) for k, v in ids_manuais.items()}
@@ -510,43 +653,57 @@ def linkar_sumario(html: str, override: dict) -> tuple[str, list[str]]:
     n_linkados = 0
     n_sem_link: list[str] = []
 
-    for tr in tabela.find_all("tr"):
-        cells = tr.find_all(["td", "th"])
-        if not cells:
-            continue
+    RE_NUM_SUM = re.compile(rf"\b({_NUM_PAT})\b")
 
-        titulo_txt = cells[0].get_text(" ", strip=True)
-        if not titulo_txt:
-            continue
-        if titulo_txt.lower() in ("sumário", "sumario", "item"):
-            continue
+    for tabela in tabelas:
+        for tr in tabela.find_all("tr"):
+            cells = tr.find_all(["td", "th"])
+            if not cells:
+                continue
 
-        numero = None
-        for c in cells[1:]:
-            m = re.search(r"\b(\d+)\b", c.get_text())
-            if m:
-                numero = int(m.group(1))
-                break
-
-        target = None
-        if numero is not None:
-            target = f"#item-{numero}"
-        else:
-            titulo_lower = titulo_txt.lower()
-            for chave, anchor in ids_manuais_lower.items():
-                if chave in titulo_lower:
-                    target = f"#{anchor}"
+            celula_titulo = None
+            indice_titulo = 0
+            for i, c in enumerate(cells):
+                if c.get_text(" ", strip=True):
+                    celula_titulo = c
+                    indice_titulo = i
                     break
 
-        if target:
-            celula = cells[0]
-            a = soup.new_tag("a", href=target)
-            for child in list(celula.children):
-                a.append(child.extract())
-            celula.append(a)
-            n_linkados += 1
-        else:
-            n_sem_link.append(titulo_txt)
+            if celula_titulo is None:
+                continue
+
+            titulo_txt = celula_titulo.get_text(" ", strip=True)
+
+            if titulo_txt.lower() in PALAVRAS_CABECALHO:
+                continue
+            if celula_titulo.find("a"):
+                continue
+
+            item = None
+            for c in cells[indice_titulo + 1:]:
+                m = RE_NUM_SUM.search(c.get_text())
+                if m:
+                    item = m.group(1)
+                    break
+
+            target = None
+            if item:
+                target = "#" + _anchor_id(item)
+            else:
+                titulo_lower = titulo_txt.lower()
+                for chave, anchor in ids_manuais_lower.items():
+                    if chave in titulo_lower:
+                        target = f"#{anchor}"
+                        break
+
+            if target:
+                a = soup.new_tag("a", href=target)
+                for child in list(celula_titulo.children):
+                    a.append(child.extract())
+                celula_titulo.append(a)
+                n_linkados += 1
+            else:
+                n_sem_link.append(titulo_txt)
 
     relatorio.append(f"{n_linkados} entradas do sumário linkadas")
     for t in n_sem_link:
@@ -559,31 +716,40 @@ def linkar_sumario(html: str, override: dict) -> tuple[str, list[str]]:
 # Linkagem de referências
 # ---------------------------------------------------------------------------
 
+def _link_item_ref(m: re.Match) -> str:
+    num = m.group(1)
+    href = "#" + _anchor_id(num)
+    return f'<a href="{href}">{m.group(0)}</a>'
+
+
+# Espaço normal ou nbsp (U+00A0) — o Pandoc às vezes insere nbsp entre palavras.
+_ESP = r"[\s\u00a0]+"
+
 PADROES_INTRA = [
-    (re.compile(r"\bver\s+(?:os\s+)?itens\s+(\d+)(?:\s+(?:a|e|–|—|-|até)\s+\d+)?", re.IGNORECASE),
-     lambda m: f'<a href="#item-{m.group(1)}">{m.group(0)}</a>'),
-    (re.compile(r"\bconforme\s+(?:os\s+)?itens\s+(\d+)(?:\s+(?:a|e|–|—|-|até)\s+\d+)?", re.IGNORECASE),
-     lambda m: f'<a href="#item-{m.group(1)}">{m.group(0)}</a>'),
-    (re.compile(r"\bn[oa]s\s+itens\s+(\d+)(?:\s+(?:a|e|–|—|-|até)\s+\d+)?", re.IGNORECASE),
-     lambda m: f'<a href="#item-{m.group(1)}">{m.group(0)}</a>'),
-    (re.compile(r"\bver\s+(?:o\s+)?item\s+(\d+)", re.IGNORECASE),
-     lambda m: f'<a href="#item-{m.group(1)}">{m.group(0)}</a>'),
-    (re.compile(r"\bconforme\s+(?:o\s+)?item\s+(\d+)", re.IGNORECASE),
-     lambda m: f'<a href="#item-{m.group(1)}">{m.group(0)}</a>'),
-    (re.compile(r"\bn[oa]s?\s+itens?\s+(\d+)", re.IGNORECASE),
-     lambda m: f'<a href="#item-{m.group(1)}">{m.group(0)}</a>'),
-    (re.compile(r"\bde\s+acordo\s+com\s+o(?:s)?\s+itens?\s+(\d+)", re.IGNORECASE),
-     lambda m: f'<a href="#item-{m.group(1)}">{m.group(0)}</a>'),
+    # --- Plural com verbo explícito ---
+    # "ver os itens 36 a 52", "conforme os itens B18 a B22"
+    (re.compile(rf"\b(?:ver|vide){_ESP}+(?:os{_ESP}+)?ite[mn]s?{_ESP}+{_NUM}(?:{_ESP}+(?:a|e|–|—|-|até){_ESP}+{_NUM_PAT})?", re.IGNORECASE), _link_item_ref),
+    (re.compile(rf"\bconforme{_ESP}+(?:os{_ESP}+)?ite[mn]s?{_ESP}+{_NUM}(?:{_ESP}+(?:a|e|–|—|-|até){_ESP}+{_NUM_PAT})?", re.IGNORECASE), _link_item_ref),
+    # "nos itens 84 e 85", "nos itens B18 e B25"
+    (re.compile(rf"\bn[oa]s{_ESP}+ite[mn]s?{_ESP}+{_NUM}(?:{_ESP}+(?:a|e|–|—|-|até){_ESP}+{_NUM_PAT})?", re.IGNORECASE), _link_item_ref),
+    # --- Singular com verbo explícito ---
+    # "ver item 86", "ver o item B18"
+    (re.compile(rf"\b(?:ver|vide){_ESP}+(?:o{_ESP}+)?ite[mn]s?{_ESP}+{_NUM}", re.IGNORECASE), _link_item_ref),
+    (re.compile(rf"\bconforme{_ESP}+(?:o{_ESP}+)?ite[mn]s?{_ESP}+{_NUM}", re.IGNORECASE), _link_item_ref),
+    # --- Contrações: "no item 13", "do item 10", "ao item 14", "pelo item 5" ---
+    (re.compile(rf"\b(?:n[oa]s?|d[oa]s?|a[oa]s?|pel[oa]s?|para{_ESP}+[oa]){_ESP}+ite[mn]s?{_ESP}+{_NUM}", re.IGNORECASE), _link_item_ref),
+    # --- "de acordo com o item 85" ---
+    (re.compile(rf"\bde{_ESP}+acordo{_ESP}+com{_ESP}+o(?:s)?{_ESP}+ite[mn]s?{_ESP}+{_NUM}", re.IGNORECASE), _link_item_ref),
 ]
 
 
 RE_NBC = re.compile(r"\bNBC\s+TG\s+(\d{1,3}|ESTRUTURA\s+CONCEITUAL)\b")
 RE_NBC_ITEM_NUM_FIRST = re.compile(
-    r"\bNBC\s+TG\s+(\d{1,3})\s*[,–—\-]?\s*item\s+(\d+)",
+    rf"\bNBC\s+TG\s+(\d{{1,3}})\s*[,–—\-]?\s*ite[mn]s?\s+({_NUM_PAT})",
     re.IGNORECASE,
 )
 RE_ITEM_DA_NBC = re.compile(
-    r"\bitem\s+(\d+)\s+d[ao]\s+NBC\s+TG\s+(\d{1,3})",
+    rf"\bite[mn]s?\s+({_NUM_PAT})\s+d[ao]\s+NBC\s+TG\s+(\d{{1,3}})",
     re.IGNORECASE,
 )
 
@@ -601,12 +767,13 @@ def _resolver_slug(grupo: str) -> str | None:
     if g == "ESTRUTURA CONCEITUAL":
         return "nbc-tg-estrutura-conceitual"
     try:
-        return f"nbc-tg-{int(g)}"
+        return _normalizar_slug(f"nbc-tg-{int(g)}")
     except ValueError:
         return None
 
 
 def _aplicar_fora_de_links(html: str, funcao) -> str:
+    """Aplica `funcao` apenas nos trechos fora de <a>...</a>."""
     partes = re.split(r"(<a\b[^>]*>.*?</a>)", html, flags=re.DOTALL)
     for i, parte in enumerate(partes):
         if parte.startswith("<a "):
@@ -634,7 +801,6 @@ def linkar_referencias(
     nao_catalogadas: set[str] = set()
 
     def _gerar_link(grupo: str) -> str | None:
-        """Retorna o href pro slug, ou None se não deve linkar."""
         slug = _resolver_slug(grupo)
         if not slug or slug == slug_atual:
             return None
@@ -681,14 +847,14 @@ def linkar_referencias(
             item = m.group(2)
             if not href:
                 return m.group(0)
-            return f'<a href="{href}#item-{item}">{m.group(0)}</a>'
+            return f'<a href="{href}#{_anchor_id(item)}">{m.group(0)}</a>'
 
         def sub_item_primeiro(m: re.Match) -> str:
             href = _gerar_link(m.group(2))
             item = m.group(1)
             if not href:
                 return m.group(0)
-            return f'<a href="{href}#item-{item}">{m.group(0)}</a>'
+            return f'<a href="{href}#{_anchor_id(item)}">{m.group(0)}</a>'
 
         trecho = RE_NBC_ITEM_NUM_FIRST.sub(sub_norma_primeiro, trecho)
         trecho = RE_ITEM_DA_NBC.sub(sub_item_primeiro, trecho)
@@ -708,9 +874,13 @@ def linkar_referencias(
     html = _aplicar_fora_de_links(html, passo_cross_geral)
 
     # ---- 3. Intra-norma ----
+    # Aplica cada padrão em sequência, garantindo que o próximo padrão
+    # não toque em links recém-criados (evita aninhamento de <a>).
     def passo_intra(trecho: str) -> str:
         for padrao, construtor in PADROES_INTRA:
-            trecho = padrao.sub(construtor, trecho)
+            def aplicar(t, pad=padrao, cons=construtor):
+                return pad.sub(cons, t)
+            trecho = _aplicar_fora_de_links(trecho, aplicar)
         return trecho
 
     html = _aplicar_fora_de_links(html, passo_intra)
@@ -755,7 +925,7 @@ def gerar_indice_busca(slugs: list[str]) -> None:
         if not caminho.exists():
             continue
         soup = BeautifulSoup(caminho.read_text(encoding="utf-8"), "html.parser")
-        for el in soup.find_all(id=re.compile(r"^item-\d+$")):
+        for el in soup.find_all(id=re.compile(r"^item-[\w-]+$")):
             texto = el.get_text(" ", strip=True)
             if len(texto) > 500:
                 texto = texto[:500] + "…"
@@ -769,10 +939,6 @@ def gerar_indice_busca(slugs: list[str]) -> None:
 # ---------------------------------------------------------------------------
 
 def gerar_pagina_pendentes(catalogo: dict) -> None:
-    """
-    Gera site/normas/pendente.html com a lista de todas as normas pendentes.
-    Cada norma tem id="<slug>" pra servir de âncora nos links de referência.
-    """
     pendentes = [
         (slug, info)
         for slug, info in catalogo.items()
@@ -850,10 +1016,6 @@ def gerar_pagina_pendentes(catalogo: dict) -> None:
 # ---------------------------------------------------------------------------
 
 def _preparar_media(slug: str) -> tuple[int, int]:
-    """
-    Copia imagens (Pandoc + assets manuais) para media/, sem apagar nada.
-    Se detectar arquivos órfãos (na pasta, mas não regenerados), pergunta antes.
-    """
     media_destino = NORMAS / slug / "media"
     origem_pandoc = BRUTO / f"{slug}.media" / "media"
 
@@ -896,8 +1058,38 @@ def _preparar_media(slug: str) -> tuple[int, int]:
 # build
 # ---------------------------------------------------------------------------
 
+def reparar_links_internos(html: str) -> tuple[str, int]:
+    """
+    Corrige href="#item-X-Y-Z" que apontam pra anchors inexistentes.
+    Estratégia: se #item-3-1-1 não existe, tenta #item-3-1, depois #item-3.
+
+    Cobre o caso em que o sumário usa numeração mais profunda do que o corpo
+    (ex: sumário diz 3.1.1, corpo tem 3.1).
+    """
+    soup = BeautifulSoup(html, "html.parser")
+
+    ids_existentes = {el["id"] for el in soup.find_all(id=True)}
+
+    n_corrigidos = 0
+    for a in soup.find_all("a", href=re.compile(r"^#item-")):
+        alvo = a["href"][1:]  # remove '#'
+        if alvo in ids_existentes:
+            continue
+
+        partes = alvo.split("-")
+        while len(partes) > 2:
+            partes.pop()
+            tentativa = "-".join(partes)
+            if tentativa in ids_existentes:
+                a["href"] = f"#{tentativa}"
+                n_corrigidos += 1
+                break
+
+    return str(soup), n_corrigidos
+
+
 def cmd_build(slugs: list[str]) -> int:
-    catalogo = ler_json(CATALOGO)
+    catalogo = _carregar_catalogo()
     manifest = Manifest()
     erros = 0
 
@@ -921,6 +1113,11 @@ def cmd_build(slugs: list[str]) -> int:
         html, n_trados = _limpar_marcadores_trados(html)
         if n_trados:
             log(slug, f"{n_trados} marcadores de tradução removidos")
+
+        # 1c. Achata listas ordenadas <ol type="1"> em <p id="item-N">
+        html, n_listas = achatar_listas_ordenadas(html)
+        if n_listas:
+            log(slug, f"{n_listas} listas ordenadas achatadas")
 
         # 2. Sumário
         html, relatorio = linkar_sumario(html, override)
@@ -949,9 +1146,10 @@ def cmd_build(slugs: list[str]) -> int:
         if n_headings:
             log(slug, f"{n_headings} headings receberam id")
 
-        # 7. Anchors de itens
+        # 7. Anchors de itens (dos que ainda não têm id)
         html, anchors = adicionar_anchors(html)
-        log(slug, f"{len(anchors)} itens ancorados")
+        if anchors:
+            log(slug, f"{len(anchors)} itens adicionais ancorados")
 
         # 8. Restaura números perdidos
         html, n_restaurados = restaurar_numeros(html)
@@ -965,6 +1163,11 @@ def cmd_build(slugs: list[str]) -> int:
         if nao_catalogadas:
             log(slug, f"⚠  {len(nao_catalogadas)} normas não catalogadas: "
                      f"{', '.join(nao_catalogadas)}")
+
+        # 9b. Corrige links internos que apontam pra anchors inexistentes
+        html, n_corrigidos = reparar_links_internos(html)
+        if n_corrigidos:
+            log(slug, f"{n_corrigidos} links internos corrigidos por fallback")
 
         # 10. Cabeçalho
         html = injetar_cabecalho(html, slug, catalogo.get(slug, {}))
@@ -1005,7 +1208,7 @@ def cmd_verify(slugs: list[str]) -> int:
 
 
 def cmd_report() -> int:
-    catalogo = ler_json(CATALOGO)
+    catalogo = _carregar_catalogo()
     print("=== Catálogo ===\n")
     convertidas = [s for s, i in catalogo.items() if i.get("status") == "convertida"]
     pendentes = [s for s, i in catalogo.items() if i.get("status") == "pendente"]
@@ -1037,8 +1240,8 @@ def cmd_report() -> int:
 
 def _resolver(args_slugs: list[str]) -> list[str]:
     if args_slugs:
-        return args_slugs
-    catalogo = ler_json(CATALOGO)
+        return [_normalizar_slug(s) for s in args_slugs]
+    catalogo = _carregar_catalogo()
     return [s for s, i in catalogo.items() if i.get("status") == "convertida"]
 
 

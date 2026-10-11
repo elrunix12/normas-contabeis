@@ -1,4 +1,92 @@
 {
+  "nbc-tg-estrutura-conceitual": {
+    "titulo": "Estrutura Conceitual para Relatório Financeiro",
+    "arquivo_original": "NBCTGEC.doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTGEC.doc",
+    "revisao": "",
+    "data_publicacao": "2019-12-13",
+    "status": "convertida"
+  },
+  "nbc-tg-01": {
+    "titulo": "Redução ao Valor Recuperável de Ativos",
+    "arquivo_original": "NBCTG01(R4).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG01(R4).doc",
+    "revisao": "R4",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-02": {
+    "titulo": "Efeitos das Mudanças nas Taxas de Câmbio e Conversão de Demonstrações Contábeis",
+    "arquivo_original": "NBCTG02(R3).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG02(R3).doc",
+    "revisao": "R3",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-03": {
+    "titulo": "Demonstração dos Fluxos de Caixa",
+    "arquivo_original": "NBCTG03(R3).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG03(R3).doc",
+    "revisao": "R3",
+    "data_publicacao": "2016-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-04": {
+    "titulo": "Ativo Intangível",
+    "arquivo_original": "NBCTG04(R4).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG04(R4).doc",
+    "revisao": "R4",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-05": {
+    "titulo": "Divulgação sobre Partes Relacionadas",
+    "arquivo_original": "NBCTG05(R3).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG05(R3).doc",
+    "revisao": "R3",
+    "data_publicacao": "2014-12-01",
+    "status": "convertida"
+  },
+  "nbc-tg-06": {
+    "titulo": "Arrendamentos",
+    "arquivo_original": "NBCTG06(R3).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG06(R3).doc",
+    "revisao": "R3",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-07": {
+    "titulo": "Subvenção e Assistência Governamentais",
+    "arquivo_original": "NBCTG07(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG07(R2).doc",
+    "revisao": "R2",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-09": {
+    "titulo": "Demonstração do Valor Adicionado (DVA)",
+    "arquivo_original": "NBCTG09(R1).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG09(R1).doc",
+    "revisao": "R1",
+    "data_publicacao": "2024-03-08",
+    "status": "convertida"
+  },
+  "nbc-tg-10": {
+    "titulo": "Pagamento Baseado em Ações",
+    "arquivo_original": "NBCTG10(R3).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG10(R3).doc",
+    "revisao": "R3",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-12": {
+    "titulo": "Ajuste a Valor Presente",
+    "arquivo_original": "NBCTG12(R1).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).doc",
+    "revisao": "R1",
+    "data_publicacao": "2023-11-03",
+    "status": "convertida"
+  },
   "nbc-tg-15": {
     "titulo": "Combinação de Negócios",
     "arquivo_original": "NBCTG15(R4).doc",
@@ -11,7 +99,63 @@
     "titulo": "Estoques",
     "arquivo_original": "NBCTG16(R2).doc",
     "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG16(R2).doc",
-    "revisao": "R1",
+    "revisao": "R2",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-18": {
+    "titulo": "Investimento em Coligada e em Empreendimento Controlado em Conjunto",
+    "arquivo_original": "NBCTG18(R4).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG18(R4).doc",
+    "revisao": "R4",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-19": {
+    "titulo": "Negócios em Conjunto",
+    "arquivo_original": "NBCTG19(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG19(R2).doc",
+    "revisao": "R2",
+    "data_publicacao": "2015-11-06",
+    "status": "convertida"
+  },
+  "nbc-tg-20": {
+    "titulo": "Custos de Empréstimos",
+    "arquivo_original": "NBCTG20(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG20(R2).doc",
+    "revisao": "R2",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-21": {
+    "titulo": "Demonstração Intermediária",
+    "arquivo_original": "NBCTG21(R4).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG21(R4).doc",
+    "revisao": "R4",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-22": {
+    "titulo": "Informações por Segmento",
+    "arquivo_original": "NBCTG22(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG22(R2).doc",
+    "revisao": "R2",
+    "data_publicacao": "2015-11-06",
+    "status": "convertida"
+  },
+  "nbc-tg-23": {
+    "titulo": "Políticas Contábeis, Mudança de Estimativa e Retificação de Erro",
+    "arquivo_original": "NBCTG23(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG23(R2).doc",
+    "revisao": "R2",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-24": {
+    "titulo": "Evento Subsequente",
+    "arquivo_original": "NBCTG24(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG24(R2).doc",
+    "revisao": "R2",
     "data_publicacao": "2017-12-22",
     "status": "convertida"
   },
@@ -20,13 +164,199 @@
     "arquivo_original": "NBCTG25(R2).doc",
     "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG25(R2).doc",
     "revisao": "R2",
-    "data_publicacao": "2017-11-24",
+    "data_publicacao": "2017-12-22",
     "status": "convertida"
   },
-  "nbc-tg-06": {
-    "titulo": "Operações de Arrendamento Mercantil",
-    "url_fonte": "",
+  "nbc-tg-26": {
+    "titulo": "Apresentação das Demonstrações Contábeis",
+    "arquivo_original": "NBCTG26(R5).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG26(R5).doc",
+    "revisao": "R5",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-27": {
+    "titulo": "Ativo Imobilizado",
+    "arquivo_original": "NBCTG27(R4).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG27(R4).doc",
+    "revisao": "R4",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-28": {
+    "titulo": "Propriedade para Investimento",
+    "arquivo_original": "NBCTG28(R4).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG28(R4).doc",
+    "revisao": "R4",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-29": {
+    "titulo": "Ativo Biológico e Produto Agrícola",
+    "arquivo_original": "NBCTG29(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG29(R2).doc",
+    "revisao": "R2",
+    "data_publicacao": "2015-11-06",
+    "status": "convertida"
+  },
+  "nbc-tg-31": {
+    "titulo": "Ativo Não Circulante Mantido para Venda e Operação Descontinuada",
+    "arquivo_original": "NBCTG31(R4).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG31(R4).doc",
+    "revisao": "R4",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-32": {
+    "titulo": "Tributos sobre o Lucro",
+    "arquivo_original": "NBCTG32(R4).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG32(R4).doc",
+    "revisao": "R4",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-33": {
+    "titulo": "Benefícios a Empregados",
+    "arquivo_original": "NBCTG33(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG33(R2).doc",
+    "revisao": "R2",
+    "data_publicacao": "2015-11-06",
+    "status": "convertida"
+  },
+  "nbc-tg-35": {
+    "titulo": "Demonstrações Separadas",
+    "arquivo_original": "NBCTG35(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG35(R2).doc",
+    "revisao": "R2",
+    "data_publicacao": "2014-12-26",
+    "status": "convertida"
+  },
+  "nbc-tg-36": {
+    "titulo": "Demonstrações Consolidadas",
+    "arquivo_original": "NBCTG36(R3).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).doc",
+    "revisao": "R3",
+    "data_publicacao": "2015-11-06",
+    "status": "convertida"
+  },
+  "nbc-tg-37": {
+    "titulo": "Adoção Inicial das Normas Internacionais de Contabilidade",
+    "arquivo_original": "NBCTG37(R5).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG37(R5).doc",
+    "revisao": "R5",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-39": {
+    "titulo": "Instrumentos Financeiros: Apresentação",
+    "arquivo_original": "NBCTG39(R5).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG39(R5).doc",
+    "revisao": "R5",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-40": {
+    "titulo": "Instrumentos Financeiros: Evidenciação",
+    "arquivo_original": "NBCTG40(R3).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG40(R3).doc",
+    "revisao": "R3",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-41": {
+    "titulo": "Resultado por Ação",
+    "arquivo_original": "NBCTG41(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG41(R2).doc",
+    "revisao": "R2",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-42": {
+    "titulo": "Contabilidade em Economia Hiperinflacionária",
+    "arquivo_original": "NBCTG42.doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG42.doc",
     "revisao": "",
-    "status": "pendente"
+    "data_publicacao": "2018-12-21",
+    "status": "convertida"
+  },
+  "nbc-tg-43": {
+    "titulo": "Adoção Inicial das NBC Ts Convergidas em 2009",
+    "arquivo_original": "NBCTG43.doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/RES_1315.doc",
+    "revisao": "",
+    "data_publicacao": "",
+    "status": "convertida"
+  },
+  "nbc-tg-44": {
+    "titulo": "Demonstrações Combinadas",
+    "arquivo_original": "NBCTG44.doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG44.doc",
+    "revisao": "",
+    "data_publicacao": "2013-06-26",
+    "status": "convertida"
+  },
+  "nbc-tg-45": {
+    "titulo": "Divulgação de Participações em Outras Entidades",
+    "arquivo_original": "NBCTG45(R3).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG45(R3).doc",
+    "revisao": "R3",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-46": {
+    "titulo": "Mensuração do Valor Justo",
+    "arquivo_original": "NBCTG46(R2).doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG46(R2).doc",
+    "revisao": "R2",
+    "data_publicacao": "2017-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-47": {
+    "titulo": "Receita de Contrato com Cliente",
+    "arquivo_original": "NBCTG47.doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG47.doc",
+    "revisao": "",
+    "data_publicacao": "2016-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-48": {
+    "titulo": "Instrumentos Financeiros",
+    "arquivo_original": "NBCTG48.doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG48.doc",
+    "revisao": "",
+    "data_publicacao": "2016-12-22",
+    "status": "convertida"
+  },
+  "nbc-tg-49": {
+    "titulo": "Contabilização e Relatório Contábil de Planos de Benefícios de Aposentadoria",
+    "arquivo_original": "NBCTG49.doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG49.doc",
+    "revisao": "",
+    "data_publicacao": "2018-05-24",
+    "status": "convertida"
+  },
+  "nbc-tg-50": {
+    "titulo": "Contratos de Seguro",
+    "arquivo_original": "NBCTG50.doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG50.doc",
+    "revisao": "",
+    "data_publicacao": "2021-09-02",
+    "status": "convertida"
+  },
+  "nbc-tg-51": {
+    "titulo": "Apresentação e Divulgação nas Demonstrações Contábeis",
+    "arquivo_original": "NBCTG51.docx",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG51.docx",
+    "revisao": "",
+    "data_publicacao": "2026-02-25",
+    "status": "convertida"
+  },
+  "nbc-tg-900": {
+    "titulo": "Entidades em Liquidação",
+    "arquivo_original": "NBCTG900.doc",
+    "url_fonte": "https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG900.doc",
+    "revisao": "",
+    "data_publicacao": "2021-04-20",
+    "status": "convertida"
   }
 }

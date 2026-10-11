@@ -1,0 +1,18 @@
+sumario:
+  ids_manuais:
+    "CAPÍTULO 1": "item-1-1"
+    "CAPÍTULO 2": "item-2-1"
+    "CAPÍTULO 3": "item-3-1"
+    "CAPÍTULO 4": "item-4-1"
+    "CAPÍTULO 5": "item-5-1"
+    "CAPÍTULO 6": "item-6-1"
+    "CAPÍTULO 7": "item-7-1"
+    "CAPÍTULO 8": "item-8-1"
+    "VIGÊNCIA": "vigencia"
+    "APÊNDICE": "apendice"
+
+ancoras:
+  - id: "vigencia"
+    antes_de: "Vigência"
+  - id: "apendice"
+    antes_de: "Apêndice – Definições"
