@@ -1,0 +1,27 @@
+# Ambiente virtual Python
+venv/
+
+# Conteúdo regenerável
+data/bruto/
+data/raw/
+
+# Logs de build
+*.log
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes de editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Lock do LibreOffice
+*.~lock.*
