@@ -42,6 +42,9 @@ RAW = DATA / "raw"
 BRUTO = DATA / "bruto"
 OVERRIDES = DATA / "overrides"
 ASSETS = DATA / "assets"
+LAYOUT = DATA / "layout"
+LAYOUT_HEADER = LAYOUT / "header.html"
+LAYOUT_FOOTER = LAYOUT / "footer.html"
 MANIFEST = DATA / "manifest.json"
 
 SITE = RAIZ / "site"
@@ -468,10 +471,10 @@ _NUM = f"({_NUM_PAT})"
 
 
 RE_ITEM_NUM_PLAIN = re.compile(
-    rf"<p>({_NUM_PAT})(?=\.\s|\s)"
+    rf"<p>({_NUM_PAT})(?:\.\s|\s)"
 )
 RE_ITEM_NUM_STRONG = re.compile(
-    rf"<p><strong>({_NUM_PAT})</strong>(?=\.\s|\s)"
+    rf"<p><strong>({_NUM_PAT})</strong>(?:\.\s|\s)"
 )
 
 
@@ -523,7 +526,10 @@ def achatar_listas_ordenadas(html: str) -> tuple[str, int]:
 
             novo = soup.new_tag("p", id=f"item-{num}")
             novo.append(BeautifulSoup(conteudo, "html.parser"))
-            novo.insert(0, f"{num}. ")
+            novo.insert(0, BeautifulSoup(
+                f'<a href="#item-{num}" class="ancora-item">{num}.</a> ',
+                "html.parser",
+            ))
             novos_p.append(novo)
 
         for p in novos_p:
@@ -552,9 +558,10 @@ def adicionar_anchors(html: str) -> tuple[str, list[str]]:
                 return m.group(0)
             vistos.add(item_id)
             ids.append(item_id)
+            ancora = f'<a href="#{item_id}" class="ancora-item">'
             if tem_strong:
-                return f'<p id="{item_id}"><strong>{num}</strong>'
-            return f'<p id="{item_id}">{num}'
+                return f'<p id="{item_id}">{ancora}<strong>{num}.</strong></a> '
+            return f'<p id="{item_id}">{ancora}{num}.</a> '
 
         html = padrao.sub(sub, html)
 
@@ -577,7 +584,11 @@ def restaurar_numeros(html: str) -> tuple[str, int]:
         texto = p.get_text(strip=True)
         if texto.startswith(f"{num}.") or texto.startswith(f"{num} "):
             continue
-        p.insert(0, f"{num}. ")
+        ancora = BeautifulSoup(
+            f'<a href="#{p["id"]}" class="ancora-item">{num}.</a> ',
+            "html.parser",
+        )
+        p.insert(0, ancora)
         count += 1
     return str(soup), count
 
@@ -905,6 +916,31 @@ def linkar_referencias(
 # Cabeçalho + busca
 # ---------------------------------------------------------------------------
 
+def _envolver_html(html: str, titulo_pagina: str, base: str) -> str:
+    """
+    Envolve o fragmento do Pandoc em documento HTML5 completo.
+    `base` é o caminho relativo até a raiz do repositório.
+    """
+    return (
+        '<!DOCTYPE html>\n'
+        '<html lang="pt-BR">\n'
+        '<head>\n'
+        '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f'  <title>{titulo_pagina}</title>\n'
+        f'  <link rel="stylesheet" href="{base}site/css/estilo.css">\n'
+        f'  <script src="{base}site/js/tema.js" defer></script>\n'
+        f'  <script src="{base}site/js/navegacao.js" defer></script>\n'
+        f'  <script src="{base}site/js/projetor.js" defer></script>\n'
+        '</head>\n'
+        '<body>\n'
+        '<main class="conteudo">\n'
+        f'{html}\n'
+        '</main>\n'
+        '</body>\n'
+        '</html>\n'
+    )
+
 def injetar_cabecalho(html: str, slug: str, info: dict) -> str:
     titulo = info.get("titulo", slug)
     revisao = info.get("revisao", "")
@@ -946,6 +982,89 @@ def gerar_indice_busca(slugs: list[str]) -> None:
     escrever_json(SITE / "indice-busca.json", entradas)
     print(f"Índice de busca: {len(entradas)} entradas")
 
+
+# ---------------------------------------------------------------------------
+# Página todas
+# ---------------------------------------------------------------------------
+
+def gerar_pagina_todas(catalogo: dict) -> None:
+    """
+    Gera site/normas/todas.html com a lista completa de normas.
+    Cada norma aparece com link (se convertida) ou marcação de pendente.
+    """
+    def chave_ordenacao(slug: str):
+        m = re.match(r"nbc-tg-(\d+)$", slug)
+        if m:
+            return (0, int(m.group(1)), slug)
+        if slug == "nbc-tg-estrutura-conceitual":
+            return (1, 0, slug)
+        return (2, 0, slug)
+
+    slugs = sorted(catalogo.keys(), key=chave_ordenacao)
+
+    itens = []
+    for slug in slugs:
+        info = catalogo[slug]
+        titulo = info.get("titulo", "")
+        revisao = info.get("revisao", "")
+        status = info.get("status", "pendente")
+
+        numero = slug.replace("nbc-tg-", "").upper()
+        rotulo = f"NBC TG {numero}"
+        if revisao:
+            rotulo += f" ({revisao})"
+
+        if status == "convertida":
+            href = f"{slug}/index.html"
+            classe = "norma-item norma-convertida"
+            marca = ""
+        else:
+            href = f"pendente.html#{slug}"
+            classe = "norma-item norma-pendente"
+            marca = ' <span class="marca-pendente">(pendente)</span>'
+
+        itens.append(
+            f'    <li class="{classe}">\n'
+            f'      <a href="{href}">{rotulo}</a>{marca}\n'
+            f'      <span class="norma-titulo">{titulo}</span>\n'
+            f'    </li>'
+        )
+
+    corpo = "\n".join(itens) if itens else "    <li>Nenhuma norma no catálogo.</li>"
+
+    conteudo = (
+        '<header class="pagina-header">\n'
+        '  <h1>Normas disponíveis</h1>\n'
+        '  <p>Lista completa das normas catalogadas. As ainda não convertidas '
+        'aparecem marcadas como pendentes.</p>\n'
+        '</header>\n'
+        '<ul class="lista-normas">\n'
+        f'{corpo}\n'
+        '</ul>'
+    )
+
+    html = _envolver_html(conteudo, "Normas disponíveis — NBC", "../../")
+    html = _injetar_layout(html, "../../")
+
+    destino = NORMAS / "todas.html"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(html, encoding="utf-8")
+    print(f"Página de todas as normas: {len(slugs)} normas listadas")
+
+def gerar_pagina_estatica(nome: str, titulo: str, destino: Path, base: str) -> None:
+    """
+    Gera uma página estática a partir de data/layout/<nome>.html.
+    `base` é o caminho relativo até a raiz ('./' na raiz, '../../' em site/normas/).
+    """
+    origem = LAYOUT / f"{nome}.html"
+    if not origem.exists():
+        return
+    conteudo = origem.read_text(encoding="utf-8").strip()
+    html = _envolver_html(conteudo, titulo, base)
+    html = _injetar_layout(html, base)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(html, encoding="utf-8")
+    print(f"{nome}.html gerado")
 
 # ---------------------------------------------------------------------------
 # Página de normas pendentes
@@ -996,27 +1115,17 @@ def gerar_pagina_pendentes(catalogo: dict) -> None:
         "  <p>Nenhuma norma pendente no catálogo.</p>"
     )
 
-    html = (
-        '<!DOCTYPE html>\n'
-        '<html lang="pt-BR">\n'
-        '<head>\n'
-        '<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        '<title>Normas pendentes — NBC</title>\n'
-        '</head>\n'
-        '<body>\n'
-        '<header class="pendentes-header">\n'
-        '  <p><a href="../index.html">← Voltar para a home</a></p>\n'
+    conteudo = (
+        '<header class="pagina-header">\n'
         '  <h1>Normas ainda não convertidas</h1>\n'
         '  <p>Esta página lista as normas referenciadas nas NBCs já convertidas '
         'que ainda não estão disponíveis em HTML neste site.</p>\n'
         '</header>\n'
-        '<main>\n'
-        f'{corpo}\n'
-        '</main>\n'
-        '</body>\n'
-        '</html>\n'
+        f'{corpo}'
     )
+
+    html = _envolver_html(conteudo, "Normas pendentes — NBC", "../../")
+    html = _injetar_layout(html, "../../")
 
     destino = NORMAS / "pendente.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
@@ -1100,6 +1209,27 @@ def reparar_links_internos(html: str) -> tuple[str, int]:
 
     return str(soup), n_corrigidos
 
+def _carregar_partial(caminho: Path) -> str:
+    """Lê um parcial de layout (header, footer). Retorna vazio se não existir."""
+    if not caminho.exists():
+        return ""
+    return caminho.read_text(encoding="utf-8").strip()
+
+
+def _injetar_layout(html: str, base: str) -> str:
+    """
+    Injeta header e footer do site em um HTML.
+    `base` é o caminho relativo até a raiz do repositório
+    ('../../../' numa norma, '../../' em pendente.html e todas.html).
+    """
+    header = _carregar_partial(LAYOUT_HEADER).replace("{{BASE}}", base)
+    footer = _carregar_partial(LAYOUT_FOOTER).replace("{{BASE}}", base)
+
+    if header:
+        html = re.sub(r"(<body[^>]*>)", r"\1\n" + header, html, count=1)
+    if footer:
+        html = re.sub(r"(</body>)", footer + r"\n\1", html, count=1)
+    return html
 
 def cmd_build(slugs: list[str]) -> int:
     catalogo = _carregar_catalogo()
@@ -1121,6 +1251,13 @@ def cmd_build(slugs: list[str]) -> int:
         # 1. Normaliza caminhos de imagem
         html = html.replace(f"{slug}.media/media/", "media/")
         html = html.replace(f"{slug}.media/", "media/")
+
+        # 1a. Envolve o fragmento do Pandoc em documento HTML5
+        info = catalogo.get(slug, {})
+        titulo_pagina = f"NBC TG {slug.replace('nbc-tg-', '').upper()}"
+        if info.get("titulo"):
+            titulo_pagina += f" — {info['titulo']}"
+        html = _envolver_html(html, titulo_pagina, "../../../")
 
         # 1b. Remove marcadores de tradução (Trados)
         html, n_trados = _limpar_marcadores_trados(html)
@@ -1182,8 +1319,11 @@ def cmd_build(slugs: list[str]) -> int:
         if n_corrigidos:
             log(slug, f"{n_corrigidos} links internos corrigidos por fallback")
 
-        # 10. Cabeçalho
+        # 10. Cabeçalho da norma
         html = injetar_cabecalho(html, slug, catalogo.get(slug, {}))
+
+        # 10b. Header e footer do site
+        html = _injetar_layout(html, "../../../")
 
         # 11. Salva
         destino = NORMAS / slug / "index.html"
@@ -1196,6 +1336,26 @@ def cmd_build(slugs: list[str]) -> int:
     manifest.salvar()
     gerar_indice_busca([s for s in catalogo if (NORMAS / s / "index.html").exists()])
     gerar_pagina_pendentes(catalogo)
+    gerar_pagina_todas(catalogo)
+        # Páginas estáticas da raiz
+    gerar_pagina_estatica(
+        "home",
+        "Normas Brasileiras de Contabilidade",
+        RAIZ / "index.html",
+        "./",
+    )
+    gerar_pagina_estatica(
+        "sobre",
+        "Sobre — Normas Brasileiras de Contabilidade",
+        RAIZ / "sobre.html",
+        "./",
+    )
+    gerar_pagina_estatica(
+        "faq",
+        "Perguntas frequentes — Normas Brasileiras de Contabilidade",
+        RAIZ / "faq.html",
+        "./",
+    )
     return 0 if erros == 0 else 1
 
 
