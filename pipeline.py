@@ -61,22 +61,26 @@ INTERATIVO = True
 # ---------------------------------------------------------------------------
 
 def sha256(valor: str | bytes) -> str:
+    """Calcula o hash SHA-256 de um texto ou bytes para verificar integridade."""
     if isinstance(valor, str):
         valor = valor.encode("utf-8")
     return hashlib.sha256(valor).hexdigest()
 
 
 def log(slug: str, msg: str) -> None:
+    """Exibe mensagens padronizadas no terminal indicando a norma atual."""
     print(f"[{slug}] {msg}")
 
 
 def ler_json(caminho: Path, default: Any = None) -> Any:
+    """Lê um arquivo JSON com segurança; retorna o valor padrão se não existir."""
     if not caminho.exists():
         return default if default is not None else {}
     return json.loads(caminho.read_text(encoding="utf-8"))
 
 
 def escrever_json(caminho: Path, dados: Any) -> None:
+    """Salva dados em formato JSON criando as pastas necessárias."""
     caminho.parent.mkdir(parents=True, exist_ok=True)
     caminho.write_text(
         json.dumps(dados, ensure_ascii=False, indent=2),
@@ -85,10 +89,12 @@ def escrever_json(caminho: Path, dados: Any) -> None:
 
 
 def _tem_comando(nome: str) -> bool:
+    """Verifica se um programa externo (ex: soffice, pandoc) está instalado."""
     return shutil.which(nome) is not None
 
 
 def _perguntar_sn(pergunta: str, padrao: bool = False) -> bool:
+    """Faz uma pergunta de Sim/Não no terminal (respeita a flag -y)."""
     if not INTERATIVO:
         return padrao
     sufixo = "[S/n]" if padrao else "[s/N]"
@@ -102,6 +108,7 @@ def _perguntar_sn(pergunta: str, padrao: bool = False) -> bool:
 
 
 def _slugify(texto: str) -> str:
+    """Transforma um título em um identificador amigável para URL/id."""
     texto = unicodedata.normalize("NFKD", texto)
     texto = texto.encode("ascii", "ignore").decode("ascii")
     texto = texto.lower()
@@ -133,11 +140,11 @@ def _carregar_catalogo() -> dict:
 def _anchor_id(numero: str) -> str:
     """
     Converte número de item em id de anchor.
-      '5'    → 'item-5'
-      '1.1'  → 'item-1-1'
-      'B18'  → 'item-b18'
+      '5'     → 'item-5'
+      '1.1'   → 'item-1-1'
+      'B18'   → 'item-b18'
       'SP1.2' → 'item-sp1-2'
-      'C3.2' → 'item-c3-2'
+      'C3.2'  → 'item-c3-2'
     """
     return "item-" + numero.replace(".", "-").lower()
 
@@ -147,6 +154,7 @@ def _anchor_id(numero: str) -> str:
 # ---------------------------------------------------------------------------
 
 class Manifest:
+    """Gerencia os hashes dos arquivos para detectar alterações inesperadas."""
     def __init__(self, caminho: Path = MANIFEST):
         self.caminho = caminho
         self.dados = ler_json(caminho, default={})
@@ -359,9 +367,9 @@ def _limpar_marcadores_trados(html: str) -> tuple[str, int]:
     Formato no HTML (com < > escapados pelo Pandoc):
       {N&gt;...&lt;}PPP{&gt;...&lt;N}
 
-    Mantém só o conteúdo do segundo segmento (tradução em português),
-    descartando o primeiro (inglês original). Remove tags <sub>/<sup>
-    órfãs que o Pandoc insere em volta dos marcadores.
+    Aceita tags <sub>/<sup> e quebras de parágrafo no meio do marcador —
+    o Pandoc frequentemente separa os componentes em <p> distintos quando
+    há <sub> envolvendo o marcador.
     """
     padrao = re.compile(
         r"\{[0-9]+&gt;.*?&lt;[0-9]*\}[0-9]*\{&gt;(.*?)&lt;[0-9]+\}",
@@ -374,6 +382,81 @@ def _limpar_marcadores_trados(html: str) -> tuple[str, int]:
         return alvo
 
     return padrao.subn(sub, html)
+
+
+def _limpar_sub_orfao(html: str) -> tuple[str, int]:
+    """
+    Remove <sub>/<sup> que contêm apenas fragmentos de marcadores Trados
+    (ex: <sub>&lt;0}</sub>, <sub>{0&gt;</sub>) e <p> vazios que sobram.
+    """
+    padrao = re.compile(
+        r"<su[bp]>\s*\{?[0-9]*&gt;?\s*</su[bp]>|"
+        r"<su[bp]>\s*&lt;[0-9]*\}?\s*</su[bp]>",
+        re.IGNORECASE,
+    )
+    novo, n = padrao.subn("", html)
+    novo, n2 = re.subn(r"<p>\s*</p>", "", novo)
+    return novo, n + n2
+
+
+def _limpar_trados_incompletos(html: str) -> tuple[str, int]:
+    """
+    Segunda passada de Trados: lida com marcadores truncados (sem <N}
+    de fechamento), que aparecem quando o Pandoc quebra o marcador em
+    vários <p> com <sub>/<em> intercalado.
+
+    Estratégia:
+      1. Se há {N&gt;...&lt;}PPP{&gt;}TARGET sem <N}, mantém só TARGET
+         (captura até próximo marcador, </p> ou fim do arquivo).
+      2. Remove qualquer fragmento de marcador que sobrar.
+    """
+    count = 0
+
+    padrao_inc = re.compile(
+        r"\{[0-9]+&gt;(?:(?!\{&gt;).)*?&lt;[0-9]*\}[0-9]*\{&gt;"
+        r"(.*?)"
+        r"(?=\{[0-9]+&gt;|</p>|$)",
+        re.DOTALL,
+    )
+
+    def sub_inc(m: re.Match) -> str:
+        nonlocal count
+        count += 1
+        return m.group(1)
+
+    html = padrao_inc.sub(sub_inc, html)
+
+    # Fallback: remove qualquer peça de marcador que sobrou
+    novo, n = re.subn(
+        r"\{[0-9]+&gt;|&lt;[0-9]*\}[0-9]*\{&gt;|&lt;[0-9]+\}",
+        "",
+        html,
+    )
+    count += n
+
+    return novo, count
+
+
+def _limpar_tags_vazias(html: str) -> tuple[str, int]:
+    """
+    Remove tags de formatação vazias que sobraram dos marcadores Trados.
+    Roda em loop para pegar tags aninhadas (ex: <em><strong></strong></em>).
+    Aceita espaços normais, nbsp e caracteres invisíveis Unicode
+    (zero-width space, BOM, etc) dentro da tag vazia.
+    """
+    padrao = re.compile(
+        r"<(em|strong|i|b|sub|sup|u|s|del|ins)>"
+        r"(?:[\s\u00a0\u200b\u200c\u200d\ufeff]|&nbsp;|&#8203;|&#x200b;)*"
+        r"</\1>",
+        re.IGNORECASE,
+    )
+    total = 0
+    anterior = None
+    while anterior != html:
+        anterior = html
+        html, n = padrao.subn("", html)
+        total += n
+    return html, total
 
 
 # ---------------------------------------------------------------------------
@@ -455,39 +538,54 @@ def _aplicar_ancoras(html: str, override: dict) -> tuple[str, list[str]]:
 
 
 # ---------------------------------------------------------------------------
-# Padrões de número de item (aceita prefixo alfabético + SP + sufixo)
+# Padrões de número de item
 # ---------------------------------------------------------------------------
 
 # Bloco que casa um número de item, com prefixo e sufixo opcionais.
-#   '5'    → número puro
-#   '1.1'  → com sub-nível
-#   '2.6'  → com sub-nível
-#   'B18'  → prefixo alfabético (itens de apêndice)
-#   'C3.2' → prefixo + sub-nível
-#   'SP1.1' → prefixo especial (Structure Principles)
-#   '112A' → sufixo alfabético
 _NUM_PAT = r"(?:SP)?(?:[A-Z])?\d+(?:\.\d+)*(?:[A-Z])?"
 _NUM = f"({_NUM_PAT})"
 
-
+# Grupo 1: número do item
+# Grupo 2: ponto '.' (se existir no original) ou vazio
+# Grupo 3: espaço após o número/ponto
 RE_ITEM_NUM_PLAIN = re.compile(
-    rf"<p>({_NUM_PAT})(?:\.\s|\s)"
+    rf"<p>({_NUM_PAT})(\.?)(\s+)"
 )
 RE_ITEM_NUM_STRONG = re.compile(
-    rf"<p><strong>({_NUM_PAT})</strong>(?:\.\s|\s)"
+    rf"<p><strong>({_NUM_PAT})(\.?)</strong>(\.?)(\s+)"
 )
+
+
+def _parece_item_valido(num: str, tem_ponto: bool, resto_html: str) -> bool:
+    """
+    Verifica se um número no início do parágrafo é realmente um número de item
+    da norma, evitando transformar anos (ex: '2025 foi...') ou quantidades
+    em itens por engano.
+    """
+    if tem_ponto or "." in num or any(c.isalpha() for c in num):
+        return True
+
+    if len(num) >= 4:
+        return False
+
+    texto_limpo = re.sub(r"^(\s|<[^>]+>)+", "", resto_html)
+    if texto_limpo and (texto_limpo[0].isupper() or texto_limpo[0] in "([\"'“"):
+        return True
+
+    return False
 
 
 def achatar_listas_ordenadas(html: str) -> tuple[str, int]:
     """
-    Converte <ol type="1"> top-level em <p id="item-N">N. texto</p>.
+    Converte <ol type="1"> top-level em <p id="item-N">N. texto</p>,
+    preservando integralmente parágrafos secundários, alíneas (<ol type="a">),
+    <ul> e tabelas que estejam dentro de cada <li>.
 
-    Preserva:
-      - <ol type="a">, "i", "A", "I" (sub-itens alfabéticos/romanos)
-      - <ol> aninhado dentro de <li>
-      - <ol> dentro de <section class="footnotes"> (notas de rodapé)
+    Se o texto do <li> já começar com um número explícito da norma (ex: '14A.'),
+    preserva o número original em vez de sobrescrever pelo contador automático.
 
-    Respeita o atributo start="N".
+    Defesa: não achata listas que ainda contêm marcadores Trados não removidos,
+    pois elas são artefatos de tradução, não listas numeradas da norma.
     """
     soup = BeautifulSoup(html, "html.parser")
     n_achatadas = 0
@@ -504,36 +602,72 @@ def achatar_listas_ordenadas(html: str) -> tuple[str, int]:
         if tipo != "1":
             continue
 
+        # Defesa: não achatar listas que contêm marcadores Trados não removidos
+        if ol.find(string=re.compile(r"\{[0-9]+&gt;|\{&gt;")):
+            continue
+
         try:
             inicio = int(ol.get("start", 1))
         except (TypeError, ValueError):
             inicio = 1
 
-        novos_p = []
+        elementos_extraidos = []
+
         for i, li in enumerate(ol.find_all("li", recursive=False)):
             if li.attrs is None or li.parent is None:
                 continue
 
-            num = inicio + i
+            num_padrao = str(inicio + i)
+            filhos = list(li.children)
+            primeiro_p = li.find("p", recursive=False)
 
-            p_interno = li.find("p", recursive=False)
-            if p_interno is not None:
-                conteudo = p_interno.decode_contents()
+            if primeiro_p is not None:
+                conteudo_p = primeiro_p.decode_contents()
+                m_explicito = re.match(rf"^\s*({_NUM_PAT})\.\s+", conteudo_p)
+                if m_explicito:
+                    num_real = m_explicito.group(1)
+                    conteudo_p = conteudo_p[m_explicito.end():]
+                else:
+                    num_real = num_padrao
+
+                item_id = _anchor_id(num_real)
+                primeiro_p["id"] = item_id
+                primeiro_p.clear()
+                primeiro_p.append(BeautifulSoup(
+                    f'<a href="#{item_id}" class="ancora-item">{num_real}.</a> {conteudo_p}',
+                    "html.parser",
+                ))
+
+                for filho in filhos:
+                    elementos_extraidos.append(filho.extract())
             else:
-                conteudo = li.decode_contents()
+                blocos_secundarios = []
+                html_inline = []
+                for filho in filhos:
+                    if hasattr(filho, "name") and filho.name in ("ol", "ul", "table", "div", "blockquote", "pre"):
+                        blocos_secundarios.append(filho.extract())
+                    else:
+                        html_inline.append(str(filho.extract()))
 
-            conteudo = re.sub(r"^\s*\d+\.\s*", "", conteudo)
+                conteudo = "".join(html_inline).strip()
+                m_explicito = re.match(rf"^\s*({_NUM_PAT})\.\s+", conteudo)
+                if m_explicito:
+                    num_real = m_explicito.group(1)
+                    conteudo = conteudo[m_explicito.end():]
+                else:
+                    num_real = num_padrao
 
-            novo = soup.new_tag("p", id=f"item-{num}")
-            novo.append(BeautifulSoup(conteudo, "html.parser"))
-            novo.insert(0, BeautifulSoup(
-                f'<a href="#item-{num}" class="ancora-item">{num}.</a> ',
-                "html.parser",
-            ))
-            novos_p.append(novo)
+                item_id = _anchor_id(num_real)
+                novo_p = soup.new_tag("p", id=item_id)
+                novo_p.append(BeautifulSoup(
+                    f'<a href="#{item_id}" class="ancora-item">{num_real}.</a> {conteudo}',
+                    "html.parser",
+                ))
+                elementos_extraidos.append(novo_p)
+                elementos_extraidos.extend(blocos_secundarios)
 
-        for p in novos_p:
-            ol.insert_before(p)
+        for elem in elementos_extraidos:
+            ol.insert_before(elem)
         ol.decompose()
         n_achatadas += 1
 
@@ -544,38 +678,63 @@ def adicionar_anchors(html: str) -> tuple[str, list[str]]:
     """
     Adiciona id em <p>N. ...</p>, <p><strong>N</strong> ...</p>,
     e variações com prefixo alfabético (B18, C3), SP ou sufixo (112A).
+
+    Preserva fielmente a pontuação original e valida números puros
+    para não transformar anos ou quantidades em itens.
     """
-    vistos: set[str] = set()
+    vistos: set[str] = set(re.findall(r'\bid="(item-[\w-]+)"', html))
     ids: list[str] = []
 
-    def substituir(padrao, tem_strong: bool):
-        nonlocal html
+    def sub_strong(m: re.Match) -> str:
+        num = m.group(1)
+        ponto_dentro = m.group(2)
+        ponto_fora = m.group(3)
+        espaco = m.group(4)
+        tem_ponto = bool(ponto_dentro or ponto_fora)
+        resto = html[m.end():m.end() + 80]
 
-        def sub(m: re.Match) -> str:
-            num = m.group(1)
-            item_id = _anchor_id(num)
-            if item_id in vistos:
-                return m.group(0)
-            vistos.add(item_id)
-            ids.append(item_id)
-            ancora = f'<a href="#{item_id}" class="ancora-item">'
-            if tem_strong:
-                return f'<p id="{item_id}">{ancora}<strong>{num}.</strong></a> '
-            return f'<p id="{item_id}">{ancora}{num}.</a> '
+        if not _parece_item_valido(num, tem_ponto, resto):
+            return m.group(0)
 
-        html = padrao.sub(sub, html)
+        item_id = _anchor_id(num)
+        if item_id in vistos:
+            return m.group(0)
+        vistos.add(item_id)
+        ids.append(item_id)
 
-    substituir(RE_ITEM_NUM_STRONG, True)
-    substituir(RE_ITEM_NUM_PLAIN, False)
+        ancora = f'<a href="#{item_id}" class="ancora-item">'
+        return f'<p id="{item_id}">{ancora}<strong>{num}{ponto_dentro}</strong>{ponto_fora}</a>{espaco}'
+
+    html = RE_ITEM_NUM_STRONG.sub(sub_strong, html)
+
+    def sub_plain(m: re.Match) -> str:
+        num = m.group(1)
+        ponto = m.group(2)
+        espaco = m.group(3)
+        tem_ponto = bool(ponto)
+        resto = html[m.end():m.end() + 80]
+
+        if not _parece_item_valido(num, tem_ponto, resto):
+            return m.group(0)
+
+        item_id = _anchor_id(num)
+        if item_id in vistos:
+            return m.group(0)
+        vistos.add(item_id)
+        ids.append(item_id)
+
+        ancora = f'<a href="#{item_id}" class="ancora-item">'
+        return f'<p id="{item_id}">{ancora}{num}{ponto}</a>{espaco}'
+
+    html = RE_ITEM_NUM_PLAIN.sub(sub_plain, html)
 
     return html, ids
 
 
 def restaurar_numeros(html: str) -> tuple[str, int]:
     """
-    Garante que <p id="item-N"> (apenas números puros, sem prefixo
-    alfabético) comece com o número literal. Prefixos alfabéticos
-    (B18, C3) já carregam o número no texto original — não são tocados.
+    Garante que <p id="item-N"> comece com o número literal caso o Pandoc
+    o tenha omitido.
     """
     soup = BeautifulSoup(html, "html.parser")
     count = 0
@@ -631,10 +790,6 @@ def linkar_sumario(html: str, override: dict) -> tuple[str, list[str]]:
 
     Detecta tabelas cujo PRIMEIRO <tr> contém uma das palavras-chave:
     'sumário', 'sumario', 'índice', 'indice', 'conteúdo', 'conteudo'.
-
-    Aceita itens como '5', '1.1', 'SP1.1', 'B18', 'C3.2'.
-    A coluna de título é a primeira célula NÃO-vazia de cada linha
-    (tolera layouts que deixam a primeira célula em branco por decoração).
     """
     soup = BeautifulSoup(html, "html.parser")
 
@@ -726,25 +881,19 @@ def linkar_sumario(html: str, override: dict) -> tuple[str, list[str]]:
 
 
 # ---------------------------------------------------------------------------
-# Linkagem de referências — blocos reutilizáveis
+# Linkagem de referências
 # ---------------------------------------------------------------------------
 
-# Espaço normal ou nbsp (U+00A0) — o Pandoc às vezes insere nbsp entre palavras.
 _ESP = r"[\s\u00a0]"
 
-# Verbo introdutório opcional: 'ver', 'vide', 'conforme', 'de acordo com'.
 _VERBO_REF = rf"(?:(?:ver|vide|conforme|de{_ESP}+acordo{_ESP}+com){_ESP}+)?"
 
-# Artigo ou contração opcional: 'no', 'do', 'ao', 'pelo', 'para o',
-# 'o', 'os', 'a', 'as'.
 _ARTIGO_REF = (
     rf"(?:(?:n[oa]s?|d[oa]s?|a[oa]s?|pel[oa]s?|para{_ESP}+[oa]s?|[oa]s?){_ESP}+)?"
 )
 
-# Palavra 'item' ou 'itens'.
 _PALAVRA_ITEM = r"ite[mn]s?"
 
-# Intervalo opcional depois do primeiro número: 'a 65', 'e 52', 'B8'.
 _INTERVALO_REF = rf"(?:{_ESP}+(?:a|e|até|–|—|-){_ESP}+{_NUM_PAT})?"
 
 
@@ -754,16 +903,11 @@ def _link_item_ref(m: re.Match) -> str:
     return f'<a href="{href}">{m.group(0)}</a>'
 
 
-# Padrão intra-norma: item da própria norma.
 _RE_INTRA = re.compile(
     rf"\b{_VERBO_REF}{_ARTIGO_REF}{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_INTERVALO_REF}",
     re.IGNORECASE,
 )
 
-
-# Cross-norma, norma primeiro:
-#   'NBC TG 38, item 5'
-#   'NBC TG 46, itens B18 a B22'
 RE_NBC_ITEM_NUM_FIRST = re.compile(
     rf"\bNBC{_ESP}+TG{_ESP}+(\d{{1,3}})"
     rf"{_ESP}*[,;–—\-]?{_ESP}*"
@@ -771,10 +915,6 @@ RE_NBC_ITEM_NUM_FIRST = re.compile(
     re.IGNORECASE,
 )
 
-# Cross-norma, item primeiro:
-#   'no item 60 a 65 da NBC TG 47'
-#   'nos itens B3 a B8 da NBC TG 06'
-#   'no item 112A também da NBC TG 47'
 RE_ITEM_DA_NBC = re.compile(
     rf"\b{_ARTIGO_REF}{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_INTERVALO_REF}"
     rf"(?:{_ESP}+também)?{_ESP}+d[ao]{_ESP}+NBC{_ESP}+TG{_ESP}+(\d{{1,3}})",
@@ -783,13 +923,33 @@ RE_ITEM_DA_NBC = re.compile(
 
 RE_NBC = re.compile(r"\bNBC\s+TG\s+(\d{1,3}|ESTRUTURA\s+CONCEITUAL)\b")
 
-# Expansão de listas: "NBC TG 38, 39 e 40" → três links
 RE_LISTA_NBC = re.compile(
     r"\b(NBCs?)\s+TG\s+(\d{1,3})"
     r"((?:\s*,\s*\d{1,3}|\s+e\s+\d{1,3})+)",
     re.IGNORECASE,
 )
 RE_PARTE_SUFIXO = re.compile(r"(\s*,\s*|\s+e\s+)(\d{1,3})")
+
+RE_DIVISAO_FRASE = re.compile(
+    r"(</?(?:p|li|td|th|h[1-6]|div|blockquote|tr|table|section)\b[^>]*>|(?<!\d)[.!?;](?=\s|<|$))",
+    re.IGNORECASE,
+)
+
+# Só considera "outra norma" quando há sigla/expressão explícita,
+# sem incluir "dessa norma" / "daquela norma" (que apontam pra norma atual).
+RE_OUTRA_NORMA_NA_FRASE = re.compile(
+    r"(\bNBC\s+TG\s+(?:\d{1,3}|ESTRUTURA\s+CONCEITUAL)\b"
+    r"|\b(?:ITG|CTG|CPC|IAS|IFRS)\s*\d+\b)",
+    re.IGNORECASE,
+)
+
+# Captura sigla e número separadamente para checar se é a mesma norma
+RE_POSFIXO_EXTERNO = re.compile(
+    r"^[\s\u00a0]+(?:d[oa]s?|n[oa]s?)?[\s\u00a0]*"
+    r"(?:(NBC|ITG|CTG|CPC|IAS|IFRS|Lei|Instrução|Resolução)"
+    r"[\s\u00a0]*(\d+(?:\.\d+)*)?)",
+    re.IGNORECASE,
+)
 
 
 def _resolver_slug(grupo: str) -> str | None:
@@ -812,20 +972,97 @@ def _aplicar_fora_de_links(html: str, funcao) -> str:
     return "".join(partes)
 
 
+def _frase_menciona_outra_norma(frase_html: str, slug_atual: str) -> bool:
+    """
+    Retorna True se o trecho da frase mencionar outra NBC TG diferente da norma atual.
+    """
+    for m_href in re.finditer(r'href="\.\./([^/"]+)', frase_html):
+        alvo = m_href.group(1)
+        if alvo != slug_atual:
+            return True
+
+    texto_limpo = re.sub(r"<[^>]+>", "", frase_html)
+
+    for m_nbc in RE_NBC.finditer(texto_limpo):
+        slug_citado = _resolver_slug(m_nbc.group(1))
+        if slug_citado and slug_citado != slug_atual:
+            return True
+
+    for m_ext in RE_OUTRA_NORMA_NA_FRASE.finditer(texto_limpo):
+        trecho = m_ext.group(0)
+        m_tg = RE_NBC.search(trecho)
+        if m_tg:
+            slug_citado = _resolver_slug(m_tg.group(1))
+            if slug_citado == slug_atual:
+                continue
+        return True
+
+    return False
+
+
+def _linkar_intra_seguro_por_frase(html: str, slug_atual: str) -> str:
+    """
+    Percorre o documento frase por frase e bloqueia link intra-norma
+    apenas quando a frase cita explicitamente OUTRA norma diferente da atual.
+    """
+    pedacos = RE_DIVISAO_FRASE.split(html)
+
+    for idx in range(0, len(pedacos), 2):
+        frase = pedacos[idx]
+        if not frase or ("item" not in frase.lower() and "itens" not in frase.lower()):
+            continue
+
+        subpartes = re.split(r"(<a\b[^>]*>.*?</a>)", frase, flags=re.DOTALL)
+        historico_frase = ""
+
+        for j, subparte in enumerate(subpartes):
+            if subparte.startswith("<a "):
+                historico_frase += subparte
+                continue
+
+            def sub_item(m: re.Match, _subparte=subparte, _j=j) -> str:
+                antes = historico_frase + _subparte[:m.start()]
+                depois = _subparte[m.end():] + "".join(subpartes[_j + 1:])
+
+                if _frase_menciona_outra_norma(antes, slug_atual):
+                    return m.group(0)
+
+                texto_depois = re.sub(r"<[^>]+>", "", depois[:80])
+                m_posf = RE_POSFIXO_EXTERNO.search(texto_depois)
+                if m_posf:
+                    sigla = (m_posf.group(1) or "").upper()
+                    numero = m_posf.group(2)
+                    if sigla == "NBC" and numero:
+                        slug_citado = _resolver_slug(numero)
+                        if slug_citado != slug_atual:
+                            return m.group(0)
+                    elif sigla in ("ITG", "CTG", "CPC", "IAS", "IFRS", "LEI", "INSTRUÇÃO", "RESOLUÇÃO"):
+                        return m.group(0)
+
+                return _link_item_ref(m)
+
+            nova = _RE_INTRA.sub(sub_item, subparte)
+            historico_frase += subparte
+            subpartes[j] = nova
+
+        pedacos[idx] = "".join(subpartes)
+
+    return "".join(pedacos)
+
+
 def linkar_referencias(
     html: str,
     catalogo: dict,
     slug_atual: str,
 ) -> tuple[str, list[str], list[str]]:
     """
-    Linka referências a outras normas.
+    Linka referências a outras normas e a itens da própria norma com trava de segurança.
 
     Comportamento:
       - Norma convertida          → link pra ../<slug>/index.html
       - Norma catalogada pendente → link pra ../pendente.html#<slug>
       - Norma não catalogada      → texto puro + reportada em nao_catalogadas
-
-    Retorna (html, pendentes_linkadas, nao_catalogadas).
+      - Item intra-norma          → link pra #item-X (apenas se a frase não citar outra norma)
     """
     pendentes: set[str] = set()
     nao_catalogadas: set[str] = set()
@@ -843,7 +1080,6 @@ def linkar_referencias(
         pendentes.add(slug)
         return f"../pendente.html#{slug}"
 
-    # ---- 0. Expansão de listas: "NBC TG 38, 39 e 40" ----
     def passo_listas(trecho: str) -> str:
         def sub(m: re.Match) -> str:
             prefixo = m.group(1)
@@ -870,7 +1106,6 @@ def linkar_referencias(
 
     html = _aplicar_fora_de_links(html, passo_listas)
 
-    # ---- 1. Cross-norma com item específico ----
     def passo_cross_item(trecho: str) -> str:
         def sub_norma_primeiro(m: re.Match) -> str:
             href = _gerar_link(m.group(1))
@@ -892,7 +1127,6 @@ def linkar_referencias(
 
     html = _aplicar_fora_de_links(html, passo_cross_item)
 
-    # ---- 2. Cross-norma geral ----
     def passo_cross_geral(trecho: str) -> str:
         def sub(m: re.Match) -> str:
             href = _gerar_link(m.group(1))
@@ -903,11 +1137,7 @@ def linkar_referencias(
 
     html = _aplicar_fora_de_links(html, passo_cross_geral)
 
-    # ---- 3. Intra-norma ----
-    def passo_intra(trecho: str) -> str:
-        return _RE_INTRA.sub(_link_item_ref, trecho)
-
-    html = _aplicar_fora_de_links(html, passo_intra)
+    html = _linkar_intra_seguro_por_frase(html, slug_atual)
 
     return html, sorted(pendentes), sorted(nao_catalogadas)
 
@@ -917,10 +1147,6 @@ def linkar_referencias(
 # ---------------------------------------------------------------------------
 
 def _envolver_html(html: str, titulo_pagina: str, base: str) -> str:
-    """
-    Envolve o fragmento do Pandoc em documento HTML5 completo.
-    `base` é o caminho relativo até a raiz do repositório.
-    """
     return (
         '<!DOCTYPE html>\n'
         '<html lang="pt-BR">\n'
@@ -940,6 +1166,7 @@ def _envolver_html(html: str, titulo_pagina: str, base: str) -> str:
         '</body>\n'
         '</html>\n'
     )
+
 
 def injetar_cabecalho(html: str, slug: str, info: dict) -> str:
     titulo = info.get("titulo", slug)
@@ -984,14 +1211,10 @@ def gerar_indice_busca(slugs: list[str]) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Página todas
+# Páginas auxiliares
 # ---------------------------------------------------------------------------
 
 def gerar_pagina_todas(catalogo: dict) -> None:
-    """
-    Gera site/normas/todas.html com a lista completa de normas.
-    Cada norma aparece com link (se convertida) ou marcação de pendente.
-    """
     def chave_ordenacao(slug: str):
         m = re.match(r"nbc-tg-(\d+)$", slug)
         if m:
@@ -1051,11 +1274,8 @@ def gerar_pagina_todas(catalogo: dict) -> None:
     destino.write_text(html, encoding="utf-8")
     print(f"Página de todas as normas: {len(slugs)} normas listadas")
 
+
 def gerar_pagina_estatica(nome: str, titulo: str, destino: Path, base: str) -> None:
-    """
-    Gera uma página estática a partir de data/layout/<nome>.html.
-    `base` é o caminho relativo até a raiz ('./' na raiz, '../../' em site/normas/).
-    """
     origem = LAYOUT / f"{nome}.html"
     if not origem.exists():
         return
@@ -1066,9 +1286,6 @@ def gerar_pagina_estatica(nome: str, titulo: str, destino: Path, base: str) -> N
     destino.write_text(html, encoding="utf-8")
     print(f"{nome}.html gerado")
 
-# ---------------------------------------------------------------------------
-# Página de normas pendentes
-# ---------------------------------------------------------------------------
 
 def gerar_pagina_pendentes(catalogo: dict) -> None:
     pendentes = [
@@ -1184,9 +1401,6 @@ def reparar_links_internos(html: str) -> tuple[str, int]:
     """
     Corrige href="#item-X-Y-Z" que apontam pra anchors inexistentes.
     Estratégia: se #item-3-1-1 não existe, tenta #item-3-1, depois #item-3.
-
-    Cobre o caso em que o sumário usa numeração mais profunda do que o corpo
-    (ex: sumário diz 3.1.1, corpo tem 3.1).
     """
     soup = BeautifulSoup(html, "html.parser")
 
@@ -1194,7 +1408,7 @@ def reparar_links_internos(html: str) -> tuple[str, int]:
 
     n_corrigidos = 0
     for a in soup.find_all("a", href=re.compile(r"^#item-")):
-        alvo = a["href"][1:]  # remove '#'
+        alvo = a["href"][1:]
         if alvo in ids_existentes:
             continue
 
@@ -1209,19 +1423,14 @@ def reparar_links_internos(html: str) -> tuple[str, int]:
 
     return str(soup), n_corrigidos
 
+
 def _carregar_partial(caminho: Path) -> str:
-    """Lê um parcial de layout (header, footer). Retorna vazio se não existir."""
     if not caminho.exists():
         return ""
     return caminho.read_text(encoding="utf-8").strip()
 
 
 def _injetar_layout(html: str, base: str) -> str:
-    """
-    Injeta header e footer do site em um HTML.
-    `base` é o caminho relativo até a raiz do repositório
-    ('../../../' numa norma, '../../' em pendente.html e todas.html).
-    """
     header = _carregar_partial(LAYOUT_HEADER).replace("{{BASE}}", base)
     footer = _carregar_partial(LAYOUT_FOOTER).replace("{{BASE}}", base)
 
@@ -1230,6 +1439,7 @@ def _injetar_layout(html: str, base: str) -> str:
     if footer:
         html = re.sub(r"(</body>)", footer + r"\n\1", html, count=1)
     return html
+
 
 def cmd_build(slugs: list[str]) -> int:
     catalogo = _carregar_catalogo()
@@ -1264,7 +1474,29 @@ def cmd_build(slugs: list[str]) -> int:
         if n_trados:
             log(slug, f"{n_trados} marcadores de tradução removidos")
 
-        # 1c. Achata listas ordenadas <ol type="1"> em <p id="item-N">
+        # 1b2. Remove <sub> órfãos que sobraram dos marcadores
+        html, n_sub = _limpar_sub_orfao(html)
+        if n_sub:
+            log(slug, f"{n_sub} fragmentos de <sub> removidos")
+
+        # 1b3. Segunda passada: marcadores Trados incompletos
+        html, n_trados_inc = _limpar_trados_incompletos(html)
+        if n_trados_inc:
+            log(slug, f"{n_trados_inc} marcadores Trados incompletos removidos")
+
+        # 1b4. Remove tags de formatação vazias
+        html, n_vazias = _limpar_tags_vazias(html)
+        if n_vazias:
+            log(slug, f"{n_vazias} tags vazias removidas")
+
+        # 1c. Ancora itens que já estão no bruto como <p>N.
+        # Roda ANTES de achatar listas, para o item real ganhar prioridade
+        # sobre qualquer item gerado pelo achatamento.
+        html, anchors = adicionar_anchors(html)
+        if anchors:
+            log(slug, f"{len(anchors)} itens ancorados (do bruto)")
+
+        # 1d. Achata listas ordenadas (que ainda não foram processadas)
         html, n_listas = achatar_listas_ordenadas(html)
         if n_listas:
             log(slug, f"{n_listas} listas ordenadas achatadas")
@@ -1296,17 +1528,12 @@ def cmd_build(slugs: list[str]) -> int:
         if n_headings:
             log(slug, f"{n_headings} headings receberam id")
 
-        # 7. Anchors de itens (dos que ainda não têm id)
-        html, anchors = adicionar_anchors(html)
-        if anchors:
-            log(slug, f"{len(anchors)} itens adicionais ancorados")
-
-        # 8. Restaura números perdidos
+        # 7. Restaura números perdidos (itens que vieram de <ol> sem número visível)
         html, n_restaurados = restaurar_numeros(html)
         if n_restaurados:
             log(slug, f"{n_restaurados} números de item restaurados")
 
-        # 9. Referências cruzadas + intra-norma
+        # 8. Referências cruzadas + intra-norma
         html, pendentes, nao_catalogadas = linkar_referencias(html, catalogo, slug)
         if pendentes:
             log(slug, f"{len(pendentes)} links pra normas pendentes (fallback)")
@@ -1314,18 +1541,23 @@ def cmd_build(slugs: list[str]) -> int:
             log(slug, f"⚠  {len(nao_catalogadas)} normas não catalogadas: "
                      f"{', '.join(nao_catalogadas)}")
 
-        # 9b. Corrige links internos que apontam pra anchors inexistentes
+        # 8b. Corrige links internos que apontam pra anchors inexistentes
         html, n_corrigidos = reparar_links_internos(html)
         if n_corrigidos:
             log(slug, f"{n_corrigidos} links internos corrigidos por fallback")
 
-        # 10. Cabeçalho da norma
+        # 9. Cabeçalho da norma
         html = injetar_cabecalho(html, slug, catalogo.get(slug, {}))
 
-        # 10b. Header e footer do site
+        # 9b. Header e footer do site
         html = _injetar_layout(html, "../../../")
 
-        # 11. Salva
+        # 9c. Limpeza final: remove tags vazias criadas por overrides
+        html, n_vazias_final = _limpar_tags_vazias(html)
+        if n_vazias_final:
+            log(slug, f"{n_vazias_final} tags vazias removidas (pós-override)")
+
+        # 10. Salva
         destino = NORMAS / slug / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(html, encoding="utf-8")
@@ -1337,7 +1569,7 @@ def cmd_build(slugs: list[str]) -> int:
     gerar_indice_busca([s for s in catalogo if (NORMAS / s / "index.html").exists()])
     gerar_pagina_pendentes(catalogo)
     gerar_pagina_todas(catalogo)
-        # Páginas estáticas da raiz
+
     gerar_pagina_estatica(
         "home",
         "Normas Brasileiras de Contabilidade",
