@@ -595,6 +595,21 @@ a.ancora-item:focus-visible::after {
   margin-block: var(--espaco-2);
 }
 
+/* Reduz o espaçamento interno (altura) do footer */
+.site-footer {
+  padding: 12px 0;
+}
+
+/* Remove ou diminui as margens padrão dos parágrafos internos */
+.site-footer-conteudo p {
+  margin: 0 0 4px 0;
+}
+
+/* Se houver apenas um parágrafo ou quiser zerar a margem do último */
+.site-footer-conteudo p:last-child {
+  margin-bottom: 0;
+}
+
 /* -------------------------------------------------------------------------
    9. Sumário
    ------------------------------------------------------------------------- */
@@ -1201,6 +1216,24 @@ article.pendente:target {
   background: var(--bg-code);
   padding: 0.1em 0.35em;
   border-radius: 4px;
+}
+
+/* -------------------------------------------------------------------------
+   14.5 Sobre
+   ------------------------------------------------------------------------- */
+
+/* Linha divisória e espaçamento para as seções da página Sobre */
+.conteudo .home-secao {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;            
+  margin-bottom: 24px;             
+}
+
+/* Remove a linha da última seção para não sobrar espaço no final */
+.conteudo .home-secao:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
 /* -------------------------------------------------------------------------

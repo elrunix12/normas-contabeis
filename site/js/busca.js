@@ -22,6 +22,7 @@
   let gruposOrdenados = [];
   let gruposVisiveis = 0;
   let queryGroups = []; // Estrutura de busca parseada
+  let modoExato = false; // true quando a busca usa aspas, AND, OR ou exclusão (-termo)
 
   function normalizar(s) {
     return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -134,6 +135,38 @@
     return groups;
   }
 
+  // --- BUSCA EXATA (aspas / AND / OR / -exclusão) ---
+  // Fronteira de palavra: só conta como "palavra inteira" se o caractere
+  // vizinho NÃO for letra/número (o texto já está sem acentos e em minúsculas).
+  const RE_PALAVRA = /\w/;
+
+  function ocorrenciasExatas(texto, valor) {
+    const res = [];
+    if (!valor) return res;
+    let i = texto.indexOf(valor);
+    while (i !== -1) {
+      const fim = i + valor.length;
+      const antes = i === 0 ? "" : texto[i - 1];
+      const depois = fim >= texto.length ? "" : texto[fim];
+      if (!RE_PALAVRA.test(antes) && !RE_PALAVRA.test(depois)) res.push([i, fim]);
+      i = texto.indexOf(valor, i + 1);
+    }
+    return res;
+  }
+
+  function temPalavraExata(texto, valor) {
+    if (!valor) return false;
+    let i = texto.indexOf(valor);
+    while (i !== -1) {
+      const fim = i + valor.length;
+      const antes = i === 0 ? "" : texto[i - 1];
+      const depois = fim >= texto.length ? "" : texto[fim];
+      if (!RE_PALAVRA.test(antes) && !RE_PALAVRA.test(depois)) return true;
+      i = texto.indexOf(valor, i + 1);
+    }
+    return false;
+  }
+
   function pontuarItem(item, grupos) {
     let maxScore = 0;
     for (const g of grupos) {
@@ -141,9 +174,12 @@
       let valido = true;
       for (const term of g) {
         let scoreTerm = 0;
-        if (term.isPhrase) {
-          if (item.busca.includes(term.value)) scoreTerm = 10;
+        if (modoExato) {
+          // Com operadores: só a palavra (ou frase) exata, sem plural,
+          // sem prefixo e sem trecho no meio de outra palavra.
+          if (temPalavraExata(item.busca, term.value)) scoreTerm = term.isPhrase ? 10 : 4;
         } else {
+          // Busca simples: tolera plural, prefixo e trecho.
           if (item.palavras.some(p => p === term.value || simplificar(p) === term.value)) scoreTerm = 4;
           else if (term.value.length >= 3 && item.palavras.some(p => p.startsWith(term.value))) scoreTerm = 2;
           else if (item.busca.includes(term.value)) scoreTerm = 1;
@@ -160,35 +196,80 @@
     return maxScore;
   }
 
-    function highlight(texto) {
-    // 1. Extrai as palavras da busca para destacar
-    const palavras = [];
+  // --- DESTAQUE (amarelo) ---
+  const MAPA_HTML = { "&": "&amp;", "<": "&lt;", ">": "&gt;" };
+  function escaparHtml(s) {
+    return s.replace(/[&<>]/g, (c) => MAPA_HTML[c]);
+  }
+
+  // Normaliza o texto original (sem acento, minúsculo) guardando, para cada
+  // caractere normalizado, a posição correspondente no texto original.
+  function normalizarComMapa(texto) {
+    let norm = "";
+    const mapa = [];
+    for (let i = 0; i < texto.length; i++) {
+      const n = texto[i].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      for (let k = 0; k < n.length; k++) { norm += n[k]; mapa.push(i); }
+    }
+    return { norm, mapa };
+  }
+
+  function intervalosDestaque(texto) {
+    const { norm, mapa } = normalizarComMapa(texto);
+    const brutos = []; // intervalos no texto normalizado
+
     for (const g of queryGroups) {
       for (const term of g) {
-        if (!term.isNegative) palavras.push(term.value);
+        if (term.isNegative) continue;
+        const v = term.value;
+        if (!v) continue;
+
+        if (modoExato) {
+          // Mesma regra da pontuação: só palavra/frase inteira.
+          brutos.push(...ocorrenciasExatas(norm, v));
+        } else {
+          if (v.length < 2) continue;
+          // Trecho (cobre igual e prefixo)
+          let i = norm.indexOf(v);
+          while (i !== -1) {
+            brutos.push([i, i + v.length]);
+            i = norm.indexOf(v, i + v.length);
+          }
+          // Variações (plural): destaca a palavra inteira
+          const re = /\w+/g;
+          let m;
+          while ((m = re.exec(norm)) !== null) {
+            if (m[0] !== v && simplificar(m[0]) === v) brutos.push([m.index, m.index + m[0].length]);
+          }
+        }
       }
     }
-    const unicos = [...new Set(palavras)].filter(t => t.length >= 2).sort((a, b) => b.length - a.length);
-    
-    // 2. Se não houver termos, apenas retorna o texto seguro
-    if (unicos.length === 0) {
-      return texto.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    if (!brutos.length) return [];
+
+    // Converte para posições do texto original e junta intervalos sobrepostos.
+    const orig = brutos
+      .map(([a, b]) => [mapa[a], mapa[b - 1] + 1])
+      .sort((x, y) => x[0] - y[0] || y[1] - x[1]);
+    const juntos = [orig[0].slice()];
+    for (let k = 1; k < orig.length; k++) {
+      const ult = juntos[juntos.length - 1];
+      if (orig[k][0] <= ult[1]) ult[1] = Math.max(ult[1], orig[k][1]);
+      else juntos.push(orig[k].slice());
     }
+    return juntos;
+  }
 
-    // 3. Cria o regex e divide o texto
-    const regexSafe = unicos.map(escaparRegex).join("|");
-    const re = new RegExp(`(${regexSafe})`, "gi");
-    const partes = texto.split(re);
-
-    // 4. Reconstrói o texto aplicando a tag <mark> de forma segura
-    return partes.map((parte, index) => {
-      const escapado = parte.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-      // Índices ímpares são os pedaços que casaram com a busca
-      if (index % 2 === 1) {
-        return `<mark>${escapado}</mark>`;
-      }
-      return escapado;
-    }).join("");
+  function highlight(texto) {
+    const intervalos = intervalosDestaque(texto);
+    if (!intervalos.length) return escaparHtml(texto);
+    let html = "";
+    let pos = 0;
+    for (const [a, b] of intervalos) {
+      html += escaparHtml(texto.slice(pos, a));
+      html += `<mark>${escaparHtml(texto.slice(a, b))}</mark>`;
+      pos = b;
+    }
+    return html + escaparHtml(texto.slice(pos));
   }
 
   // --- RENDERIZAÇÃO ---
@@ -377,7 +458,12 @@
     }
 
     normaDestacada = detectarNorma(Q);
-    queryGroups = buildGroups(parseQuery(Q));
+    const tokensQuery = parseQuery(Q);
+    queryGroups = buildGroups(tokensQuery);
+    // Operadores => correspondência exata (palavra inteira), sem variações
+    modoExato = tokensQuery.some(
+      (t) => t.type === "AND" || t.type === "OR" || t.isPhrase || t.isNegative
+    );
 
     if (queryGroups.length === 0) {
       if (normaDestacada) {
