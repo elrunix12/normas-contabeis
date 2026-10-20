@@ -1,27 +1,21 @@
 <section class="home-hero">
   <span class="logo-img logo-hero" aria-hidden="true"></span>
 
-  <h1>Normas Brasileiras de Contabilidade</h1>
+  <h1>Summarium</h1>
   <p class="home-subtitulo">
-    Consulta em HTML das normas publicadas pelo CFC.
-    Sumário navegável, busca no texto completo e links entre normas.
+    Pesquise, consulte e navegue pelas normas contábeis brasileiras.
   </p>
 
-  <form class="home-busca" role="search" onsubmit="return false;">
+  <form class="home-busca" action="busca.html" method="get" role="search">
     <label for="busca" class="sr-only">Buscar nas normas</label>
-    <input type="search" id="busca"
+    <input type="search" id="busca" name="q"
            placeholder="Buscar nas normas..."
            autocomplete="off"
-           aria-describedby="busca-ajuda">
-    <p id="busca-ajuda" class="home-busca-ajuda">
-      Digite uma palavra, um número de item ou o código de uma norma.
-    </p>
-    <div id="resultados-busca" class="resultados-busca" aria-live="polite"></div>
+           required>
+    <button type="submit">Buscar</button>
   </form>
 
   <p class="home-link-normas">
     <a href="site/normas/todas.html">Ver todas as normas →</a>
   </p>
 </section>
-
-<script src="site/js/busca.js" defer></script>

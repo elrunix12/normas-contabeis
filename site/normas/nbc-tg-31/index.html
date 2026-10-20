@@ -15,10 +15,10 @@
   <div class="site-header-conteudo">
     <a href="../../../index.html" class="site-logo">
       <span class="logo-img" aria-hidden="true"></span>
-      <span class="logo-texto">Normas Brasileiras de Contabilidade</span>
+      <span class="logo-texto">Summarium</span>
     </a>
 
-    <nav class="site-nav" aria-label="Navegação principal">
+    <nav class="site-nav" aria-label="Navegação principal" id="site-nav">
       <a href="../../../site/normas/todas.html">Normas</a>
       <a href="../../../sobre.html">Sobre</a>
       <a href="../../../faq.html">FAQ</a>
@@ -27,25 +27,27 @@
     <div class="site-acoes">
       <button type="button" class="botao-icone" data-action="toggle-tema"
               aria-label="Alternar tema" title="Alternar tema">
-        <svg class="icone" width="18" height="18" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true" focusable="false">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette preview-icon"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg>
-        </svg>
+        <span class="icone icone-tema" aria-hidden="true"></span>
       </button>
 
       <button type="button" class="botao-icone" data-action="toggle-projetor"
               aria-pressed="false"
               aria-label="Modo projetor" title="Modo projetor">
-        <svg class="icone" width="18" height="18" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true" focusable="false">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-presentation preview-icon"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>
-        </svg>
+        <span class="icone icone-projetor" aria-hidden="true"></span>
       </button>
     </div>
+
+    <button type="button" class="btn-menu" aria-label="Abrir menu"
+            aria-expanded="false" aria-controls="site-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true" focusable="false">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
   </div>
 </header>
 <header class="norma-header">
@@ -621,13 +623,13 @@ operação descontinuada.</p></li>
 <li><p>as receitas, as despesas e o resultado antes dos tributos das
 operações descontinuadas;</p></li>
 <li><p>as despesas com os tributos sobre o lucro relacionadas conforme
-exigido <a href="#item-81">pelo item 81</a>(h) da <a href="../nbc-tg-32/index.html">NBC TG 32</a> – Tributos sobre o Lucro;</p></li>
+exigido <a href="../nbc-tg-32/index.html#item-81">pelo item 81(h) da NBC TG 32</a> – Tributos sobre o Lucro;</p></li>
 <li><p>os ganhos ou as perdas reconhecidas na mensuração pelo valor
 justo menos as despesas de venda ou na alienação de ativos ou de grupo
 de ativos mantidos para venda que constitua a operação descontinuada;
 e</p></li>
 <li><p>as despesas de imposto de renda relacionadas conforme exigido
-<a href="#item-81">pelo item 81</a>(h) da <a href="../nbc-tg-32/index.html">NBC TG 32</a> – Tributos sobre o Lucro.</p></li>
+<a href="../nbc-tg-32/index.html#item-81">pelo item 81(h) da NBC TG 32</a> – Tributos sobre o Lucro.</p></li>
 </ol>
 <p>A análise pode ser apresentada nas notas explicativas ou na
 demonstração do resultado. Se for na demonstração do resultado, deve ser

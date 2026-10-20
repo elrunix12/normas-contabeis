@@ -903,6 +903,15 @@ def _link_item_ref(m: re.Match) -> str:
     return f'<a href="{href}">{m.group(0)}</a>'
 
 
+# Regex para capturar sub-itens como (a), (b), (i), (ii) que vêm logo depois do número
+_SUBITEM_REF = r"(?:\s*\([a-zA-Z]+\))*"
+
+# Padrão intra-norma: item da própria norma.
+_RE_INTRA = re.compile(
+    rf"\b{_VERBO_REF}{_ARTIGO_REF}{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_SUBITEM_REF}{_INTERVALO_REF}",
+    re.IGNORECASE,
+)
+
 _RE_INTRA = re.compile(
     rf"\b{_VERBO_REF}{_ARTIGO_REF}{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_INTERVALO_REF}",
     re.IGNORECASE,
@@ -911,12 +920,12 @@ _RE_INTRA = re.compile(
 RE_NBC_ITEM_NUM_FIRST = re.compile(
     rf"\bNBC{_ESP}+TG{_ESP}+(\d{{1,3}})"
     rf"{_ESP}*[,;–—\-]?{_ESP}*"
-    rf"{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_INTERVALO_REF}",
+    rf"{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_SUBITEM_REF}{_INTERVALO_REF}",
     re.IGNORECASE,
 )
 
 RE_ITEM_DA_NBC = re.compile(
-    rf"\b{_ARTIGO_REF}{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_INTERVALO_REF}"
+    rf"\b{_ARTIGO_REF}{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_SUBITEM_REF}{_INTERVALO_REF}"
     rf"(?:{_ESP}+também)?{_ESP}+d[ao]{_ESP}+NBC{_ESP}+TG{_ESP}+(\d{{1,3}})",
     re.IGNORECASE,
 )
@@ -1146,7 +1155,12 @@ def linkar_referencias(
 # Cabeçalho + busca
 # ---------------------------------------------------------------------------
 
-def _envolver_html(html: str, titulo_pagina: str, base: str) -> str:
+def _envolver_html(html: str, titulo_pagina: str, base: str,
+                   scripts_extra: list[str] | None = None) -> str:
+    scripts = ""
+    if scripts_extra:
+        for s in scripts_extra:
+            scripts += f'  <script src="{base}{s}" defer></script>\n'
     return (
         '<!DOCTYPE html>\n'
         '<html lang="pt-BR">\n'
@@ -1158,6 +1172,7 @@ def _envolver_html(html: str, titulo_pagina: str, base: str) -> str:
         f'  <script src="{base}site/js/tema.js" defer></script>\n'
         f'  <script src="{base}site/js/navegacao.js" defer></script>\n'
         f'  <script src="{base}site/js/projetor.js" defer></script>\n'
+        f'{scripts}'
         '</head>\n'
         '<body>\n'
         '<main class="conteudo">\n'
@@ -1216,11 +1231,12 @@ def gerar_indice_busca(slugs: list[str]) -> None:
 
 def gerar_pagina_todas(catalogo: dict) -> None:
     def chave_ordenacao(slug: str):
+        # Estrutura Conceitual sempre primeiro
+        if slug == "nbc-tg-estrutura-conceitual":
+            return (0, 0, slug)
         m = re.match(r"nbc-tg-(\d+)$", slug)
         if m:
-            return (0, int(m.group(1)), slug)
-        if slug == "nbc-tg-estrutura-conceitual":
-            return (1, 0, slug)
+            return (1, int(m.group(1)), slug)
         return (2, 0, slug)
 
     slugs = sorted(catalogo.keys(), key=chave_ordenacao)
@@ -1275,17 +1291,17 @@ def gerar_pagina_todas(catalogo: dict) -> None:
     print(f"Página de todas as normas: {len(slugs)} normas listadas")
 
 
-def gerar_pagina_estatica(nome: str, titulo: str, destino: Path, base: str) -> None:
+def gerar_pagina_estatica(nome: str, titulo: str, destino: Path, base: str,
+                          scripts_extra: list[str] | None = None) -> None:
     origem = LAYOUT / f"{nome}.html"
     if not origem.exists():
         return
     conteudo = origem.read_text(encoding="utf-8").strip()
-    html = _envolver_html(conteudo, titulo, base)
+    html = _envolver_html(conteudo, titulo, base, scripts_extra)
     html = _injetar_layout(html, base)
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(html, encoding="utf-8")
     print(f"{nome}.html gerado")
-
 
 def gerar_pagina_pendentes(catalogo: dict) -> None:
     pendentes = [
@@ -1572,21 +1588,28 @@ def cmd_build(slugs: list[str]) -> int:
 
     gerar_pagina_estatica(
         "home",
-        "Normas Brasileiras de Contabilidade",
+        "Summarium",
         RAIZ / "index.html",
         "./",
     )
     gerar_pagina_estatica(
         "sobre",
-        "Sobre — Normas Brasileiras de Contabilidade",
+        "Sobre — Summarium",
         RAIZ / "sobre.html",
         "./",
     )
     gerar_pagina_estatica(
         "faq",
-        "Perguntas frequentes — Normas Brasileiras de Contabilidade",
+        "Perguntas frequentes — Summarium",
         RAIZ / "faq.html",
         "./",
+    )
+    gerar_pagina_estatica(
+        "busca",
+        "Buscar — Summarium",
+        RAIZ / "busca.html",
+        "./",
+        scripts_extra=["site/js/busca.js"],
     )
     return 0 if erros == 0 else 1
 

@@ -15,10 +15,10 @@
   <div class="site-header-conteudo">
     <a href="../../../index.html" class="site-logo">
       <span class="logo-img" aria-hidden="true"></span>
-      <span class="logo-texto">Normas Brasileiras de Contabilidade</span>
+      <span class="logo-texto">Summarium</span>
     </a>
 
-    <nav class="site-nav" aria-label="Navegação principal">
+    <nav class="site-nav" aria-label="Navegação principal" id="site-nav">
       <a href="../../../site/normas/todas.html">Normas</a>
       <a href="../../../sobre.html">Sobre</a>
       <a href="../../../faq.html">FAQ</a>
@@ -27,25 +27,27 @@
     <div class="site-acoes">
       <button type="button" class="botao-icone" data-action="toggle-tema"
               aria-label="Alternar tema" title="Alternar tema">
-        <svg class="icone" width="18" height="18" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true" focusable="false">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette preview-icon"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg>
-        </svg>
+        <span class="icone icone-tema" aria-hidden="true"></span>
       </button>
 
       <button type="button" class="botao-icone" data-action="toggle-projetor"
               aria-pressed="false"
               aria-label="Modo projetor" title="Modo projetor">
-        <svg class="icone" width="18" height="18" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true" focusable="false">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-presentation preview-icon"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>
-        </svg>
+        <span class="icone icone-projetor" aria-hidden="true"></span>
       </button>
     </div>
+
+    <button type="button" class="btn-menu" aria-label="Abrir menu"
+            aria-expanded="false" aria-controls="site-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true" focusable="false">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
   </div>
 </header>
 <header class="norma-header">
@@ -1017,11 +1019,11 @@ da demonstração do resultado também deve divulgar em uma única nota
 explicativa:</strong></p>
 <p><strong>(a) o total de cada um dos seguintes itens:</strong></p>
 <p><strong>(i) depreciação, incluindo os valores que devem ser
-divulgados <a href="#item-73">pelo item 73</a>(e)(vii) da <a href="../nbc-tg-27/index.html">NBC TG 27</a> (R4) – Ativo Imobilizado,
-item 79(d)(iv) da <a href="../nbc-tg-28/index.html">NBC TG 28</a> (R4) – Propriedade para Investimento e item
-53(a) da <a href="../nbc-tg-6/index.html">NBC TG 06</a> (R3) – Arrendamentos;</strong></p>
+divulgados <a href="../nbc-tg-27/index.html#item-73">pelo item 73(e)(vii) da NBC TG 27</a> (R4) – Ativo Imobilizado,
+<a href="../nbc-tg-28/index.html#item-79">item 79(d)(iv) da NBC TG 28</a> (R4) – Propriedade para Investimento e <a href="../nbc-tg-6/index.html#item-53">item
+53(a) da NBC TG 06</a> (R3) – Arrendamentos;</strong></p>
 <p><strong>(ii) amortização, incluindo o valor que deve ser divulgado
-<a href="#item-118">pelo item 118</a>(e)(vi) da <a href="../nbc-tg-4/index.html">NBC TG 04</a> (R4) – Ativo Intangível;</strong></p>
+<a href="../nbc-tg-4/index.html#item-118">pelo item 118(e)(vi) da NBC TG 04</a> (R4) – Ativo Intangível;</strong></p>
 <p><strong>(iii) benefícios aos empregados, incluindo o valor de
 benefícios a empregados reconhecido pela entidade que aplica a <a href="../nbc-tg-33/index.html">NBC TG 33</a>
 (R2) – Benefícios a Empregados e o valor por serviços recebidos de
@@ -2161,7 +2163,7 @@ compreendem:</p>
 conjunto <em>(joint ventures)</em> contabilizados usando o método de
 equivalência patrimonial <a href="#item-16">de acordo com o item 16</a> no Pronunciamento
 Técnica <a href="../nbc-tg-18/index.html">NBC TG 18</a> (R4) - Investimento em Coligada e em Empreendimento
-Controlado em Conjunto e o item 10(c) da <a href="../nbc-tg-35/index.html">NBC TG 35</a> (R2);</p>
+Controlado em Conjunto e <a href="../nbc-tg-35/index.html#item-10">o item 10(c) da NBC TG 35</a> (R2);</p>
 <p>(b) investimentos em coligadas e empreendimentos controlados em
 conjunto <em>(joint ventures)</em> (ou em uma parte destes) que a
 entidade opta por mensurar ao valor justo por meio do resultado de
@@ -2169,21 +2171,21 @@ acordo com a <a href="../nbc-tg-48/index.html">NBC TG 48</a> aplicando <a href="
 item 11 da NBC TG 35</a> (R2); e</p>
 <p>(c) investimentos em coligadas e empreendimentos controlados em
 conjunto <em>(joint ventures)</em> nas demonstrações contábeis separadas
-que são contabilizados ao custo aplicando <a href="#item-10">o item 10</a>(a) da <a href="../nbc-tg-35/index.html">NBC TG 35</a> (R2)
-ou de acordo com a <a href="../nbc-tg-48/index.html">NBC TG 48</a> aplicando o item 10(b) da <a href="../nbc-tg-35/index.html">NBC TG 35</a>
+que são contabilizados ao custo aplicando <a href="../nbc-tg-35/index.html#item-10">o item 10(a) da NBC TG 35</a> (R2)
+ou de acordo com a <a href="../nbc-tg-48/index.html">NBC TG 48</a> aplicando <a href="../nbc-tg-35/index.html#item-10">o item 10(b) da NBC TG 35</a>
 (R2).</p>
 <p id="item-b44"><a class="ancora-item" href="#item-b44">B44</a> <a href="#item-53">Os itens 53 e 55</a> também estabelecem requisitos para a
 classificação de receitas e despesas de controladas não consolidadas. Os
 investimentos em controladas não consolidadas compreendem:</p>
 <p>(a) investimentos em controladas nas demonstrações contábeis
 separadas ou individuais contabilizadas usando o método de equivalência
-patrimonial <a href="#item-10">de acordo com o item 10</a>(c) da <a href="../nbc-tg-35/index.html">NBC TG 35</a> (R2);</p>
+patrimonial de acordo com <a href="../nbc-tg-35/index.html#item-10">o item 10(c) da NBC TG 35</a> (R2);</p>
 <p>(b) investimentos em controladas mantidas pela entidade de
 investimento que sejam mensurados ao valor justo por meio do resultado
 <a href="#item-31">de acordo com o item 31</a> do e <a href="../nbc-tg-35/index.html#item-11a">o item 11A da NBC TG 35</a> (R2); e</p>
 <p>(c) investimentos em controladas nas demonstrações contábeis
-separadas que são contabilizados ao custo aplicando <a href="#item-10">o item 10</a>(a) da <a href="../nbc-tg-35/index.html">NBC
-TG 35</a> (R2) ou de acordo com a <a href="../nbc-tg-48/index.html">NBC TG 48</a> aplicando o item 10(b) da <a href="../nbc-tg-35/index.html">NBC TG
+separadas que são contabilizados ao custo aplicando <a href="../nbc-tg-35/index.html#item-10">o item 10(a) da NBC
+TG 35</a> (R2) ou de acordo com a <a href="../nbc-tg-48/index.html">NBC TG 48</a> aplicando <a href="../nbc-tg-35/index.html#item-10">o item 10(b) da NBC TG
 35</a> (R2).</p>
 <p>Ativos que geram retorno individualmente e em grande parte
 independente de outros recursos da entidade</p>
@@ -2790,15 +2792,15 @@ designação desse instrumento financeiro como o instrumento de
 dentro do alcance da <a href="../nbc-tg-50/index.html">NBC TG 50</a> excluídas de lucro ou prejuízo líquido
 quando as receitas ou despesas financeiras de seguro totais são
 desagregadas para incluir em lucro ou prejuízo líquido um valor
-determinado por uma alocação sistemática aplicando o item 88(b) da <a href="../nbc-tg-50/index.html">NBC
+determinado por uma alocação sistemática aplicando <a href="../nbc-tg-50/index.html#item-88">o item 88(b) da NBC
 TG 50</a>, ou por um valor que elimina descasamentos contábeis com as
 receitas ou despesas financeiras decorrentes dos itens subjacentes,
-aplicando o item 89(b) da <a href="../nbc-tg-50/index.html">NBC TG 50</a>; e</p>
+aplicando <a href="../nbc-tg-50/index.html#item-89">o item 89(b) da NBC TG 50</a>; e</p>
 <p>(k) receitas ou despesas financeiras de contratos de resseguro
 mantidos excluídas de lucro ou prejuízo líquido quando as receitas ou
 despesas financeiras de resseguro totais são desagregadas para incluir
 em lucro ou prejuízo líquido um valor determinado por uma alocação
-sistemática aplicando <a href="#item-88">o item 88</a>(b) da <a href="../nbc-tg-48/index.html">NBC TG 48</a>.</p>
+sistemática aplicando <a href="../nbc-tg-48/index.html#item-88">o item 88(b) da NBC TG 48</a>.</p>
 <p id="item-b88"><a class="ancora-item" href="#item-b88">B88</a> Os ajustes de reclassificação surgem, por exemplo, na alienação
 de uma operação no exterior (ver <a href="../nbc-tg-2/index.html">NBC TG 02</a> (R3)) e quando alguns fluxos
 de caixa previstos protegidos afetam o lucro ou prejuízo líquido (ver
@@ -2966,7 +2968,7 @@ contábeis são autorizadas para divulgação. No entanto, em qualquer
 dessas circunstâncias, a entidade pode precisar divulgar informações
 sobre a época da liquidação para permitir que os usuários de
 demonstrações contábeis compreendam o impacto do passivo na posição
-financeira da entidade (<a href="#item-6c">ver itens 6C</a>(c) da <a href="../nbc-tg-23/index.html">NBC TG 23</a> e B105(d)).</p>
+financeira da entidade (ver <a href="../nbc-tg-23/index.html#item-6c">itens 6C(c) da NBC TG 23</a> e B105(d)).</p>
 <p id="item-b105"><a class="ancora-item" href="#item-b105">B105</a> Se os seguintes eventos ocorrerem entre a data do balanço e a
 data em que as demonstrações contábeis forem autorizadas para emissão,
 esses eventos são divulgados como eventos que não originam ajuste, de
@@ -3444,7 +3446,7 @@ períodos anuais com início em ou após 1º de janeiro de 2027.</p>
 <p>Transição</p>
 <p id="item-c2"><a class="ancora-item" href="#item-c2">C2</a> A entidade deve aplicar Esta Norma retrospectivamente aplicando a
 <a href="../nbc-tg-23/index.html">NBC TG 23</a>. Contudo, a entidade não é obrigada a apresentar as
-informações quantitativas especificadas <a href="#item-28">no item 28</a>(f) da <a href="../nbc-tg-23/index.html">NBC TG 23</a>.</p>
+informações quantitativas especificadas <a href="../nbc-tg-23/index.html#item-28">no item 28(f) da NBC TG 23</a>.</p>
 <p id="item-c3"><a class="ancora-item" href="#item-c3">C3</a> Em suas demonstrações contábeis anuais, a entidade deve divulgar,
 para o período comparativo imediatamente anterior ao período em que esta
 Norma técnico é aplicado pela primeira vez, uma conciliação para cada
