@@ -1,0 +1,8 @@
+rules:
+  - name: "corrige trecho corrompido pelo Trados no item 19G"
+    find: 'pelos <em>ppelopppelo</em>valores'
+    replace: 'pelos valores'
+
+  - name: "remove em vazia residual"
+    find: '<em></em>'
+    replace: ''

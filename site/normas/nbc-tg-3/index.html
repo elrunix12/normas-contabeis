@@ -1,3 +1,65 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>NBC TG 3 — Demonstração dos Fluxos de Caixa</title>
+<link href="../../../site/css/estilo.css" rel="stylesheet"/>
+<script defer="" src="../../../site/js/tema.js"></script>
+<script defer="" src="../../../site/js/navegacao.js"></script>
+<script defer="" src="../../../site/js/projetor.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-conteudo">
+    <a href="../../../index.html" class="site-logo">
+      <span class="logo-img" aria-hidden="true"></span>
+      <span class="logo-texto">Summarium</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navegação principal" id="site-nav">
+      <a href="../../../site/normas/todas.html">Normas</a>
+      <a href="../../../sobre.html">Sobre</a>
+      <a href="../../../faq.html">FAQ</a>
+    </nav>
+
+    <div class="site-acoes">
+      <button type="button" class="botao-icone" data-action="toggle-tema"
+              aria-label="Alternar tema" title="Alternar tema">
+        <span class="icone icone-tema" aria-hidden="true"></span>
+      </button>
+
+      <button type="button" class="botao-icone" data-action="toggle-projetor"
+              aria-pressed="false"
+              aria-label="Modo projetor" title="Modo projetor">
+        <span class="icone icone-projetor" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <button type="button" class="btn-menu" aria-label="Abrir menu"
+            aria-expanded="false" aria-controls="site-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true" focusable="false">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+<header class="norma-header">
+  <h1>NBC TG 3 (R3) — Demonstração dos Fluxos de Caixa</h1>
+  <dl class="metadados">
+    <dt>Fonte:</dt><dd><a href="https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG03(R3).doc">CFC</a></dd>
+    <dt>Revisão:</dt><dd>R3</dd>
+    <dt>Publicação:</dt><dd>2016-12-22</dd>
+  </dl>
+</header>
+
+<main class="conteudo">
 <p><strong>NBC TG 03 (R3) – DEMONSTRAÇÃO DOS FLUXOS DE
 CAIXA</strong></p>
 <p><em>A letra R mais o número que identifica sua alteração (R1, R2, R3,
@@ -92,13 +154,13 @@ CONJUNTO</a></td>
 <td>43 – 44</td>
 </tr>
 <tr class="even">
-<td><a href="#item-33">ALTERAÇÃO DO PASSIVO DECORRENTE DE ATIVIDADE DE FINANCIAMENTO</a></td>
+<td><a href="#item-44a">ALTERAÇÃO DO PASSIVO DECORRENTE DE ATIVIDADE DE FINANCIAMENTO</a></td>
 <td><p><del>44A – 44E</del></p>
 <p><u>(Excluído pela Revisão NBC 33)</u></p></td>
 </tr>
 <tr class="odd">
-<td><u>ACORDOS DE FINANCIAMENTO DE FORNECEDORES (Incluído pela Revisão
-NBC 33)</u></td>
+<td><a href="#item-44f"><u>ACORDOS DE FINANCIAMENTO DE FORNECEDORES (Incluído pela Revisão
+NBC 33)</u></a></td>
 <td><u>44F</u></td>
 </tr>
 <tr class="even">
@@ -144,12 +206,12 @@ por meio de demonstração dos fluxos de caixa que classifique os fluxos
 de caixa do período por atividades operacionais, de investimento e de
 financiamento.</p>
 <p><strong>Alcance</strong></p>
-<p id="item-1">1. A entidade deve elaborar a demonstração dos fluxos de caixa de
+<p id="item-1"><a class="ancora-item" href="#item-1">1.</a> A entidade deve elaborar a demonstração dos fluxos de caixa de
 acordo com os requisitos desta Norma e deve apresentá-la como parte
 integrante das suas demonstrações contábeis apresentadas ao final de
 cada período.</p>
-<p id="item-2">2. (Eliminado).</p>
-<p id="item-3">3. Os usuários das demonstrações contábeis de uma entidade estão
+<p id="item-2"><a class="ancora-item" href="#item-2">2.</a> (Eliminado).</p>
+<p id="item-3"><a class="ancora-item" href="#item-3">3.</a> Os usuários das demonstrações contábeis de uma entidade estão
 interessados em saber como a entidade gera e utiliza caixa e
 equivalentes de caixa. Esse é o ponto, independentemente da natureza das
 atividades da entidade, e ainda que o caixa seja considerado como
@@ -161,7 +223,7 @@ pagar suas obrigações e proporcionar um retorno para seus investidores.
 Assim sendo, esta Norma requer que todas as entidades apresentem
 demonstração dos fluxos de caixa.</p>
 <p><strong>Benefícios da informação dos fluxos de caixa</strong></p>
-<p id="item-4">4. A demonstração dos fluxos de caixa, quando usada em conjunto com
+<p id="item-4"><a class="ancora-item" href="#item-4">4.</a> A demonstração dos fluxos de caixa, quando usada em conjunto com
 as demais demonstrações contábeis, proporciona informações que permitem
 que os usuários avaliem as mudanças nos ativos líquidos da entidade, sua
 estrutura financeira (inclusive sua liquidez e solvência) e sua
@@ -175,14 +237,14 @@ demonstração dos fluxos de caixa também concorre para o incremento da
 comparabilidade na apresentação do desempenho operacional por diferentes
 entidades, visto que reduz os efeitos decorrentes do uso de diferentes
 critérios contábeis para as mesmas transações e eventos.</p>
-<p id="item-5">5. Informações históricas dos fluxos de caixa são frequentemente
+<p id="item-5"><a class="ancora-item" href="#item-5">5.</a> Informações históricas dos fluxos de caixa são frequentemente
 utilizadas como indicador do montante, época de ocorrência e grau de
 certeza dos fluxos de caixa futuros. Também são úteis para averiguar a
 exatidão das estimativas passadas dos fluxos de caixa futuros, assim
 como para examinar a relação entre lucratividade e fluxos de caixa
 líquidos e o impacto das mudanças de preços.</p>
 <p><strong>Definições</strong></p>
-<p id="item-6">6. Os seguintes termos são usados nesta Norma, com os significados
+<p id="item-6"><a class="ancora-item" href="#item-6">6.</a> Os seguintes termos são usados nesta Norma, com os significados
 abaixo especificados:</p>
 <p><em>Caixa</em> compreende numerário em espécie e depósitos bancários
 disponíveis.</p>
@@ -198,13 +260,13 @@ investimento e tampouco de financiamento.</p>
 <p><em>Atividades de investimento</em> são as referentes à aquisição e à
 venda de ativos de longo prazo e de outros investimentos não incluídos
 nos equivalentes de caixa <u>e o recebimento de juros e dividendos
-conforme descrito <a href="#item-34">nos itens 34</a>A a 34D</u>. (Alterado pela Revisão NBC
+conforme descrito <a href="#item-34a">nos itens 34A a 34D</a></u>. (Alterado pela Revisão NBC
 31)</p>
 <p><em>Atividades de financiamento</em> são aquelas que resultam em
 mudanças no tamanho e na composição do capital próprio e no capital de
 terceiros da entidade.</p>
 <p><strong>Caixa e equivalentes de caixa</strong></p>
-<p id="item-7">7. Os equivalentes de caixa são mantidos com a finalidade de atender
+<p id="item-7"><a class="ancora-item" href="#item-7">7.</a> Os equivalentes de caixa são mantidos com a finalidade de atender
 a compromissos de caixa de curto prazo e, não, para investimento ou
 outros propósitos. Para que um investimento seja qualificado como
 equivalente de caixa, ele precisa ter conversibilidade imediata em
@@ -217,7 +279,7 @@ estão contemplados no conceito de equivalentes de caixa, a menos que
 eles sejam, substancialmente, equivalentes de caixa, como, por exemplo,
 no caso de ações preferenciais resgatáveis que tenham prazo definido de
 resgate e cujo prazo atenda à definição de curto prazo.</p>
-<p id="item-8">8. Empréstimos bancários são geralmente considerados como atividades
+<p id="item-8"><a class="ancora-item" href="#item-8">8.</a> Empréstimos bancários são geralmente considerados como atividades
 de financiamento. Entretanto, saldos bancários a descoberto, decorrentes
 de empréstimos obtidos por meio de instrumentos como cheques especiais
 ou contas correntes garantidas que são liquidados em curto lapso
@@ -226,34 +288,34 @@ circunstâncias, saldos bancários a descoberto são incluídos como
 componente de caixa e equivalentes de caixa. Uma característica desses
 arranjos oferecidos pelos bancos é que frequentemente os saldos flutuam
 de devedor para credor.</p>
-<p id="item-9">9. Os fluxos de caixa excluem movimentos entre itens que constituem
+<p id="item-9"><a class="ancora-item" href="#item-9">9.</a> Os fluxos de caixa excluem movimentos entre itens que constituem
 caixa ou equivalentes de caixa porque esses componentes são parte da
 gestão de caixa da entidade e, não, parte de suas atividades
 operacionais, de investimento e de financiamento. A gestão de caixa
 inclui o investimento do excesso de caixa em equivalentes de caixa.</p>
 <p><strong>Apresentação da demonstração dos fluxos de caixa</strong></p>
-<p id="item-10">10. A demonstração dos fluxos de caixa deve apresentar os fluxos de
+<p id="item-10"><a class="ancora-item" href="#item-10">10.</a> A demonstração dos fluxos de caixa deve apresentar os fluxos de
 caixa do período classificados por atividades operacionais, de
 investimento e de financiamento. <u>Ao elaborar a demonstração dos
 fluxos de caixa, uma entidade aplicará esta Revisão e também aplicará os
 requisitos gerais para demonstrações contábeis nos itens de 9 a 43, 113
 e 114 da <a href="../nbc-tg-51/index.html">NBC TG 51</a> – Apresentação e Divulgação nas Demonstrações
 Contábeis.</u> (Alterado pela Revisão NBC 31)</p>
-<p id="item-11">11. A entidade deve apresentar seus fluxos de caixa advindos das
+<p id="item-11"><a class="ancora-item" href="#item-11">11.</a> A entidade deve apresentar seus fluxos de caixa advindos das
 atividades operacionais, de investimento e de financiamento da forma que
 seja mais apropriada aos seus negócios. A classificação por atividade
 proporciona informações que permitem aos usuários avaliar o impacto de
 tais atividades sobre a posição financeira da entidade e o montante de
 seu caixa e equivalentes de caixa. Essas informações podem ser usadas
 também para avaliar a relação entre essas atividades.</p>
-<p id="item-12">12. Uma única transação pode incluir fluxos de caixa classificados em
+<p id="item-12"><a class="ancora-item" href="#item-12">12.</a> Uma única transação pode incluir fluxos de caixa classificados em
 mais de uma atividade. <del>Por exemplo, quando o desembolso de caixa
 para pagamento de empréstimo inclui tanto os juros como o principal, a
 parte dos juros pode ser classificada como atividade operacional, mas a
 parte do principal deve ser classificada como atividade de
 financiamento.</del> (Alterado pela Revisão NBC 31)</p>
 <p><strong>Atividades operacionais</strong></p>
-<p id="item-13">13. O montante dos fluxos de caixa advindos das atividades
+<p id="item-13"><a class="ancora-item" href="#item-13">13.</a> O montante dos fluxos de caixa advindos das atividades
 operacionais é um indicador chave da extensão pela qual as operações da
 entidade têm gerado suficientes fluxos de caixa para amortizar
 empréstimos, manter a capacidade operacional da entidade, pagar
@@ -262,7 +324,7 @@ sem recorrer a fontes externas de financiamento. As informações sobre os
 componentes específicos dos fluxos de caixa operacionais históricos são
 úteis, em conjunto com outras informações, na projeção de fluxos futuros
 de caixa operacionais.</p>
-<p id="item-14">14. Os fluxos de caixa advindos das atividades operacionais são
+<p id="item-14"><a class="ancora-item" href="#item-14">14.</a> Os fluxos de caixa advindos das atividades operacionais são
 basicamente derivados das principais atividades geradoras de receita da
 entidade. Portanto, eles geralmente resultam de transações e de outros
 eventos que entram na apuração do lucro líquido ou prejuízo. Exemplos de
@@ -285,7 +347,7 @@ NBC 31)</p></li>
 <li><p>recebimentos e pagamentos de caixa de contratos mantidos para
 negociação imediata ou disponíveis para venda futura.</p></li>
 <li><p><u>recebimentos de caixa de dividendos e recebimentos e
-pagamentos de caixa de juros conforme descrito <a href="#item-34">nos itens 34</a>B a 34D.</u>
+pagamentos de caixa de juros conforme descrito <a href="#item-34b">nos itens 34B a 34D</a>.</u>
 (Incluído pela Revisão NBC 31)</p></li>
 </ol>
 <p>Algumas transações, como a venda de item do imobilizado, podem
@@ -294,11 +356,11 @@ ou prejuízo. Os fluxos de caixa relativos a tais transações são fluxos
 de caixa provenientes de atividades de investimento. Entretanto,
 pagamentos em caixa para a produção ou a aquisição de ativos mantidos
 para aluguel a terceiros que, em sequência, são vendidos, conforme
-descrito <a href="#item-68">no item 68</a>A da <a href="../nbc-tg-27/index.html">NBC TG 27</a> – Ativo Imobilizado, são fluxos de
+descrito <a href="../nbc-tg-27/index.html#item-68a">no item 68A da NBC TG 27</a> – Ativo Imobilizado, são fluxos de
 caixa advindos das atividades operacionais. Os recebimentos de aluguéis
 e das vendas subsequentes de tais ativos são também fluxos de caixa das
 atividades operacionais.</p>
-<p id="item-15">15. A entidade pode manter títulos e empréstimos para fins de
+<p id="item-15"><a class="ancora-item" href="#item-15">15.</a> A entidade pode manter títulos e empréstimos para fins de
 negociação imediata ou futura (<em>dealing or trading purposes</em>), os
 quais, no caso, são semelhantes a estoques adquiridos especificamente
 para revenda. Dessa forma, os fluxos de caixa advindos da compra e venda
@@ -308,7 +370,7 @@ financeiras são comumente classificados como atividades operacionais,
 uma vez que se referem à principal atividade geradora de receita dessas
 entidades.</p>
 <p><strong>Atividades de investimento</strong></p>
-<p id="item-16">16. A <u>apresentação</u> <del>divulgação</del> em separado dos
+<p id="item-16"><a class="ancora-item" href="#item-16">16.</a> A <u>apresentação</u> <del>divulgação</del> em separado dos
 fluxos de caixa advindos das atividades de investimento é importante em
 função de tais fluxos de caixa representarem a extensão em que os
 dispêndios de recursos são feitos pela entidade com a finalidade de
@@ -355,14 +417,14 @@ Revisão NBC 31)</p></li>
 negociação imediata ou venda futura, ou os recebimentos forem
 classificados como atividades de financiamento.</p></li>
 <li><p><u>recebimentos de caixa de juros e dividendos conforme descrito
-<a href="#item-34">nos itens 34</a>A a 34D.</u> (Incluído pela Revisão NBC 31)</p></li>
+<a href="#item-34a">nos itens 34A a 34D</a>.</u> (Incluído pela Revisão NBC 31)</p></li>
 </ol>
 <p>Quando um contrato for contabilizado como proteção (<em>hedge</em>)
 de posição identificável, os fluxos de caixa do contrato devem ser
 classificados do mesmo modo como foram classificados os fluxos de caixa
 da posição que estiver sendo protegida.</p>
 <p><strong>Atividades de financiamento</strong></p>
-<p id="item-17">17. A <u>apresentação</u> <del>divulgação</del> separada dos fluxos
+<p id="item-17"><a class="ancora-item" href="#item-17">17.</a> A <u>apresentação</u> <del>divulgação</del> separada dos fluxos
 de caixa advindos das atividades de financiamento é importante por ser
 útil na predição de exigências de fluxos futuros de caixa por parte de
 fornecedores de capital à entidade. Exemplos de fluxos de caixa advindos
@@ -388,14 +450,14 @@ NBC 01)</p>
 relativo a arrendamento.<u>;</u> (A expressão “arrendamento mercantil”
 foi substituída em toda a norma por “arrendamento” pela Revisão NBC
 04.)</p>
-<p><u>(f) pagamentos em caixa de dividendos conforme descrito <a href="#item-33">no item
-33</a>A; e</u> (Incluído pela Revisão NBC 31)</p>
-<p><u>(g) pagamentos em caixa de juros conforme descrito <a href="#item-34">nos itens 34</a>A a
-34D.</u> (Incluído pela Revisão NBC 31)</p>
+<p><u>(f) pagamentos em caixa de dividendos conforme descrito <a href="#item-33a">no item
+33A</a>; e</u> (Incluído pela Revisão NBC 31)</p>
+<p><u>(g) pagamentos em caixa de juros conforme descrito <a href="#item-34a">nos itens 34A a
+34D</a>.</u> (Incluído pela Revisão NBC 31)</p>
 </blockquote>
 <p><strong>Apresentação dos fluxos de caixa das atividades
 operacionais</strong></p>
-<p id="item-18">18. A entidade deve apresentar os fluxos de caixa das atividades
+<p id="item-18"><a class="ancora-item" href="#item-18">18.</a> A entidade deve apresentar os fluxos de caixa das atividades
 operacionais, usando alternativamente:</p>
 <ol type="a">
 <li><p>o método direto, segundo o qual as principais classes de
@@ -422,7 +484,7 @@ itens de receita ou despesa associados com fluxos de caixa das
 atividades de investimento ou de financiamento.</del>(Alterado pela
 Revisão NBC 31)</p></li>
 </ol>
-<p id="item-19">19. Pelo método direto, as informações sobre as principais classes de
+<p id="item-19"><a class="ancora-item" href="#item-19">19.</a> Pelo método direto, as informações sobre as principais classes de
 recebimentos brutos e de pagamentos brutos podem ser obtidas
 alternativamente:</p>
 <ol type="a">
@@ -440,7 +502,7 @@ operacionais a receber e a pagar;</p></li>
 atividades de investimento e de financiamento.</p></li>
 </ol></li>
 </ol>
-<p id="item-20">20. De acordo com o método indireto, o fluxo de caixa líquido advindo
+<p id="item-20"><a class="ancora-item" href="#item-20">20.</a> De acordo com o método indireto, o fluxo de caixa líquido advindo
 das atividades operacionais é determinado ajustando o lucro
 <del>líquido</del> ou prejuízo <u>operacional</u> quanto aos efeitos de:
 (Alterado pela Revisão NBC 31) (Alterado pela Errata NBC TG 03 (R3))</p>
@@ -471,7 +533,7 @@ receber e a pagar <u>e quaisquer outros fluxos de caixa operacionais
 para os quais as correspondentes receitas ou despesas não são
 classificadas na categoria operacional</u>. (Alterado pela Revisão NBC
 31)</p>
-<p>20A. A conciliação entre o lucro <u>ou prejuízo operacional</u>
+<p id="item-20a"><a class="ancora-item" href="#item-20a">20A.</a> A conciliação entre o lucro <u>ou prejuízo operacional</u>
 <del>líquido</del> e o fluxo de caixa líquido das atividades
 operacionais deve ser fornecida, obrigatoriamente, caso a entidade use o
 método direto para apurar o fluxo líquido das atividades operacionais. A
@@ -482,13 +544,13 @@ ou prejuízo <u>operacional</u> para apurar o fluxo de caixa líquido das
 atividades operacionais. (Alterado pela Revisão NBC 31)</p>
 <p><strong>Apresentação dos fluxos de caixa das atividades de
 investimento e de financiamento</strong></p>
-<p id="item-21">21. A entidade deve apresentar separadamente as principais classes de
+<p id="item-21"><a class="ancora-item" href="#item-21">21.</a> A entidade deve apresentar separadamente as principais classes de
 recebimentos brutos e pagamentos brutos advindos das atividades de
 investimento e de financiamento, exceto quando os fluxos de caixa, nas
 condições descritas <a href="#item-22">nos itens 22 e 24</a>, forem apresentados em base
 líquida.</p>
 <p><strong>Apresentação dos fluxos de caixa em base líquida</strong></p>
-<p id="item-22">22. Os fluxos de caixa advindos das atividades operacionais, de
+<p id="item-22"><a class="ancora-item" href="#item-22">22.</a> Os fluxos de caixa advindos das atividades operacionais, de
 investimento e de financiamento podem ser apresentados em base líquida
 nas situações em que houver:</p>
 <ol type="a">
@@ -499,7 +561,7 @@ clientes do que as da própria entidade; e</p></li>
 cujo giro seja rápido, os montantes sejam expressivos e os vencimentos
 sejam de curto prazo.</p></li>
 </ol>
-<p id="item-23">23. Exemplos de recebimentos de caixa e pagamentos em caixa
+<p id="item-23"><a class="ancora-item" href="#item-23">23.</a> Exemplos de recebimentos de caixa e pagamentos em caixa
 referentes <a href="#item-22">ao item 22</a>(a) são:</p>
 <ol type="a">
 <li><p>movimentação (depósitos e saques) em contas de depósitos à vista
@@ -509,7 +571,7 @@ e</p></li>
 <li><p>aluguéis cobrados em nome de terceiros e pagos inteiramente aos
 proprietários dos imóveis.</p></li>
 </ol>
-<p>23A. Exemplos de recebimentos de caixa e pagamentos em caixa
+<p id="item-23a"><a class="ancora-item" href="#item-23a">23A.</a> Exemplos de recebimentos de caixa e pagamentos em caixa
 referentes <a href="#item-22">ao item 22</a>(b) são os adiantamentos destinados a, e o
 reembolso de:</p>
 <ol type="a">
@@ -520,7 +582,7 @@ clientes;</p></li>
 que têm vencimento em três meses ou menos, contados a partir da
 respectiva contratação.</p></li>
 </ol>
-<p id="item-24">24. Os fluxos de caixa advindos de cada uma das seguintes atividades
+<p id="item-24"><a class="ancora-item" href="#item-24">24.</a> Os fluxos de caixa advindos de cada uma das seguintes atividades
 de instituição financeira podem ser apresentados em base líquida:</p>
 <ol type="a">
 <li><p>recebimentos de caixa e pagamentos em caixa pelo aceite e resgate
@@ -531,16 +593,16 @@ recebidos de outras instituições financeiras;</p></li>
 amortização desses adiantamentos e empréstimos.</p></li>
 </ol>
 <p><strong>Fluxos de caixa em moeda estrangeira</strong></p>
-<p id="item-25">25. Os fluxos de caixa advindos de transações em moeda estrangeira
+<p id="item-25"><a class="ancora-item" href="#item-25">25.</a> Os fluxos de caixa advindos de transações em moeda estrangeira
 devem ser registrados na moeda funcional da entidade pela aplicação, ao
 montante em moeda estrangeira, das taxas de câmbio entre a moeda
 funcional e a moeda estrangeira observadas na data da ocorrência do
 fluxo de caixa.</p>
-<p id="item-26">26. Os fluxos de caixa de controlada no exterior devem ser
+<p id="item-26"><a class="ancora-item" href="#item-26">26.</a> Os fluxos de caixa de controlada no exterior devem ser
 convertidos pela aplicação das taxas de câmbio entre a moeda funcional e
 a moeda estrangeira observadas na data da ocorrência dos fluxos de
 caixa.</p>
-<p id="item-27">27. Os fluxos de caixa que estejam expressos em moeda estrangeira
+<p id="item-27"><a class="ancora-item" href="#item-27">27.</a> Os fluxos de caixa que estejam expressos em moeda estrangeira
 devem ser apresentados de acordo com a <a href="../nbc-tg-2/index.html">NBC TG 02</a> – Efeitos das Mudanças
 nas Taxas de Câmbio e Conversão de Demonstrações Contábeis. Essa Norma
 permite o uso de taxa de câmbio que se aproxime da taxa de câmbio
@@ -550,7 +612,7 @@ para a conversão dos fluxos de caixa de controlada no exterior.
 Entretanto, a <a href="../nbc-tg-2/index.html">NBC TG 02</a> não permite o uso de taxa de câmbio ao término
 do período de reporte quando da conversão dos fluxos de caixa de
 controlada no exterior.</p>
-<p id="item-28">28. Ganhos e perdas não realizados resultantes de mudanças nas taxas
+<p id="item-28"><a class="ancora-item" href="#item-28">28.</a> Ganhos e perdas não realizados resultantes de mudanças nas taxas
 de câmbio de moedas estrangeiras não são fluxos de caixa. Todavia, o
 efeito das mudanças nas taxas de câmbio sobre o caixa e equivalentes de
 caixa, mantidos ou devidos em moeda estrangeira, é apresentado na
@@ -560,16 +622,16 @@ apresentado separadamente dos fluxos de caixa das atividades
 operacionais, de investimento e de financiamento e inclui as diferenças,
 se existirem, caso tais fluxos de caixa tivessem sido divulgados às
 taxas de câmbio do fim do período.</p>
-<p id="item-29">29. (Eliminado).</p>
-<p id="item-30">30. (Eliminado).</p>
+<p id="item-29"><a class="ancora-item" href="#item-29">29.</a> (Eliminado).</p>
+<p id="item-30"><a class="ancora-item" href="#item-30">30.</a> (Eliminado).</p>
 <p><strong>Juros e dividendos</strong></p>
-<p id="item-31">31. Os fluxos de caixa referentes a juros, dividendos e juros sobre o
+<p id="item-31"><a class="ancora-item" href="#item-31">31.</a> Os fluxos de caixa referentes a juros, dividendos e juros sobre o
 capital próprio recebidos e pagos devem ser apresentados separadamente.
 Cada um deles deve ser classificado de maneira consistente, de período a
-período, <u>aplicando os itens 32, 33A e 34A a 34D</u> <del>como
+período, <u>aplicando <a href="#item-32">os itens 32</a>, 33A e 34A a 34D</u> <del>como
 decorrentes de atividades operacionais, de investimento ou de
 financiamento</del>. (Alterado pela Revisão NBC 31)</p>
-<p id="item-32">32. O montante total dos juros pagos durante o período é
+<p id="item-32"><a class="ancora-item" href="#item-32">32.</a> O montante total dos juros pagos durante o período é
 <u>incluído</u> <del>divulgado</del> na demonstração dos fluxos de
 caixa, quer tenha sido reconhecido como despesa na demonstração do
 resultado, quer tenha sido capitalizado, conforme a <a href="../nbc-tg-20/index.html">NBC TG 20</a> – Custos
@@ -604,7 +666,7 @@ próprio recebidos como fluxos de caixa das atividades operacionais, e os
 dividendos e juros sobre o capital próprio pagos como fluxos de caixa
 das atividades de financiamento. Alternativa diferente deve ser seguida
 de nota evidenciando esse fato.</del> <u>A entidade, que não as
-entidades descritas <a href="#item-34">no item 34</a>B, deve classificar:</u></p>
+entidades descritas <a href="#item-34b">no item 34B</a>, deve classificar:</u></p>
 <ol type="a">
 <li><p><u>juros pagos (conforme descrito <a href="#item-32">no item 32</a>) como fluxos de
 caixa das atividades de financiamento.</u> (Incluído pela Revisão NBC
@@ -613,7 +675,7 @@ caixa das atividades de financiamento.</u> (Incluído pela Revisão NBC
 atividades de investimento.</u> (Incluído pela Revisão NBC 31)</p></li>
 </ol>
 <blockquote>
-<p><u>34C Ao aplicar o item 34B, se a entidade classificar o total de
+<p><u>34C Ao aplicar <a href="#item-34b">o item 34B</a>, se a entidade classificar o total de
 cada uma das receitas de dividendos, receitas de juros e despesas de
 juros em uma única categoria da demonstração do resultado, a entidade
 classificará o total de cada um dos dividendos recebidos, juros
@@ -627,7 +689,7 @@ financiamento.</u> (Incluído pela Revisão NBC 31)</p>
 <p><u>34D Ao aplicar a <a href="../nbc-tg-51/index.html">NBC TG 51</a>, a entidade pode ser obrigada a
 classificar cada uma das receitas de dividendos, receitas de juros e
 despesas de juros em mais de uma categoria da demonstração do resultado.
-Nesse caso, ao aplicar o item 34B, a entidade fará uma escolha de
+Nesse caso, ao aplicar <a href="#item-34b">o item 34B</a>, a entidade fará uma escolha de
 política contábil para classificar os fluxos de caixa correspondentes em
 uma das atividades associadas na demonstração dos fluxos de caixa. Por
 exemplo, se uma entidade classificar despesas com juros na categoria
@@ -636,13 +698,13 @@ resultado, a entidade classificará todos os seus juros pagos de acordo
 com a sua política contábil como fluxos de caixa das atividades
 operacionais ou fluxos de caixa das atividades de financiamento.</u>
 (Incluído pela Revisão NBC 31)</p>
-<p id="item-35">35. Os fluxos de caixa referentes ao imposto de renda (IR) e
+<p id="item-35"><a class="ancora-item" href="#item-35">35.</a> Os fluxos de caixa referentes ao imposto de renda (IR) e
 contribuição social sobre o lucro líquido (CSLL) devem ser
 <del>apresentados</del> <u>divulgados</u> separadamente e devem ser
 classificados como fluxos de caixa das atividades operacionais, a menos
 que possam ser identificados especificamente como atividades de
 financiamento e de investimento. (Alterado pela Revisão NBC 31)</p>
-<p id="item-36">36. Os tributos sobre o lucro (IR e CSLL) resultam de transações que
+<p id="item-36"><a class="ancora-item" href="#item-36">36.</a> Os tributos sobre o lucro (IR e CSLL) resultam de transações que
 originam fluxos de caixa que são classificados como atividades
 operacionais, de investimento ou de financiamento na demonstração dos
 fluxos de caixa. Embora a despesa com impostos possa ser prontamente
@@ -676,7 +738,7 @@ caixa, os fluxos de caixa entre a própria entidade investidora e a
 entidade na qual participe (por exemplo, coligada, empreendimento
 controlado em conjunto ou controlada), representados, por exemplo, por
 dividendos e por adiantamentos. (Alterado pela NBC TG 03 (R1))</del></p>
-<p id="item-37">37. Quando o critério contábil de investimento em coligada,
+<p id="item-37"><a class="ancora-item" href="#item-37">37.</a> Quando o critério contábil de investimento em coligada,
 empreendimento controlado em conjunto ou controlada basear-se no método
 da equivalência patrimonial ou no <del>método de</del> custo, a entidade
 investidora fica limitada a apresentar, na demonstração dos fluxos de
@@ -696,7 +758,7 @@ caixa, os fluxos de caixa referentes a seus investimentos na entidade
 controlada em conjunto e as distribuições de lucros e outros pagamentos
 ou recebimentos entre a entidade e a entidade controlada em
 conjunto.</del></p>
-<p id="item-38">38. A entidade que apresenta seus interesses em coligada ou
+<p id="item-38"><a class="ancora-item" href="#item-38">38.</a> A entidade que apresenta seus interesses em coligada ou
 empreendimento controlado em conjunto, utilizando o método da
 equivalência patrimonial deve incluir, em sua demonstração dos fluxos de
 caixa, os fluxos de caixa referentes a seus investimentos na coligada ou
@@ -705,10 +767,10 @@ outros pagamentos ou recebimentos entre a entidade e o empreendimento
 controlado em conjunto. (Alterado pela NBC TG 03 (R1))</p>
 <p><strong>Alteração da participação em controlada e em outros
 negócios</strong></p>
-<p id="item-39">39. Os fluxos de caixa agregados advindos da obtenção ou da perda de
+<p id="item-39"><a class="ancora-item" href="#item-39">39.</a> Os fluxos de caixa agregados advindos da obtenção ou da perda de
 controle de controladas ou outros negócios devem ser apresentados
 separadamente e classificados como atividades de investimento.</p>
-<p id="item-40">40. A entidade deve divulgar, de modo agregado, com relação tanto à
+<p id="item-40"><a class="ancora-item" href="#item-40">40.</a> A entidade deve divulgar, de modo agregado, com relação tanto à
 obtenção quanto à perda do controle de controladas ou outros negócios
 durante o período, cada um dos seguintes itens:</p>
 <ol type="a">
@@ -729,7 +791,7 @@ na <a href="../nbc-tg-36/index.html">NBC TG 36</a> – Demonstrações Consolida
 40(c) ou 40(d) a investimento em controlada que deva ser mensurado ao
 valor justo por meio do resultado. (Incluído pela NBC TG 03
 (R2))</sub></p>
-<p id="item-41">41. A apresentação separada dos efeitos dos fluxos de caixa
+<p id="item-41"><a class="ancora-item" href="#item-41">41.</a> A apresentação separada dos efeitos dos fluxos de caixa
 resultantes da obtenção ou da perda de controle de controladas ou de
 outros negócios, em linhas específicas da demonstração, juntamente com a
 apresentação separada dos montantes dos ativos e passivos adquiridos ou
@@ -738,7 +800,7 @@ caixa advindos de outras atividades operacionais, de investimento e de
 financiamento. Os efeitos dos fluxos de caixa decorrentes da perda de
 controle não devem ser deduzidos dos efeitos decorrentes da obtenção do
 controle.</p>
-<p id="item-42">42. O montante agregado de caixa pago ou recebido em contrapartida à
+<p id="item-42"><a class="ancora-item" href="#item-42">42.</a> O montante agregado de caixa pago ou recebido em contrapartida à
 obtenção ou à perda do controle de controladas ou de outros negócios
 deve ser apresentado na demonstração dos fluxos de caixa, líquido do
 saldo de caixa ou equivalentes de caixa adquirido ou alienado como parte
@@ -770,28 +832,28 @@ capital (ver <a href="../nbc-tg-36/index.html">NBC TG 36</a> – Demonstrações
 fluxos de caixa resultantes devem ser classificados da mesma forma que
 outras transações entre sócios ou acionistas, conforme descrito <a href="#item-17">no item
 17</a>.</del> (Alterado pela NBC TG 03 (R1))</p>
-<p>{0&gt;42B&lt;}100{&gt;42B. As
+<p>42B. As
 m<sub>udanças no percentual de participação em
 controlada que não resultem na perda de controle, tais como compras ou
 vendas subsequentes de instrumentos patrimoniais da controlada pela
 controladora, devem ser tratadas contabilmente como transações de
 capital (ver <a href="../nbc-tg-36/index.html">NBC TG 36</a>), a menos que a controlada seja detida por
 entidade de investimento e deva ser mensurada ao valor justo por meio do
-resultado.</sub> <sub>{0&gt;</sub>Accordingly, the resulting
+resultado.</sub> Accordingly, the resulting
 cash flows are classified in the same way as other transactions with
-owners described in paragraph 17.<sub>&lt;}100{&gt;</sub> Portanto, os
+owners described in paragraph 17. Portanto, os
 fluxos de caixa resultantes devem ser classificados da mesma forma que
 outras transações entre sócios ou acionistas, conforme descrito <a href="#item-17">no item
 17</a>. (Alterado pela NBC TG 03 (R2))</p>
 <p><strong>Transação que não envolve caixa ou equivalentes de
 caixa</strong></p>
-<p id="item-43">43. Transações de investimento e financiamento que não envolvem o uso
+<p id="item-43"><a class="ancora-item" href="#item-43">43.</a> Transações de investimento e financiamento que não envolvem o uso
 de caixa ou equivalentes de caixa devem ser excluídas da demonstração
 dos fluxos de caixa. Tais transações devem ser divulgadas nas notas
 explicativas às demonstrações contábeis, de modo que forneçam todas as
 informações relevantes sobre essas atividades de investimento e de
 financiamento.</p>
-<p id="item-44">44. Muitas atividades de investimento e de financiamento não têm
+<p id="item-44"><a class="ancora-item" href="#item-44">44.</a> Muitas atividades de investimento e de financiamento não têm
 impacto direto sobre os fluxos de caixa correntes, muito embora afetem a
 estrutura de capital e de ativos da entidade. A exclusão de transações
 que não envolvem caixa ou equivalentes de caixa da demonstração dos
@@ -821,8 +883,8 @@ usuários das demonstrações contábeis avaliar as alterações em passivos
 provenientes de atividades de financiamento, incluindo as alterações
 decorrentes dos fluxos de caixa e de não caixa.</del> (Eliminada pela
 Revisão NBC 33).</p>
-<p><del>44B. Na medida do necessário para satisfazer o requisito <a href="#item-44">do item
-44</a>A, a entidade deve divulgar as seguintes variações do passivo
+<p><del>44B. Na medida do necessário para satisfazer o requisito <a href="#item-44a">do item
+44A</a>, a entidade deve divulgar as seguintes variações do passivo
 decorrentes de atividades de financiamento:</del></p>
 <blockquote>
 <p><del>(a) alterações dos fluxos de caixa de financiamento;</del></p>
@@ -837,45 +899,45 @@ controladas ou outros negócios;</del></p>
 passivos para os quais os fluxos de caixa foram, ou fluxos de caixa
 futuros serão, classificados na demonstração dos fluxos de caixa como
 fluxos de caixa de atividades de financiamento. Além disso, o requisito
-de divulgação <a href="#item-44">no item 44</a>A também se aplica a alterações em ativos
+de divulgação <a href="#item-44a">no item 44A</a> também se aplica a alterações em ativos
 financeiros (por exemplo, ativos que protegem passivos de hedge de
 atividades de financiamento), se os fluxos de caixa a partir desses
 ativos financeiros foram, ou fluxos de caixa futuros serão, incluídos no
 fluxo de caixa de atividades de financiamento.</del> (Eliminada pela
 Revisão NBC 33).</p>
-<p><del>44D. Uma forma de cumprir o requisito de divulgação <a href="#item-44">no item 44</a>A
+<p><del>44D. Uma forma de cumprir o requisito de divulgação <a href="#item-44a">no item 44A</a>
 é mediante o fornecimento da conciliação entre a abertura e o fechamento
 de saldos no balanço patrimonial para passivos decorrentes de atividades
-de financiamento, incluindo as alterações especificadas <a href="#item-44">no item 44</a>B.
+de financiamento, incluindo as alterações especificadas <a href="#item-44b">no item 44B</a>.
 Quando a entidade divulgar tal conciliação, deve fornecer informações
 suficientes para permitir que os usuários das demonstrações contábeis
 vinculem os itens incluídos na conciliação do balanço patrimonial e da
 demonstração dos fluxos de caixa.</del> (Eliminada pela Revisão NBC
 33).</p>
-<p><del>44E. Se a entidade divulgar a informação exigida <a href="#item-44">pelo item 44</a>A,
+<p><del>44E. Se a entidade divulgar a informação exigida <a href="#item-44a">pelo item 44A</a>,
 em combinação com a divulgação de alterações em outros ativos e
 passivos, deve divulgar as variações do passivo decorrentes de
 atividades de financiamento separadamente das alterações nesses outros
 ativos e passivos.</del> (Eliminada pela Revisão NBC 33).</p>
 <p><strong>Acordos de Financiamento de Fornecedores</strong></p>
-<p><del>44F. Se a entidade divulgar a informação exigida <a href="#item-44">pelo item 44</a>A,
+<p><del>44F. Se a entidade divulgar a informação exigida <a href="#item-44a">pelo item 44A</a>,
 em combinação com a divulgação de alterações em outros ativos e
 passivos, deve divulgar as variações do passivo decorrentes de
 atividades de financiamento separadamente das alterações nesses outros
 ativos e passivos.</del> (Eliminada pela Revisão NBC 33).</p>
 <p><strong>Componentes de caixa e equivalentes de caixa</strong></p>
-<p id="item-45">45. A entidade deve divulgar os componentes de caixa e equivalentes
+<p id="item-45"><a class="ancora-item" href="#item-45">45.</a> A entidade deve divulgar os componentes de caixa e equivalentes
 de caixa e deve apresentar uma conciliação dos montantes em sua
 demonstração dos fluxos de caixa com os respectivos itens apresentados
 no balanço patrimonial.</p>
-<p id="item-46">46. Em função da variedade de práticas de gestão de caixa e de
+<p id="item-46"><a class="ancora-item" href="#item-46">46.</a> Em função da variedade de práticas de gestão de caixa e de
 produtos bancários ao redor do mundo, e com vistas a atentar para a NBC
 TG <u>23 – Base de Preparação das Demonstrações Contábeis</u> <del>26 –
 Apresentação das Demonstrações Contábeis</del>, a entidade deve divulgar
 a política que adota na determinação da composição do caixa e
 equivalentes de caixa. (Alterado pela Revisão de Pronunciamento Técnico
 n° 28)</p>
-<p id="item-47">47. O efeito de qualquer mudança na política para determinar os
+<p id="item-47"><a class="ancora-item" href="#item-47">47.</a> O efeito de qualquer mudança na política para determinar os
 componentes de caixa e equivalentes de caixa, como, por exemplo, a
 mudança na classificação dos instrumentos financeiros previamente
 considerados como parte da carteira de investimentos da entidade, deve
@@ -883,17 +945,17 @@ ser apresentado de acordo com a NBC TG <del>23 – Políticas Contábeis,
 Mudança de Estimativa e Retificação de Erro</del>. (Alterado pela
 Revisão de Pronunciamento Técnico n° 28)</p>
 <p><strong>Outras divulgações</strong></p>
-<p id="item-48">48. A entidade deve divulgar, acompanhados de comentário da
+<p id="item-48"><a class="ancora-item" href="#item-48">48.</a> A entidade deve divulgar, acompanhados de comentário da
 administração, os saldos significativos de caixa e equivalentes de caixa
 mantidos pela entidade que não estejam disponíveis para uso pelo
 grupo.</p>
-<p id="item-49">49. Existem várias circunstâncias nas quais os saldos de caixa e
+<p id="item-49"><a class="ancora-item" href="#item-49">49.</a> Existem várias circunstâncias nas quais os saldos de caixa e
 equivalentes de caixa mantidos pela entidade não estão disponíveis para
 uso do grupo. Entre os exemplos estão saldos de caixa e equivalentes de
 caixa mantidos por controlada que opere em país no qual se apliquem
 controles cambiais ou outras restrições legais que impeçam o uso
 generalizado dos saldos pela controladora ou por outras controladas.</p>
-<p id="item-50">50. Informações adicionais podem ser relevantes para que os usuários
+<p id="item-50"><a class="ancora-item" href="#item-50">50.</a> Informações adicionais podem ser relevantes para que os usuários
 entendam a posição financeira e a liquidez da entidade. A divulgação de
 tais informações, acompanhada de comentário da administração, é
 encorajada e pode incluir:</p>
@@ -918,9 +980,9 @@ Segmento);</p></li>
 capital próprio, pagos e recebidos, separadamente, bem como o montante
 total do imposto de renda e da contribuição social sobre o lucro líquido
 pagos, neste caso destacando os montantes relativos à tributação da
-entidade (item 20).</p></li>
+entidade (<a href="#item-20">item 20</a>).</p></li>
 </ol>
-<p id="item-51">51. A divulgação separada dos fluxos de caixa que representam
+<p id="item-51"><a class="ancora-item" href="#item-51">51.</a> A divulgação separada dos fluxos de caixa que representam
 aumentos na capacidade operacional e dos fluxos de caixa que são
 necessários para manter a capacidade operacional é útil ao permitir ao
 usuário determinar se a entidade está investindo adequadamente na
@@ -928,27 +990,27 @@ manutenção de sua capacidade operacional. A entidade que não investe
 adequadamente na manutenção de sua capacidade operacional pode estar
 prejudicando a futura lucratividade em favor da liquidez corrente e da
 distribuição de lucros aos proprietários.</p>
-<p id="item-52">52. A divulgação dos fluxos de caixa por segmento de negócios permite
+<p id="item-52"><a class="ancora-item" href="#item-52">52.</a> A divulgação dos fluxos de caixa por segmento de negócios permite
 aos usuários obter melhor entendimento da relação entre os fluxos de
 caixa do negócio como um todo e os de suas partes componentes, e a
 disponibilidade e variabilidade dos fluxos de caixa por segmento de
 negócios.</p>
-<p>52A. As demonstrações contábeis não devem divulgar o valor dos fluxos
+<p id="item-52a"><a class="ancora-item" href="#item-52a">52A.</a> As demonstrações contábeis não devem divulgar o valor dos fluxos
 de caixa por ação. Nem o fluxo de caixa líquido nem quaisquer de seus
 componentes substituem o lucro líquido como indicador de desempenho da
 entidade, como a divulgação do fluxo de caixa por ação poderia
 sugerir.</p>
-<p id="item-53">53 a 59 Eliminados.</p>
-<p id="item-60">60. Quando a entidade aplicar pela primeira vez os itens 44A a 44E,
+<p>53 a 59 Eliminados.</p>
+<p id="item-60"><a class="ancora-item" href="#item-60">60.</a> Quando a entidade aplicar pela primeira vez <a href="#item-44a">os itens 44A a 44E</a>,
 não é obrigada a fornecer informações comparativas para períodos
 anteriores. (Incluído pela NBC TG 03 (R3))</p>
 <p><u>64. A Revisão NBC 31, aprovada pelo CFC em 10 de outubro de 2025,
-alterou os itens 6, 10, 12, 14, 16, 17, 18, 20, 20A, 31, 32, 35, 46 e
-47, acrescentou os itens 33A e de 34B a 34D, e excluiu os itens 33 e 34.
+alterou <a href="#item-6">os itens 6</a>, 10, 12, 14, 16, 17, 18, 20, 20A, 31, 32, 35, 46 e
+47, acrescentou <a href="#item-33a">os itens 33A</a> e de 34B a 34D, e excluiu <a href="#item-33">os itens 33 e 34</a>.
 A entidade aplicará essas alterações quando aplicar a <a href="../nbc-tg-51/index.html">NBC TG 51</a>.</u>
 (Incluído pela Revisão NBC 31)</p>
 <p><u>65. A Revisão NBC nº 33, aprovada pelo CFC em 6 de fevereiro de
-2026, alterou o item 37. A entidade deve aplicar estas alterações para o
+2026, alterou <a href="#item-37">o item 37</a>. A entidade deve aplicar estas alterações para o
 período anual de reporte iniciado em, ou após, 1º de janeiro de
 2026.</u> (Incluído pela Revisão NBC 33)</p>
 <p>Em razão dessas alterações, as disposições não alteradas desta norma
@@ -1308,7 +1370,7 @@ dezembro de 20X2</strong></td>
 <tbody>
 <tr class="odd">
 <td colspan="5"><strong>Demonstração dos fluxos de caixa pelo método
-direto (item 18a)</strong></td>
+direto (<a href="#item-18a">item 18a</a>)</strong></td>
 <td></td>
 </tr>
 <tr class="even">
@@ -1531,7 +1593,7 @@ caixa das atividades operacionais.</p>
 <tbody>
 <tr class="odd">
 <td colspan="3"><strong>Demonstração dos fluxos de caixa pelo método
-indireto (item 18b)</strong></td>
+indireto (<a href="#item-18b">item 18b</a>)</strong></td>
 <td></td>
 </tr>
 <tr class="even">
@@ -2243,7 +2305,7 @@ período</strong></td>
 financiamento</strong></p>
 <p>(Incluído pela NBC TG 03 (R3))</p>
 <p>1. Este exemplo ilustra uma forma possível de fornecer as divulgações
-exigidas <a href="#item-44">pelos itens 44</a>A a 44E.</p>
+exigidas <a href="#item-44a">pelos itens 44A a 44E</a>.</p>
 <p>2. O exemplo mostra apenas os valores do período corrente. Os valores
 correspondentes do período anterior devem ser apresentados, de acordo
 com a <a href="../nbc-tg-26/index.html">NBC TG 26</a> – Apresentação das Demonstrações Contábeis.</p>
@@ -2331,13 +2393,13 @@ emitidas pelo IASB e, após isso, comentá-las.</p>
 ao método indireto na apresentação da demonstração dos fluxos de caixa.
 O IASB menciona, nesse item, sua preferência pelo método direto e o
 incentiva.</p>
-<p>NE3. O item 20A não existe na versão do IASB; assim, essa exigência
+<p>NE3. <a href="#item-20a">O item 20A</a> não existe na versão do IASB; assim, essa exigência
 existe no Brasil, mas não necessariamente em outras jurisdições.</p>
-<p>NE4. O item 34A não existe na versão do IASB; assim, essa exigência
+<p>NE4. <a href="#item-34a">O item 34A</a> não existe na versão do IASB; assim, essa exigência
 existe no Brasil, mas não necessariamente em outras jurisdições.</p>
-<p>NE4. O item 50(e) não existe na versão do IASB; assim, essa exigência
+<p>NE4. <a href="#item-50">O item 50</a>(e) não existe na versão do IASB; assim, essa exigência
 existe no Brasil, mas não necessariamente em outras jurisdições.</p>
-<p>NE5. O item 52A não existe na versão do IASB; assim, essa exigência
+<p>NE5. <a href="#item-52a">O item 52A</a> não existe na versão do IASB; assim, essa exigência
 existe no Brasil, mas não necessariamente em outras jurisdições.</p>
 <p>NE6. O IASB, por meio do seu documento denominado <em>Statement of
 Best Practice: Working Relationships between the IASB and other
@@ -2363,17 +2425,17 @@ suas atribuições legais e regimentais e com fundamento no disposto na
 alínea “f” do Art. 6º do Decreto-Lei n.º 9.295/1946, alterado pela Lei
 n.º 12.249/2010, faz saber que foi aprovada em seu Plenário a alteração
 da seguinte Norma Brasileira de Contabilidade (NBC):</p>
-<p id="item-1">1. <strong>Inclui os itens 44A a 44E e seu título, o item 60, a Nota
+<p id="item-1"><a class="ancora-item" href="#item-1">1.</a> <strong>Inclui <a href="#item-44a">os itens 44A a 44E</a> e seu título, <a href="#item-60">o item 60</a>, a Nota
 E no Exemplo ilustrativo A e o Exemplo C após os exemplos ilustrativos A
 e B na NBC TG 03 (R2) – Demonstração dos Fluxos de Caixa, que passam a
 vigorar com as seguintes redações:</strong></p>
 <blockquote>
 <p>Alteração do passivo decorrente de atividade de financiamento</p>
-<p>44A. A entidade deve divulgar informações que permitam aos usuários
+<p id="item-44a"><a class="ancora-item" href="#item-44a">44A.</a> A entidade deve divulgar informações que permitam aos usuários
 das demonstrações contábeis avaliar as alterações em passivos
 provenientes de atividades de financiamento, incluindo as alterações
 decorrentes dos fluxos de caixa e de não caixa.</p>
-<p>44B. Na medida do necessário para satisfazer o requisito <a href="#item-44">do item 44</a>A,
+<p id="item-44b"><a class="ancora-item" href="#item-44b">44B.</a> Na medida do necessário para satisfazer o requisito <a href="#item-44a">do item 44A</a>,
 a entidade deve divulgar as seguintes variações do passivo decorrentes
 de atividades de financiamento:</p>
 <p>(a) alterações dos fluxos de caixa de financiamento;</p>
@@ -2382,29 +2444,29 @@ controladas ou outros negócios;</p>
 <p>(c) efeito das alterações nas taxas de câmbio;</p>
 <p>(d) alterações nos valores justos; e</p>
 <p>(e) outras alterações.</p>
-<p>44C. Passivos decorrentes das atividades de financiamento são
+<p id="item-44c"><a class="ancora-item" href="#item-44c">44C.</a> Passivos decorrentes das atividades de financiamento são
 passivos para os quais os fluxos de caixa foram, ou fluxos de caixa
 futuros serão, classificados na demonstração dos fluxos de caixa como
 fluxos de caixa de atividades de financiamento. Além disso, o requisito
-de divulgação <a href="#item-44">no item 44</a>A também se aplica a alterações em ativos
+de divulgação <a href="#item-44a">no item 44A</a> também se aplica a alterações em ativos
 financeiros (por exemplo, ativos que protegem passivos de <em>hedge</em>
 de atividades de financiamento), se os fluxos de caixa a partir desses
 ativos financeiros foram, ou fluxos de caixa futuros serão, incluídos no
 fluxo de caixa de atividades de financiamento.</p>
-<p>44D. Uma forma de cumprir o requisito de divulgação <a href="#item-44">no item 44</a>A é
+<p id="item-44d"><a class="ancora-item" href="#item-44d">44D.</a> Uma forma de cumprir o requisito de divulgação <a href="#item-44a">no item 44A</a> é
 mediante o fornecimento da conciliação entre a abertura e o fechamento
 de saldos no balanço patrimonial para passivos decorrentes de atividades
-de financiamento, incluindo as alterações especificadas <a href="#item-44">no item 44</a>B.
+de financiamento, incluindo as alterações especificadas <a href="#item-44b">no item 44B</a>.
 Quando a entidade divulgar tal conciliação, deve fornecer informações
 suficientes para permitir que os usuários das demonstrações contábeis
 vinculem os itens incluídos na conciliação do balanço patrimonial e da
 demonstração dos fluxos de caixa.</p>
-<p>44E. Se a entidade divulgar a informação exigida <a href="#item-44">pelo item 44</a>A, em
+<p id="item-44e"><a class="ancora-item" href="#item-44e">44E.</a> Se a entidade divulgar a informação exigida <a href="#item-44a">pelo item 44A</a>, em
 combinação com a divulgação de alterações em outros ativos e passivos,
 deve divulgar as variações do passivo decorrentes de atividades de
 financiamento separadamente das alterações nesses outros ativos e
 passivos.</p>
-<p>60. Quando a entidade aplicar pela primeira vez os itens 44A a 44E,
+<p>60. Quando a entidade aplicar pela primeira vez <a href="#item-44a">os itens 44A a 44E</a>,
 não é obrigada a fornecer informações comparativas para períodos
 anteriores.</p>
 </blockquote>
@@ -2482,7 +2544,7 @@ existentes.</p>
 <p><strong>C. Conciliação de passivos resultantes de atividades de
 financiamento</strong></p>
 <p>1. Este exemplo ilustra uma forma possível de fornecer as divulgações
-exigidas <a href="#item-44">pelos itens 44</a>A a 44E.</p>
+exigidas <a href="#item-44a">pelos itens 44A a 44E</a>.</p>
 <p>2. O exemplo mostra apenas os valores do período corrente. Os valores
 correspondentes do período anterior devem ser apresentados, de acordo
 com a <a href="../nbc-tg-26/index.html">NBC TG 26</a> – Apresentação das Demonstrações Contábeis.</p>
@@ -2562,3 +2624,17 @@ financiamento</strong></td>
 </tr>
 </tbody>
 </table>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-conteudo">
+    <p>
+      Projeto independente, sem vínculo com o CFC.
+      <a href="../../../index.html#notas-legais">Notas legais</a>.
+    </p>
+    <p>
+      <a href="https://github.com/SEU-USUARIO/SEU-REPO" rel="noopener">Código-fonte</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

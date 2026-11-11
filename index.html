@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summarium</title>
+  <link rel="stylesheet" href="./site/css/estilo.css">
+  <script src="./site/js/tema.js" defer></script>
+  <script src="./site/js/navegacao.js" defer></script>
+  <script src="./site/js/projetor.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-conteudo">
+    <a href="./index.html" class="site-logo">
+      <span class="logo-img" aria-hidden="true"></span>
+      <span class="logo-texto">Summarium</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navegação principal" id="site-nav">
+      <a href="./site/normas/todas.html">Normas</a>
+      <a href="./sobre.html">Sobre</a>
+      <a href="./faq.html">FAQ</a>
+    </nav>
+
+    <div class="site-acoes">
+      <button type="button" class="botao-icone" data-action="toggle-tema"
+              aria-label="Alternar tema" title="Alternar tema">
+        <span class="icone icone-tema" aria-hidden="true"></span>
+      </button>
+
+      <button type="button" class="botao-icone" data-action="toggle-projetor"
+              aria-pressed="false"
+              aria-label="Modo projetor" title="Modo projetor">
+        <span class="icone icone-projetor" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <button type="button" class="btn-menu" aria-label="Abrir menu"
+            aria-expanded="false" aria-controls="site-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true" focusable="false">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+<main class="conteudo">
+<section class="home-hero">
+  <span class="logo-img logo-hero" aria-hidden="true"></span>
+
+  <h1>Summarium</h1>
+  <p class="home-subtitulo">
+    Pesquise, consulte e navegue pelas normas contábeis brasileiras.
+  </p>
+
+  <form class="home-busca" action="busca.html" method="get" role="search">
+    <label for="busca" class="sr-only">Buscar nas normas</label>
+    <input type="search" id="busca" name="q"
+           placeholder="Buscar nas normas..."
+           autocomplete="off"
+           required>
+    <button type="submit">Buscar</button>
+  </form>
+
+  <p class="home-link-normas">
+    <a href="site/normas/todas.html">Ver todas as normas →</a>
+  </p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-conteudo">
+    <p>
+      Projeto independente, sem vínculo com o CFC.
+      <a href="./index.html#notas-legais">Notas legais</a>.
+    </p>
+    <p>
+      <a href="https://github.com/SEU-USUARIO/SEU-REPO" rel="noopener">Código-fonte</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>
