@@ -912,11 +912,6 @@ _RE_INTRA = re.compile(
     re.IGNORECASE,
 )
 
-_RE_INTRA = re.compile(
-    rf"\b{_VERBO_REF}{_ARTIGO_REF}{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_INTERVALO_REF}",
-    re.IGNORECASE,
-)
-
 RE_NBC_ITEM_NUM_FIRST = re.compile(
     rf"\bNBC{_ESP}+TG{_ESP}+(\d{{1,3}})"
     rf"{_ESP}*[,;–—\-]?{_ESP}*"
@@ -956,7 +951,7 @@ RE_OUTRA_NORMA_NA_FRASE = re.compile(
 RE_POSFIXO_EXTERNO = re.compile(
     r"^[\s\u00a0]+(?:d[oa]s?|n[oa]s?)?[\s\u00a0]*"
     r"(?:(NBC|ITG|CTG|CPC|IAS|IFRS|Lei|Instrução|Resolução)"
-    r"[\s\u00a0]*(\d+(?:\.\d+)*)?)",
+    r"[\s\u00a0]*(?:TG[\s\u00a0]*)?(\d+(?:\.\d+)*)?)",
     re.IGNORECASE,
 )
 
