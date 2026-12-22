@@ -4,7 +4,20 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
 <title>NBC TG 48 — Instrumentos Financeiros</title>
+<script>
+    (function () {
+      var CHAVE = "tema-nbc", html = document.documentElement;
+      try {
+        var salvo = localStorage.getItem(CHAVE);
+        if (salvo === "claro" || salvo === "escuro") {
+          html.setAttribute("data-tema", salvo);
+          html.style.colorScheme = salvo === "escuro" ? "dark" : "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
 <link href="../../../site/css/estilo.css" rel="stylesheet"/>
 <script defer="" src="../../../site/js/tema.js"></script>
 <script defer="" src="../../../site/js/navegacao.js"></script>
@@ -22,6 +35,7 @@
       <a href="../../../site/normas/todas.html">Normas</a>
       <a href="../../../sobre.html">Sobre</a>
       <a href="../../../faq.html">FAQ</a>
+      <a href="../../../wiki.html">Wiki</a>
     </nav>
 
     <div class="site-acoes">
@@ -1109,7 +1123,7 @@ financeiros mensurados ao valor justo por meio de outros resultados
 abrangentes <a href="#item-4-1-2a">de acordo com o item 4.1.2A</a>.</strong></p>
 <p id="item-5-2-3"><a class="ancora-item" href="#item-5-2-3"><strong>5.2.3</strong></a> <strong>A entidade deve aplicar os requisitos
 de contabilização de <em>hedge</em> <a href="#item-6-5-8">dos itens 6.5.8 a 6.5.14</a> (e, se
-aplicável, <a href="#item-89">os itens 89 a 94</a> da NBC TG 38 – Instrumentos Financeiros:
+aplicável, os itens 89 a 94 da NBC TG 38 – Instrumentos Financeiros:
 Reconhecimento e Mensuração para a contabilização de cobertura de valor
 justo para uma cobertura de carteira de risco de taxa de juros) ao ativo
 financeiro que seja designado como item protegido.</strong></p>
@@ -1119,7 +1133,7 @@ entidade deve mensurar o passivo financeiro <a href="#item-4-2-1">de acordo com 
 e 4.2.2</a>.</strong></p>
 <p id="item-5-3-2"><a class="ancora-item" href="#item-5-3-2"><strong>5.3.2</strong></a> <strong>A entidade deve aplicar os requisitos
 de contabilização de <em>hedge</em> <a href="#item-6-5-8">dos itens 6.5.8 a 6.5.14</a> (e, se
-aplicável, <a href="#item-89">os itens 89 a 94</a> da NBC TG 38 para a contabilização de
+aplicável, os itens 89 a 94 da NBC TG 38 para a contabilização de
 cobertura de valor justo para uma cobertura de carteira de risco de taxa
 de juros) ao passivo financeiro que seja designado como item
 protegido.</strong></p>
@@ -1418,7 +1432,7 @@ na data da reclassificação.</strong></p>
 ou passivo financeiro que é mensurado ao valor justo deve ser
 reconhecido no resultado, exceto se:</strong></p>
 <p><strong>(a)</strong> <strong>for parte de relação de proteção (<a href="#item-6-5-8">ver
-itens 6.5.8 a 6.5.14</a> e, se aplicável, <a href="#item-89">itens 89 a 94</a> da NBC TG 38 para a
+itens 6.5.8 a 6.5.14</a> e, se aplicável, itens 89 a 94 da NBC TG 38 para a
 contabilização de cobertura de valor justo para uma cobertura de
 carteira de risco de taxa de juros);</strong></p>
 <p><strong>(b)</strong> <strong>for investimento em instrumento
@@ -1444,8 +1458,8 @@ fluirão para a entidade; e</p>
 <p>(c) o valor do dividendo puder ser mensurado de forma confiável.</p>
 <p id="item-5-7-2"><a class="ancora-item" href="#item-5-7-2"><strong>5.7.2</strong></a> <strong>O ganho ou a perda em ativo
 financeiro, que seja mensurado ao custo amortizado e que não faça parte
-de relação de proteção (<a href="#item-6-5-8">ver itens 6.5.8 a 6.5.14</a> e, se aplicável, <a href="#item-89">itens
-89 a 94</a> da NBC TG 38 para a contabilização de cobertura de valor justo
+de relação de proteção (<a href="#item-6-5-8">ver itens 6.5.8 a 6.5.14</a> e, se aplicável, itens
+89 a 94 da NBC TG 38 para a contabilização de cobertura de valor justo
 para uma cobertura de carteira de risco de taxa de juros), deve ser
 reconhecido no resultado quando o ativo financeiro for desreconhecido,
 reclassificado de acordo com o item 5.6.2, por meio do processo de
@@ -1454,7 +1468,7 @@ recuperável. A entidade deve aplicar <a href="#item-5-6-2">os itens 5.6.2 e 5.6
 reclassificar ativos financeiros da categoria de mensuração ao custo
 amortizado. O ganho ou a perda em ativo financeiro, que seja mensurado
 ao custo amortizado e que não faça parte de relação de proteção (<a href="#item-6-5-8">ver
-itens 6.5.8 a 6.5.14</a> e, se aplicável, <a href="#item-89">itens 89 a 94</a> da NBC TG 38 para a
+itens 6.5.8 a 6.5.14</a> e, se aplicável, itens 89 a 94 da NBC TG 38 para a
 contabilização de cobertura de valor justo para uma cobertura de
 carteira de risco de taxa de juros), deve ser reconhecido no resultado
 quando o passivo financeiro for desreconhecido e por meio do processo de
@@ -1463,7 +1477,7 @@ cambiais).</strong></p>
 <p id="item-5-7-3"><a class="ancora-item" href="#item-5-7-3"><strong>5.7.3</strong></a> <strong>O ganho ou a perda em ativos
 financeiros ou passivos financeiros, que forem itens protegidos, deve
 ser reconhecido <a href="#item-6-5-8">de acordo com os itens 6.5.8 a 6.5.14</a> e, se aplicável,
-<a href="#item-89">itens 89 a 94</a> da NBC TG 38 para a contabilização de cobertura de valor
+itens 89 a 94 da NBC TG 38 para a contabilização de cobertura de valor
 justo para uma cobertura de carteira de risco de taxa de
 juros.</strong></p>
 <p id="item-5-7-4"><a class="ancora-item" href="#item-5-7-4"><strong>5.7.4</strong></a> <strong>Se a entidade reconhecer ativos
@@ -5283,8 +5297,8 @@ por meio do resultado apenas se atender ao princípio descrito <a href="#item-4-
 4.1.5</a> ou 4.2.2(a):</p>
 <blockquote>
 <p>(a) a entidade possui passivos, de acordo com contratos de seguro,
-cuja mensuração incorpora informações atuais (como permitido <a href="#item-24">pelo item
-24</a> da NBC TG 11) e possui ativos financeiros, que considera
+cuja mensuração incorpora informações atuais (como permitido pelo item
+24 da NBC TG 11) e possui ativos financeiros, que considera
 relacionados, e que, de outro modo, seriam mensurados ao valor justo por
 meio de outros resultados abrangentes ou ao custo amortizado;</p>
 <p>(b) a entidade possui ativos financeiros, passivos financeiros ou
@@ -8911,10 +8925,10 @@ negociação.</p>
   <div class="site-footer-conteudo">
     <p>
       Projeto independente, sem vínculo com o CFC.
-      <a href="../../../index.html#notas-legais">Notas legais</a>.
+      <a href="../../../wiki.html#readme/notas-legais">Notas legais</a>.
     </p>
     <p>
-      <a href="https://github.com/SEU-USUARIO/SEU-REPO" rel="noopener">Código-fonte</a>
+      <a href="https://github.com/elrunix12/normas-contabeis" rel="noopener">Código-fonte</a>
     </p>
   </div>
 </footer>

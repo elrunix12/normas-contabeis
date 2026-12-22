@@ -4,7 +4,20 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
 <title>NBC TG 39 — Instrumentos Financeiros: Apresentação</title>
+<script>
+    (function () {
+      var CHAVE = "tema-nbc", html = document.documentElement;
+      try {
+        var salvo = localStorage.getItem(CHAVE);
+        if (salvo === "claro" || salvo === "escuro") {
+          html.setAttribute("data-tema", salvo);
+          html.style.colorScheme = salvo === "escuro" ? "dark" : "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
 <link href="../../../site/css/estilo.css" rel="stylesheet"/>
 <script defer="" src="../../../site/js/tema.js"></script>
 <script defer="" src="../../../site/js/navegacao.js"></script>
@@ -22,6 +35,7 @@
       <a href="../../../site/normas/todas.html">Normas</a>
       <a href="../../../sobre.html">Sobre</a>
       <a href="../../../faq.html">FAQ</a>
+      <a href="../../../wiki.html">Wiki</a>
     </nav>
 
     <div class="site-acoes">
@@ -567,7 +581,7 @@ que dá ao seu detentor o direito de retornar o instrumento ao emissor
 por caixa, ou outro ativo financeiro, ou retornar automaticamente ao
 emissor no caso de evento futuro incerto, morte ou aposentadoria do
 detentor do instrumento.</p>
-<p><del>12. Os seguintes termos são definidos <a href="#item-9">no item 9</a> da NBC TG 38 –
+<p><del>12. Os seguintes termos são definidos no item 9 da NBC TG 38 –
 Instrumentos Financeiros: Reconhecimento e Mensuração e são utilizados
 nesta Norma com o significado especificado na NBC TG 38:</del></p>
 <ul>
@@ -2520,10 +2534,10 @@ produzindo seus efeitos a partir de 1º de janeiro de 2018.</p>
   <div class="site-footer-conteudo">
     <p>
       Projeto independente, sem vínculo com o CFC.
-      <a href="../../../index.html#notas-legais">Notas legais</a>.
+      <a href="../../../wiki.html#readme/notas-legais">Notas legais</a>.
     </p>
     <p>
-      <a href="https://github.com/SEU-USUARIO/SEU-REPO" rel="noopener">Código-fonte</a>
+      <a href="https://github.com/elrunix12/normas-contabeis" rel="noopener">Código-fonte</a>
     </p>
   </div>
 </footer>

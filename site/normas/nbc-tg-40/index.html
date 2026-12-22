@@ -4,7 +4,20 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
 <title>NBC TG 40 — Instrumentos Financeiros: Evidenciação</title>
+<script>
+    (function () {
+      var CHAVE = "tema-nbc", html = document.documentElement;
+      try {
+        var salvo = localStorage.getItem(CHAVE);
+        if (salvo === "claro" || salvo === "escuro") {
+          html.setAttribute("data-tema", salvo);
+          html.style.colorScheme = salvo === "escuro" ? "dark" : "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
 <link href="../../../site/css/estilo.css" rel="stylesheet"/>
 <script defer="" src="../../../site/js/tema.js"></script>
 <script defer="" src="../../../site/js/navegacao.js"></script>
@@ -22,6 +35,7 @@
       <a href="../../../site/normas/todas.html">Normas</a>
       <a href="../../../sobre.html">Sobre</a>
       <a href="../../../faq.html">FAQ</a>
+      <a href="../../../wiki.html">Wiki</a>
     </nav>
 
     <div class="site-acoes">
@@ -634,7 +648,7 @@ cumulativamente, desde que o ativo financeiro tenha sido designado.
 (Alterado pela NBC TG 40 (R3))</p>
 </blockquote>
 <p><del>10. Se a entidade designou um passivo financeiro pelo valor
-justo por meio do resultado, <a href="#item-9">de acordo com o item 9</a> da NBC TG 38 –
+justo por meio do resultado, de acordo com o item 9 da NBC TG 38 –
 Instrumentos Financeiros: Reconhecimento e Mensuração, ela deve
 divulgar:</del></p>
 <ol type="a">
@@ -774,8 +788,8 @@ foram desreconhecidos durante o período de reporte.</u> (Incluído pela
 Revisão NBC 33)</p>
 <p>Reclassificação</p>
 </blockquote>
-<p id="item-12"><a class="ancora-item" href="#item-12">12.</a> <del>Se a entidade tiver reclassificado um ativo financeiro (<a href="#item-51">de
-acordo com os itens 51 a 54</a> da NBC TG 38) como um ativo
+<p id="item-12"><a class="ancora-item" href="#item-12">12.</a> <del>Se a entidade tiver reclassificado um ativo financeiro (de
+acordo com os itens 51 a 54 da NBC TG 38) como um ativo
 mensurado:</del></p>
 <ol type="a">
 <li><p><del>pelo custo ou custo amortizado, em vez de pelo valor justo;
@@ -785,8 +799,8 @@ amortizado;</del></p></li>
 </ol>
 <blockquote>
 <p><del>ela deve divulgar a quantia reclassificada, para dentro e para
-fora de cada categoria, e a razão para a reclassificação (<a href="#item-51">ver itens 51 a
-54</a> da NBC TG 38).</del> (Eliminado pela NBC TG 40 (R3))</p>
+fora de cada categoria, e a razão para a reclassificação (ver itens 51 a
+54 da NBC TG 38).</del> (Eliminado pela NBC TG 40 (R3))</p>
 </blockquote>
 <p id="item-12a"><a class="ancora-item" href="#item-12a">12A.</a> <del>Se a entidade tiver reclassificado um instrumento
 financeiro da categoria de mensurado pelo valor justo por intermédio do
@@ -859,7 +873,7 @@ relatório se os ativos financeiros não tivessem sido reclassificados.
 </blockquote>
 <p><del>13 A entidade pode ter transferido ativos financeiros de tal
 forma que parte ou todo o ativo financeiro não se qualifica para o
-desreconhecimento (baixa, na maior parte das vezes) (<a href="#item-15">ver itens 15 a 17</a>
+desreconhecimento (baixa, na maior parte das vezes) (ver itens 15 a 17
 da NBC TG 38). A entidade deve divulgar para cada classe de tais ativos
 financeiros:</del></p>
 <ol type="a">
@@ -2853,7 +2867,7 @@ documentada pela entidade;</del></p></li>
 <li><p><del>os critérios usados para definir os ativos financeiros
 classificados como disponíveis para venda;</del></p></li>
 <li><p><del>se compras e vendas regulares de ativos financeiros são
-contabilizadas na data da transação ou da liquidação (<a href="#item-38">ver item 38</a> da NBC
+contabilizadas na data da transação ou da liquidação (ver item 38 da NBC
 TG 38);</del></p></li>
 <li><p><del>quando a conta de provisão é usada para reduzir o valor
 contábil de ativo financeiro que sofreu redução por perdas no valor
@@ -5191,10 +5205,10 @@ produzindo seus efeitos a partir de 1º de janeiro de 2018.</p>
   <div class="site-footer-conteudo">
     <p>
       Projeto independente, sem vínculo com o CFC.
-      <a href="../../../index.html#notas-legais">Notas legais</a>.
+      <a href="../../../wiki.html#readme/notas-legais">Notas legais</a>.
     </p>
     <p>
-      <a href="https://github.com/SEU-USUARIO/SEU-REPO" rel="noopener">Código-fonte</a>
+      <a href="https://github.com/elrunix12/normas-contabeis" rel="noopener">Código-fonte</a>
     </p>
   </div>
 </footer>

@@ -1,8 +1,7 @@
-/* Modo projetor. Simples: só ativa/desativa e tira o foco do botão,
-   pra que as setas do teclado rolem a página normalmente. */
+/* Modo projetor. Só ativa/desativa o CSS de letras grandes e tira o foco
+   do botão, pra que as setas do teclado rolem a página normalmente. */
 (function () {
   const CHAVE = "projetor-nbc";
-  const html = document.documentElement;
 
   const params = new URLSearchParams(window.location.search);
   const naUrl = params.get("modo") === "projetor";
@@ -19,18 +18,6 @@
     document.body.classList.add("modo-projetor");
   }
 
-  function entrarTelaCheia() {
-    if (!document.fullscreenElement && html.requestFullscreen) {
-      html.requestFullscreen().catch(() => {});
-    }
-  }
-
-  function sairTelaCheia() {
-    if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
-    }
-  }
-
   function atualizarBotaoHeader() {
     const btn = document.querySelector('[data-action="toggle-projetor"]');
     if (!btn) return;
@@ -42,8 +29,6 @@
   }
 
   // --- Mantém o mesmo trecho na tela quando o layout muda ---
-  // Guarda o primeiro item visível (id="item-...") e a distância dele ao topo
-  // da janela; depois de ligar/desligar o modo, rola até ele de novo.
   let tokenAncora = 0;
 
   function capturarAncora() {
@@ -52,7 +37,6 @@
       const r = el.getBoundingClientRect();
       if (r.bottom > 0) return { el: el, offset: r.top };
     }
-    // Plano B: sem itens na página, guarda a proporção da rolagem
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     return { el: null, ratio: window.scrollY / max };
   }
@@ -67,7 +51,6 @@
     }
   }
 
-  // Reaplica algumas vezes, porque a tela cheia redimensiona a janela com atraso
   function manterAncora(a) {
     const meu = ++tokenAncora;
     const tentar = () => { if (meu === tokenAncora) aplicarAncora(a); };
@@ -75,7 +58,6 @@
     [100, 300, 600].forEach((ms) => setTimeout(tentar, ms));
   }
 
-  // Se a pessoa rolar com mouse ou toque, para de corrigir
   const cancelarAncora = () => { tokenAncora++; };
   window.addEventListener("wheel", cancelarAncora, { passive: true });
   window.addEventListener("touchmove", cancelarAncora, { passive: true });
@@ -84,9 +66,7 @@
     const ancora = capturarAncora();
     document.body.classList.add("modo-projetor");
     try { localStorage.setItem(CHAVE, "1"); } catch (e) {}
-    entrarTelaCheia();
     atualizarBotaoHeader();
-    // Tira o foco de qualquer coisa para as setas rolarem a página
     if (document.activeElement && document.activeElement.blur) {
       document.activeElement.blur();
     }
@@ -97,7 +77,6 @@
     const ancora = capturarAncora();
     document.body.classList.remove("modo-projetor");
     try { localStorage.setItem(CHAVE, "0"); } catch (e) {}
-    sairTelaCheia();
     atualizarBotaoHeader();
     manterAncora(ancora);
   }
@@ -115,7 +94,7 @@
     btnSair.type = "button";
     btnSair.className = "botao-sair-projetor";
     btnSair.setAttribute("aria-label", "Sair do modo projetor");
-    btnSair.textContent = "Sair (ESC)";
+    btnSair.textContent = "Sair";
     document.body.appendChild(btnSair);
     btnSair.addEventListener("click", desativar);
 
@@ -139,11 +118,5 @@
         alternar();
       }
     });
-  });
-
-  document.addEventListener("fullscreenchange", () => {
-    if (!document.fullscreenElement && document.body.classList.contains("modo-projetor")) {
-      desativar();
-    }
   });
 })();

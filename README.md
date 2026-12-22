@@ -1,16 +1,87 @@
-# Normas Brasileiras de Contabilidade — Site
+# Normas Brasileiras de Contabilidade — Site e Pipeline
 
-Este repositório contém o código-fonte de um site estático que
-apresenta as Normas Brasileiras de Contabilidade (NBCs) publicadas
-pelo Conselho Federal de Contabilidade (CFC) em formato HTML
-navegável.
+Este repositório contém duas coisas:
 
-O site é construído a partir dos arquivos `.doc` originais,
-publicados no site do CFC, e convertidos para HTML por um pipeline
-próprio. O conteúdo publicado preserva a redação oficial das normas.
-O que o pipeline adiciona são recursos de navegação que os arquivos
-originais não oferecem: sumário clicável, âncoras por item, links
-entre normas que se referenciam, e um índice de busca.
+- **O site** — apresentação em HTML das Normas Brasileiras de
+  Contabilidade (NBCs) publicadas pelo Conselho Federal de
+  Contabilidade (CFC). É o que está em `site/` e nas páginas da raiz
+  (`index.html`, `sobre.html`, `faq.html`, `busca.html`, `wiki.html`).
+- **O pipeline** — o script (`pipeline.py`) que gera **o conteúdo
+  normativo** do site a partir dos arquivos `.doc` originais do CFC,
+  com correções manuais por norma. O resto do site (páginas estáticas,
+  CSS, JS, imagens) é mantido manualmente.
+
+O site é o produto. O pipeline é a ferramenta que constrói a parte
+das normas.
+
+## O site
+
+O site apresenta as NBCs em formato HTML navegável. O conteúdo é
+obtido dos arquivos `.doc` originais publicados pelo CFC e convertido
+pelo pipeline. O texto normativo preserva a redação oficial. O que o
+pipeline adiciona são recursos de navegação que os arquivos originais
+não oferecem:
+
+- Cada norma em uma página própria, com URL estável.
+- Sumário clicável, com links diretos para os itens.
+- Âncora em cada item numerado. É possível linkar para um item
+  específico de uma norma.
+- Links automáticos para outras normas citadas no texto.
+- Links internos entre itens, para referências do tipo "ver item 14".
+- Índice de busca que cobre o texto de todas as normas convertidas.
+- Página de normas ainda não convertidas, com link para o original
+  no CFC.
+- Página com a lista completa de normas catalogadas.
+- Cabeçalho em cada norma com título, revisão, data de publicação e
+  fonte.
+- Modo projetor (letras maiores, sem header/footer).
+- Alternância de tema claro/escuro, com persistência entre visitas.
+- Wiki com a documentação do pipeline.
+
+## O pipeline
+
+O pipeline converte os `.doc` do CFC em HTML e **gera o conteúdo
+normativo do site** — não o site inteiro. Especificamente:
+
+- `site/normas/<slug>/index.html` + `media/` (uma por norma convertida)
+- `site/normas/pendente.html` (a partir do catálogo)
+- `site/normas/todas.html` (a partir do catálogo)
+- `site/indice-busca.json` (agregado das normas convertidas)
+
+O que o pipeline **não** gera: as páginas estáticas da raiz
+(`index.html`, `sobre.html`, `faq.html`, `busca.html`, `wiki.html`) e
+os assets do site (`site/css/`, `site/js/`, `site/img/`,
+`site/dicionario.json`). Esses arquivos são mantidos manualmente.
+
+Fluxo:
+
+```
+[.doc do CFC]
+      │
+      ▼
+[LibreOffice]   .doc → .docx
+      │
+      ▼
+[Pandoc]        .docx → HTML bruto
+      │
+      ▼
+[Pipeline]      overrides + transformações automáticas
+      │
+      ▼
+site/normas/<slug>/index.html
+```
+
+As transformações automáticas incluem: limpeza de marcadores de
+tradução (Trados), achatamento de listas numeradas em itens
+ancoráveis, linkagem de sumário e de referências entre normas,
+geração de cabeçalho, cópia de imagens. Correções específicas de uma
+norma vão num arquivo YAML de override em
+`data/overrides/<slug>.yaml`.
+
+O pipeline é idempotente: rodar duas vezes com os mesmos inputs
+produz o mesmo HTML. Os hashes SHA-256 de cada arquivo (entrada e
+saída) ficam em `data/manifest.json` e são conferidos pelo comando
+`verify`.
 
 ## Motivação
 
@@ -24,27 +95,17 @@ arquivo e localizar manualmente a seção referenciada.
 Este projeto converte as normas para HTML semântico, preservando o
 conteúdo original e adicionando uma camada de navegação.
 
-## O que o site oferece
-
-- Cada norma em uma página própria, com URL estável.
-- Sumário clicável, com links diretos para os itens.
-- Âncora em cada item numerado. É possível linkar para um item
-  específico de uma norma.
-- Links automáticos para outras normas citadas no texto.
-- Links internos entre itens, para referências do tipo "ver item 14".
-- Índice de busca que cobre o texto de todas as normas convertidas.
-- Página de normas ainda não convertidas, com link para o original
-  no CFC.
-- Cabeçalho em cada norma com título, revisão, data de publicação e
-  fonte.
-
 ## Acessibilidade
 
-O site é projetado para funcionar sem depender de JavaScript. Os
-números de item, o sumário e os links internos são gerados no HTML
-final. Um leitor de tela lê o conteúdo de forma linear, sem
-necessidade de ativar scripts. A impressão em papel ou em braile
-funciona a partir do HTML padrão do navegador.
+O conteúdo normativo é projetado para funcionar sem depender de
+JavaScript. Os números de item, o sumário e os links internos são
+gerados no HTML final. Um leitor de tela lê o conteúdo de forma
+linear, sem necessidade de ativar scripts. A impressão em papel ou em
+braile funciona a partir do HTML padrão do navegador.
+
+Recursos de conveniência (tema, modo projetor, menu em telas
+pequenas, busca) usam JavaScript, mas a ausência de scripts não
+impede a leitura do texto das normas.
 
 Mais detalhes sobre as decisões de acessibilidade estão em
 [docs/pipeline/01-conceitos.md](docs/pipeline/01-conceitos.md).
@@ -53,31 +114,44 @@ Mais detalhes sobre as decisões de acessibilidade estão em
 
 ```
 .
-├── index.html              página inicial do site (manual)
+├── index.html              página inicial (manual)
+├── sobre.html              página Sobre (manual)
+├── faq.html                página FAQ (manual)
+├── busca.html              página de busca (manual)
+├── wiki.html               wiki com a documentação (manual)
 ├── catalogo.json           catálogo de normas
-├── dicionario.json         glossário global
 ├── pipeline.py             script de conversão e build
 ├── requirements.txt        dependências Python
 │
 ├── data/                   entradas do pipeline
-│   ├── raw/                .doc originais baixados do CFC
+│   ├── raw/                .doc originais baixados do CFC (não versionado)
 │   ├── overrides/          regras de correção por norma
 │   ├── assets/             imagens manuais, por norma
+│   ├── layout/             parciais de layout (header, footer)
 │   ├── bruto/              HTML cru do Pandoc (descartável)
 │   └── manifest.json       hashes de verificação
 │
-├── site/                   saída do pipeline
+├── site/                   saída do pipeline + assets manuais
 │   ├── normas/             uma pasta por norma
+│   │   ├── <slug>/         index.html + media/
+│   │   ├── pendente.html   normas não convertidas (gerado)
+│   │   └── todas.html      lista completa (gerado)
 │   ├── css/                folhas de estilo
 │   ├── js/                 scripts do site
+│   ├── img/                ícones e imagens
 │   ├── indice-busca.json   índice consumido pela busca
-│   └── dicionario.json     cópia do glossário para o site
+│   └── dicionario.json     glossário global
 │
 └── docs/                   documentação
     └── pipeline/           manual do pipeline
 ```
 
-## Como rodar
+## Como rodar o pipeline
+
+Se você só quer ler o site publicado, não precisa disto — basta
+abrir os HTMLs (ou servir `site/` com qualquer servidor estático).
+Esta seção é para quem quer regerar **o conteúdo normativo** do
+site a partir dos arquivos originais do CFC.
 
 ### Requisitos
 
@@ -99,6 +173,11 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+> Em distribuições imutáveis (Silverblue, Kinoite, Bazzite) ou dentro
+> de distrobox, o venv pode ser criado sem `pip`. Detalhes e
+> alternativas em
+> [docs/pipeline/02-instalacao.md](docs/pipeline/02-instalacao.md).
+
 ### Ciclo básico
 
 ```bash
@@ -108,9 +187,14 @@ python pipeline.py fetch
 # Converte para HTML bruto
 python pipeline.py convert
 
-# Gera o site final em site/
+# Gera o conteúdo normativo em site/normas/
 python pipeline.py build
 ```
+
+O `build` gera `site/normas/<slug>/index.html` para cada norma
+convertida, além de `site/normas/pendente.html`,
+`site/normas/todas.html` e `site/indice-busca.json`. As páginas
+estáticas da raiz e os assets do site não são tocados pelo `build`.
 
 Para servir o resultado localmente:
 
@@ -134,6 +218,9 @@ O manual completo do pipeline está em
 - Troubleshooting.
 - Reprodutibilidade e verificação.
 
+A mesma documentação também está disponível como wiki do site, em
+`wiki.html`.
+
 ## Fonte dos dados
 
 Os arquivos `.doc` usados como entrada são baixados diretamente do
@@ -142,15 +229,21 @@ conteúdo das normas pertence ao Conselho Federal de Contabilidade.
 Este projeto apenas converte o formato para HTML, preservando o texto
 original.
 
-Os arquivos `.doc` originais são versionados em `data/raw/` para
-garantir que a conversão permaneça reproduzível mesmo se a fonte
-original mudar ou sair do ar.
+Os arquivos `.doc` originais **não** são versionados em `data/raw/`
+(ver `.gitignore`). Eles podem ser rebaixados a partir das URLs em
+`catalogo.json` enquanto o CFC mantiver os arquivos disponíveis. O
+hash de cada um fica registrado em `data/manifest.json`, que serve
+como referência histórica para detectar mudanças na fonte.
 
 ## Estado atual
 
 O projeto está em desenvolvimento. A conversão de novas normas é
-feita de forma incremental. Normas ainda não convertidas aparecem na
-página `site/pendente.html` com link para o arquivo original no CFC.
+feita de forma incremental. Normas ainda não convertidas aparecem em
+`site/normas/pendente.html` (com link para o arquivo original no
+CFC). A lista completa de normas catalogadas, convertidas ou não,
+está em `site/normas/todas.html`.
+
+<a id="notas-legais"></a>
 
 ## Notas legais
 

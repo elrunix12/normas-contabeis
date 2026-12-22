@@ -584,7 +584,7 @@ def achatar_listas_ordenadas(html: str) -> tuple[str, int]:
     Se o texto do <li> já começar com um número explícito da norma (ex: '14A.'),
     preserva o número original em vez de sobrescrever pelo contador automático.
 
-    Defesa: não achata listas que ainda contêm marcadores Trados não removidos,
+    Defesa: não achatar listas que ainda contêm marcadores Trados não removidos,
     pois elas são artefatos de tradução, não listas numeradas da norma.
     """
     soup = BeautifulSoup(html, "html.parser")
@@ -912,6 +912,11 @@ _RE_INTRA = re.compile(
     re.IGNORECASE,
 )
 
+_RE_INTRA = re.compile(
+    rf"\b{_VERBO_REF}{_ARTIGO_REF}{_PALAVRA_ITEM}{_ESP}+({_NUM_PAT}){_INTERVALO_REF}",
+    re.IGNORECASE,
+)
+
 RE_NBC_ITEM_NUM_FIRST = re.compile(
     rf"\bNBC{_ESP}+TG{_ESP}+(\d{{1,3}})"
     rf"{_ESP}*[,;–—\-]?{_ESP}*"
@@ -1150,24 +1155,31 @@ def linkar_referencias(
 # Cabeçalho + busca
 # ---------------------------------------------------------------------------
 
-def _envolver_html(html: str, titulo_pagina: str, base: str,
-                   scripts_extra: list[str] | None = None) -> str:
-    scripts = ""
-    if scripts_extra:
-        for s in scripts_extra:
-            scripts += f'  <script src="{base}{s}" defer></script>\n'
+def _envolver_html(html: str, titulo_pagina: str, base: str) -> str:
     return (
         '<!DOCTYPE html>\n'
         '<html lang="pt-BR">\n'
         '<head>\n'
         '  <meta charset="utf-8">\n'
         '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '  <meta name="color-scheme" content="light dark">\n'
         f'  <title>{titulo_pagina}</title>\n'
+        '  <script>\n'
+        '    (function () {\n'
+        '      var CHAVE = "tema-nbc", html = document.documentElement;\n'
+        '      try {\n'
+        '        var salvo = localStorage.getItem(CHAVE);\n'
+        '        if (salvo === "claro" || salvo === "escuro") {\n'
+        '          html.setAttribute("data-tema", salvo);\n'
+        '          html.style.colorScheme = salvo === "escuro" ? "dark" : "light";\n'
+        '        }\n'
+        '      } catch (e) {}\n'
+        '    })();\n'
+        '  </script>\n'
         f'  <link rel="stylesheet" href="{base}site/css/estilo.css">\n'
         f'  <script src="{base}site/js/tema.js" defer></script>\n'
         f'  <script src="{base}site/js/navegacao.js" defer></script>\n'
         f'  <script src="{base}site/js/projetor.js" defer></script>\n'
-        f'{scripts}'
         '</head>\n'
         '<body>\n'
         '<main class="conteudo">\n'
@@ -1285,18 +1297,6 @@ def gerar_pagina_todas(catalogo: dict) -> None:
     destino.write_text(html, encoding="utf-8")
     print(f"Página de todas as normas: {len(slugs)} normas listadas")
 
-
-def gerar_pagina_estatica(nome: str, titulo: str, destino: Path, base: str,
-                          scripts_extra: list[str] | None = None) -> None:
-    origem = LAYOUT / f"{nome}.html"
-    if not origem.exists():
-        return
-    conteudo = origem.read_text(encoding="utf-8").strip()
-    html = _envolver_html(conteudo, titulo, base, scripts_extra)
-    html = _injetar_layout(html, base)
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(html, encoding="utf-8")
-    print(f"{nome}.html gerado")
 
 def gerar_pagina_pendentes(catalogo: dict) -> None:
     pendentes = [
@@ -1451,6 +1451,47 @@ def _injetar_layout(html: str, base: str) -> str:
         html = re.sub(r"(</body>)", footer + r"\n\1", html, count=1)
     return html
 
+def _sincronizar_paginas_estaticas() -> int:
+    """
+    Sincroniza os blocos <header class="site-header"> e
+    <footer class="site-footer"> das páginas estáticas da raiz
+    (index.html, sobre.html, faq.html, busca.html, wiki.html)
+    com os parciais em data/layout/. Substitui {{BASE}} por "./".
+    """
+    header_partial = _carregar_partial(LAYOUT_HEADER).replace("{{BASE}}", "./")
+    footer_partial = _carregar_partial(LAYOUT_FOOTER).replace("{{BASE}}", "./")
+    if not header_partial and not footer_partial:
+        return 0
+
+    paginas = ["index.html", "sobre.html", "faq.html", "busca.html", "wiki.html"]
+    n = 0
+    for nome in paginas:
+        caminho = RAIZ / nome
+        if not caminho.exists():
+            continue
+        html = caminho.read_text(encoding="utf-8")
+        original = html
+        if header_partial:
+            html = re.sub(
+                r'<header class="site-header">.*?</header>',
+                header_partial,
+                html,
+                count=1,
+                flags=re.DOTALL,
+            )
+        if footer_partial:
+            html = re.sub(
+                r'<footer class="site-footer">.*?</footer>',
+                footer_partial,
+                html,
+                count=1,
+                flags=re.DOTALL,
+            )
+        if html != original:
+            caminho.write_text(html, encoding="utf-8")
+            n += 1
+    print(f"Páginas estáticas sincronizadas: {n}")
+    return n
 
 def cmd_build(slugs: list[str]) -> int:
     catalogo = _carregar_catalogo()
@@ -1580,32 +1621,8 @@ def cmd_build(slugs: list[str]) -> int:
     gerar_indice_busca([s for s in catalogo if (NORMAS / s / "index.html").exists()])
     gerar_pagina_pendentes(catalogo)
     gerar_pagina_todas(catalogo)
+    _sincronizar_paginas_estaticas()
 
-    gerar_pagina_estatica(
-        "home",
-        "Summarium",
-        RAIZ / "index.html",
-        "./",
-    )
-    gerar_pagina_estatica(
-        "sobre",
-        "Sobre — Summarium",
-        RAIZ / "sobre.html",
-        "./",
-    )
-    gerar_pagina_estatica(
-        "faq",
-        "Perguntas frequentes — Summarium",
-        RAIZ / "faq.html",
-        "./",
-    )
-    gerar_pagina_estatica(
-        "busca",
-        "Buscar — Summarium",
-        RAIZ / "busca.html",
-        "./",
-        scripts_extra=["site/js/busca.js"],
-    )
     return 0 if erros == 0 else 1
 
 

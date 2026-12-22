@@ -75,8 +75,8 @@ normas com este status.
 processada. Pode ser uma norma que você pretende converter no futuro,
 ou apenas uma referência conhecida presente em outras normas. A única
 coisa que o pipeline faz com normas pendentes é gerar entradas em
-`site/pendente.html` e criar links apontando para essa página quando
-encontra referências a ela.
+`site/normas/pendente.html` e criar links apontando para essa página
+quando encontra referências a ela.
 
 Uma norma sem `.doc` baixado, sem `arquivo_original` e sem
 `url_fonte` pode estar catalogada apenas com `titulo` e `status`. É o
@@ -150,9 +150,9 @@ normas mais referenciadas pelas já convertidas.
   no log.
 
 **Página de pendentes** — gerada automaticamente em
-`site/pendente.html`, lista todas as normas com `status: "pendente"`.
-Cada uma recebe um `id` correspondente ao slug, para permitir links
-diretos da forma `../pendente.html#nbc-tg-38`.
+`site/normas/pendente.html`, lista todas as normas com
+`status: "pendente"`. Cada uma recebe um `id` correspondente ao slug,
+para permitir links diretos da forma `../pendente.html#nbc-tg-38`.
 
 ## Normas não catalogadas
 

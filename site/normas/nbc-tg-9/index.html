@@ -4,7 +4,20 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
 <title>NBC TG 9 — Demonstração do Valor Adicionado (DVA)</title>
+<script>
+    (function () {
+      var CHAVE = "tema-nbc", html = document.documentElement;
+      try {
+        var salvo = localStorage.getItem(CHAVE);
+        if (salvo === "claro" || salvo === "escuro") {
+          html.setAttribute("data-tema", salvo);
+          html.style.colorScheme = salvo === "escuro" ? "dark" : "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
 <link href="../../../site/css/estilo.css" rel="stylesheet"/>
 <script defer="" src="../../../site/js/tema.js"></script>
 <script defer="" src="../../../site/js/navegacao.js"></script>
@@ -22,6 +35,7 @@
       <a href="../../../site/normas/todas.html">Normas</a>
       <a href="../../../sobre.html">Sobre</a>
       <a href="../../../faq.html">FAQ</a>
+      <a href="../../../wiki.html">Wiki</a>
     </nav>
 
     <div class="site-acoes">
@@ -1575,7 +1589,7 @@ princípios e normas contábeis consistentes. No entanto, ressalta-se que
 os elementos da DRE são apresentados com seus valores líquidos de
 tributos indiretos e brutos de tributos diretos, enquanto os elementos
 de apuração do valor adicionado da DVA são apresentados brutos de
-tributos tanto diretos quanto indiretos.</p><p id="item-17"><a class="ancora-item" href="#item-17">17.</a> Segundo <a href="#item-7">os itens 7.16 e 7.17</a> da NBC TG 00 Estrutura Conceitual
+tributos tanto diretos quanto indiretos.</p><p id="item-17"><a class="ancora-item" href="#item-17">17.</a> Segundo os itens 7.16 e 7.17 da NBC TG 00 Estrutura Conceitual
 para Relatório Financeiro, as receitas e despesas podem ser
 classificadas na DRE ou como componentes de Outros Resultados
 Abrangentes (ORA), sendo apresentados na DRA. A DRE é a fonte principal
@@ -1585,7 +1599,7 @@ na DRA, a critério dos órgãos normatizadores.</p><p id="item-18"><a class="an
 informações sobre o desempenho financeiro de uma entidade, e que os
 itens de receitas e despesas classificadas como ORA são, muitas vezes,
 reclassificados da DRA para a DRE, se isso resultar em informação
-relevante (<a href="#item-7">item 7.19</a> da NBC TG 00 Estrutura Conceitual para Relatório
+relevante (item 7.19 da NBC TG 00 Estrutura Conceitual para Relatório
 Financeiro); logo, não obstante a existência da DRA, mantém-se a DRE
 como sendo a base fundamental para a elaboração da DVA.</p>
 <p><strong>MODELOS</strong></p>
@@ -1989,10 +2003,10 @@ p. 56003.<a class="footnote-back" href="#fnref14" role="doc-backlink">↩︎</a>
   <div class="site-footer-conteudo">
     <p>
       Projeto independente, sem vínculo com o CFC.
-      <a href="../../../index.html#notas-legais">Notas legais</a>.
+      <a href="../../../wiki.html#readme/notas-legais">Notas legais</a>.
     </p>
     <p>
-      <a href="https://github.com/SEU-USUARIO/SEU-REPO" rel="noopener">Código-fonte</a>
+      <a href="https://github.com/elrunix12/normas-contabeis" rel="noopener">Código-fonte</a>
     </p>
   </div>
 </footer>

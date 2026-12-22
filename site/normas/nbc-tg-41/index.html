@@ -4,7 +4,20 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
 <title>NBC TG 41 — Resultado por Ação</title>
+<script>
+    (function () {
+      var CHAVE = "tema-nbc", html = document.documentElement;
+      try {
+        var salvo = localStorage.getItem(CHAVE);
+        if (salvo === "claro" || salvo === "escuro") {
+          html.setAttribute("data-tema", salvo);
+          html.style.colorScheme = salvo === "escuro" ? "dark" : "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
 <link href="../../../site/css/estilo.css" rel="stylesheet"/>
 <script defer="" src="../../../site/js/tema.js"></script>
 <script defer="" src="../../../site/js/navegacao.js"></script>
@@ -22,6 +35,7 @@
       <a href="../../../site/normas/todas.html">Normas</a>
       <a href="../../../sobre.html">Sobre</a>
       <a href="../../../faq.html">FAQ</a>
+      <a href="../../../wiki.html">Wiki</a>
     </nav>
 
     <div class="site-acoes">
@@ -571,7 +585,7 @@ calculados <a href="#item-12">de acordo com o item 12</a>, devem ser ajustados p
 identificados <a href="#item-33">no item 33</a>(a) a (c) e quaisquer tributos relacionados. As
 despesas relacionadas às ações ordinárias potenciais incluem custos de
 transação e descontos contabilizados em conformidade com o método da
-taxa efetiva de juros (<a href="#item-9">ver item 9</a> da NBC TG 38 – Instrumentos
+taxa efetiva de juros (ver item 9 da NBC TG 38 – Instrumentos
 Financeiros: Reconhecimento e Mensuração, bem como a NBC TG 08 – Custos
 de Transação e Prêmios na Emissão de Títulos e Valores
 Mobiliários).</del></p>
@@ -5275,10 +5289,10 @@ produzindo seus efeitos a partir de 1º de janeiro de 2018.</p>
   <div class="site-footer-conteudo">
     <p>
       Projeto independente, sem vínculo com o CFC.
-      <a href="../../../index.html#notas-legais">Notas legais</a>.
+      <a href="../../../wiki.html#readme/notas-legais">Notas legais</a>.
     </p>
     <p>
-      <a href="https://github.com/SEU-USUARIO/SEU-REPO" rel="noopener">Código-fonte</a>
+      <a href="https://github.com/elrunix12/normas-contabeis" rel="noopener">Código-fonte</a>
     </p>
   </div>
 </footer>
