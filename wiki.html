@@ -143,9 +143,19 @@
     return cache[slug];
   }
 
-  async function mostrar(slug, anchor) {
+    async function mostrar(slug, anchor) {
     content.innerHTML = "<p>Carregando…</p>";
-    content.innerHTML = marked.parse(await pegar(slug));
+    let html = marked.parse(await pegar(slug));
+    content.innerHTML = html;
+    // Reescreve links .md para #slug (funciona em nova aba)
+    content.querySelectorAll('a[href$=".md"]').forEach(function (a) {
+      const href = a.getAttribute("href");
+      const cleanPath = href.replace(/^\.\//, "").replace(/^.*\//, "");
+      const slugName = cleanPath.slice(0, -3);
+      if (DOCS.includes(slugName)) {
+        a.setAttribute("href", "#" + slugName);
+      }
+    });
     if (anchor) {
       const el = document.getElementById(anchor);
       if (el) el.scrollIntoView();
