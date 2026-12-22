@@ -98,15 +98,16 @@
 
   <details id="fluxo-details">
     <summary>Ver o fluxo completo</summary>
-    <pre class="mermaid">
-flowchart TD
-  A["Arquivo original<br/>publicado pelo CFC"] --> B["Baixa e guarda<br/>o arquivo original"]
-  B --> C["Converte para<br/>formato de página web"]
-  C --> D["Ajusta a apresentação<br/>(quando necessário)"]
-  D --> E["Adiciona navegação:<br/>sumário, links, âncoras"]
-  E --> F["Página da norma<br/>publicada no site"]
-    </pre>
+    <pre class="mermaid" id="fluxo-mermaid"></pre>
   </details>
+
+  <p>
+    Além das etapas comuns a todas as normas, cada norma pode receber
+    ajustes individuais de apresentação — correções pontuais
+    específicas daquele documento. Os detalhes técnicos estão na
+    wiki, em
+    <a href="./wiki.html#05-override">Ajustes individuais (override)</a>.
+  </p>
 
   <p>
     O texto das normas não é reescrito — apenas a apresentação é
@@ -160,20 +161,66 @@ flowchart TD
   document.addEventListener("DOMContentLoaded", function () {
     if (typeof mermaid === "undefined") return;
     const details = document.getElementById("fluxo-details");
-    if (!details) return;
+    const pre = document.getElementById("fluxo-mermaid");
+    if (!details || !pre) return;
+
+    const CORPO = [
+      'A("Arquivo original<br/>publicado pelo CFC") --> B("Baixa e guarda<br/>o arquivo original")',
+      'B --> C("Converte para<br/>formato de página web")',
+      'C --> D("Ajustes individuais<br/>por norma (override)")',
+      'D --> E("Adiciona navegação:<br/>sumário, links, âncoras")',
+      'E --> F("Página da norma<br/>publicada no site")',
+    ].join("\n");
+
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "antiscript",
+      theme: "base",
+      themeVariables: {
+        fontSize: "15px",
+        fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", sans-serif',
+      },
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: false,
+        nodeSpacing: 30,
+        rankSpacing: 40,
+        padding: 12,
+        wrappingWidth: 180,
+      },
+    });
+
+    const mql = window.matchMedia("(max-width: 768px)");
+    let direcaoRenderizada = null;
+
+    function direcaoAtual() {
+      return mql.matches ? "TD" : "LR";
+    }
+
+    function renderizar() {
+      const dir = direcaoAtual();
+      const fonte = "flowchart " + dir + "\n" + CORPO +
+        '\nclick D "wiki.html#05-override" "Ajustes individuais (override)"';
+      pre.textContent = fonte;
+      pre.removeAttribute("data-processed");
+      mermaid.run({ nodes: [pre] });
+      direcaoRenderizada = dir;
+    }
+
     details.addEventListener("toggle", function () {
       if (!this.open) return;
-      const temaAttr = document.documentElement.getAttribute("data-tema");
-      const prefereEscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const escuro = temaAttr === "escuro" || (!temaAttr && prefereEscuro);
-      mermaid.initialize({
-        startOnLoad: false,
-        theme: escuro ? "dark" : "default"
-      });
-      this.querySelectorAll(".mermaid:not([data-processed])").forEach(function (el) {
-        mermaid.run({ nodes: [el] });
-      });
+      if (direcaoAtual() !== direcaoRenderizada) {
+        renderizar();
+      }
     });
+
+    mql.addEventListener("change", function () {
+      if (details.open && direcaoAtual() !== direcaoRenderizada) {
+        renderizar();
+      }
+    });
+
+    if (details.open) renderizar();
   });
 </script>
 </body>
