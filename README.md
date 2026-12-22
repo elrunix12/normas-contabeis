@@ -100,8 +100,7 @@ conteúdo original e adicionando uma camada de navegação.
 O conteúdo normativo é projetado para funcionar sem depender de
 JavaScript. Os números de item, o sumário e os links internos são
 gerados no HTML final. Um leitor de tela lê o conteúdo de forma
-linear, sem necessidade de ativar scripts. A impressão em papel ou em
-braile funciona a partir do HTML padrão do navegador.
+linear, sem necessidade de ativar scripts. 
 
 Recursos de conveniência (tema, modo projetor, menu em telas
 pequenas, busca) usam JavaScript, mas a ausência de scripts não

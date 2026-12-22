@@ -1679,14 +1679,80 @@ body.modo-projetor .botao-sair-projetor {
    19. Mermaid (fluxogramas)
    ------------------------------------------------------------------------- */
 
-pre.mermaid[data-processed="true"] {
+pre.mermaid {
   background: transparent;
   padding: 0;
   border: none;
+  margin-block: var(--espaco-4);
   text-align: center;
   overflow-x: auto;
 }
 
-pre.mermaid[data-processed="true"] svg {
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
   margin-inline: auto;
+  background: transparent !important;
+}
+
+/* Nodes (caixas) — herdam as cores do tema do site */
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle,
+.mermaid .node ellipse,
+.mermaid .node path.label-container,
+.mermaid .node .label-container {
+  fill: var(--bg-elevated) !important;
+  stroke: var(--border-strong) !important;
+  stroke-width: 1px !important;
+}
+
+/* Texto dos nodes — cobre tanto <text> SVG quanto foreignObject (htmlLabels) */
+.mermaid .node .label,
+.mermaid .node .label *,
+.mermaid .node text,
+.mermaid .node span,
+.mermaid .node p,
+.mermaid .node div {
+  color: var(--fg-primary) !important;
+  fill: var(--fg-primary) !important;
+}
+
+/* Linhas (edges) */
+.mermaid .edgePath .path,
+.mermaid .flowchart-link {
+  stroke: var(--fg-secondary) !important;
+  stroke-width: 1.5px !important;
+}
+
+/* Setas */
+.mermaid .arrowheadPath,
+.mermaid .marker {
+  fill: var(--fg-secondary) !important;
+  stroke: var(--fg-secondary) !important;
+}
+
+/* Labels dos edges (se houver) */
+.mermaid .edgeLabel,
+.mermaid .edgeLabel * {
+  color: var(--fg-primary) !important;
+  fill: var(--fg-primary) !important;
+}
+
+.mermaid .edgeLabel rect {
+  fill: var(--bg-window) !important;
+}
+
+/* Em telas pequenas, não deixa o fluxograma minúsculo:
+   força largura mínima e deixa o pre rolar horizontalmente */
+@media (max-width: 768px) {
+  .mermaid svg {
+    min-width: 120px;
+  }
+}
+
+.mermaid svg text,
+.mermaid svg tspan {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", sans-serif !important;
 }
