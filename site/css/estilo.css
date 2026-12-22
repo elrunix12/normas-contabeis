@@ -1676,83 +1676,108 @@ body.modo-projetor .botao-sair-projetor {
 }
 
 /* -------------------------------------------------------------------------
-   19. Mermaid (fluxogramas)
+   19. Fluxograma
    ------------------------------------------------------------------------- */
 
-pre.mermaid {
-  background: transparent;
-  padding: 0;
-  border: none;
+.fluxo {
+  container-type: inline-size;
   margin-block: var(--espaco-4);
+}
+
+.fluxo ol {
+  --seta: 1.5em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--seta);
+  max-width: 18em;
+  margin: 0 auto;
+  padding: 0.25em;
+  list-style: none;
+}
+
+.fluxo li {
+  position: relative;
+  display: flex;
+  margin: 0;
+}
+
+.fluxo li > * {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  padding: 0.857em;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  box-shadow:
+    0 0 0 1px rgb(0 0 6 / 3%),
+    0 1px 3px 1px rgb(0 0 6 / 7%),
+    0 2px 6px 2px rgb(0 0 6 / 3%);
+  color: var(--fg-primary);
+  font-size: 0.875em;
+  font-weight: 500;
+  line-height: 1.35;
   text-align: center;
-  overflow-x: auto;
+  text-wrap: balance;
 }
 
-.mermaid svg {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin-inline: auto;
-  background: transparent !important;
+.fluxo a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: background-color 200ms ease;
 }
 
-/* Nodes (caixas) — herdam as cores do tema do site */
-.mermaid .node rect,
-.mermaid .node polygon,
-.mermaid .node circle,
-.mermaid .node ellipse,
-.mermaid .node path.label-container,
-.mermaid .node .label-container {
-  fill: var(--bg-elevated) !important;
-  stroke: var(--border-strong) !important;
-  stroke-width: 1px !important;
+.fluxo a:hover {
+  background: color-mix(in srgb, var(--fg-primary) 7%, var(--bg-elevated));
 }
 
-/* Texto dos nodes — cobre tanto <text> SVG quanto foreignObject (htmlLabels) */
-.mermaid .node .label,
-.mermaid .node .label *,
-.mermaid .node text,
-.mermaid .node span,
-.mermaid .node p,
-.mermaid .node div {
-  color: var(--fg-primary) !important;
-  fill: var(--fg-primary) !important;
+.fluxo a:focus-visible {
+  outline: 0.143em solid var(--accent);
+  outline-offset: 0.143em;
 }
 
-/* Linhas (edges) */
-.mermaid .edgePath .path,
-.mermaid .flowchart-link {
-  stroke: var(--fg-secondary) !important;
-  stroke-width: 1.5px !important;
+/* setas */
+.fluxo li + li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--seta) / -2);
+  left: 50%;
+  width: 0.375em;
+  height: 0.375em;
+  border: solid var(--fg-secondary);
+  border-width: 0 0.125em 0.125em 0;
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 
-/* Setas */
-.mermaid .arrowheadPath,
-.mermaid .marker {
-  fill: var(--fg-secondary) !important;
-  stroke: var(--fg-secondary) !important;
-}
+/* horizontal só quando há espaço */
+@container (min-width: 52rem) {
+  .fluxo ol {
+    flex-direction: row;
+    max-width: none;
+  }
 
-/* Labels dos edges (se houver) */
-.mermaid .edgeLabel,
-.mermaid .edgeLabel * {
-  color: var(--fg-primary) !important;
-  fill: var(--fg-primary) !important;
-}
+  .fluxo li {
+    flex: 1 1 0;
+  }
 
-.mermaid .edgeLabel rect {
-  fill: var(--bg-window) !important;
-}
-
-/* Em telas pequenas, não deixa o fluxograma minúsculo:
-   força largura mínima e deixa o pre rolar horizontalmente */
-@media (max-width: 768px) {
-  .mermaid svg {
-    min-width: 120px;
+  .fluxo li + li::before {
+    top: 50%;
+    left: calc(var(--seta) / -2);
+    transform: translate(-50%, -50%) rotate(-45deg);
   }
 }
 
-.mermaid svg text,
-.mermaid svg tspan {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", sans-serif !important;
+/* Modo projetor: força vertical (texto 30px não cabe bem em 6 cards horizontais) */
+body.modo-projetor .fluxo ol {
+  flex-direction: column;
+  max-width: 18em;
+}
+
+body.modo-projetor .fluxo li {
+  flex: 0 1 auto;
+}
+
+body.modo-projetor .fluxo li + li::before {
+  top: calc(var(--seta) / -2);
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
 }
