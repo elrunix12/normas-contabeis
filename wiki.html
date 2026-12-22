@@ -143,7 +143,7 @@
     return cache[slug];
   }
 
-    async function mostrar(slug, anchor) {
+  async function mostrar(slug, anchor) {
     content.innerHTML = "<p>Carregando…</p>";
     let html = marked.parse(await pegar(slug));
     content.innerHTML = html;
