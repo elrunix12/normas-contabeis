@@ -4,7 +4,20 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
 <title>NBC TG 16 — Estoques</title>
+<script>
+    (function () {
+      var CHAVE = "tema-nbc", html = document.documentElement;
+      try {
+        var salvo = localStorage.getItem(CHAVE);
+        if (salvo === "claro" || salvo === "escuro") {
+          html.setAttribute("data-tema", salvo);
+          html.style.colorScheme = salvo === "escuro" ? "dark" : "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
 <link href="../../../site/css/estilo.css" rel="stylesheet"/>
 <script defer="" src="../../../site/js/tema.js"></script>
 <script defer="" src="../../../site/js/navegacao.js"></script>
@@ -22,6 +35,7 @@
       <a href="../../../site/normas/todas.html">Normas</a>
       <a href="../../../sobre.html">Sobre</a>
       <a href="../../../faq.html">FAQ</a>
+      <a href="../../../wiki.html">Wiki</a>
     </nav>
 
     <div class="site-acoes">
@@ -683,10 +697,10 @@ produzindo seus efeitos a partir de 1º de janeiro de 2018.</p>
   <div class="site-footer-conteudo">
     <p>
       Projeto independente, sem vínculo com o CFC.
-      <a href="../../../index.html#notas-legais">Notas legais</a>.
+      <a href="../../../wiki.html#readme/notas-legais">Notas legais</a>.
     </p>
     <p>
-      <a href="https://github.com/SEU-USUARIO/SEU-REPO" rel="noopener">Código-fonte</a>
+      <a href="https://github.com/elrunix12/normas-contabeis" rel="noopener">Código-fonte</a>
     </p>
   </div>
 </footer>

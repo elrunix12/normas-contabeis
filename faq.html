@@ -3,7 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Perguntas frequentes — Summarium</title>
+  <script>
+    (function () {
+      var CHAVE = "tema-nbc", html = document.documentElement;
+      try {
+        var salvo = localStorage.getItem(CHAVE);
+        if (salvo === "claro" || salvo === "escuro") {
+          html.setAttribute("data-tema", salvo);
+          html.style.colorScheme = salvo === "escuro" ? "dark" : "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./site/css/estilo.css">
   <script src="./site/js/tema.js" defer></script>
   <script src="./site/js/navegacao.js" defer></script>
@@ -21,6 +34,7 @@
       <a href="./site/normas/todas.html">Normas</a>
       <a href="./sobre.html">Sobre</a>
       <a href="./faq.html">FAQ</a>
+      <a href="./wiki.html">Wiki</a>
     </nav>
 
     <div class="site-acoes">
@@ -56,23 +70,202 @@
 
 <section class="home-secao">
   <details>
-    <summary>Como as normas foram convertidas?</summary>
-    <p>(resposta)</p>
+    <summary>O que é este site?</summary>
+    <p>
+      É uma forma de consultar as Normas Brasileiras de Contabilidade
+      (NBCs) publicadas pelo Conselho Federal de Contabilidade (CFC)
+      com recursos que os arquivos originais não têm: sumário
+      clicável, links diretos para cada item, links entre normas que
+      se referenciam, e busca no texto de todas as normas.
+    </p>
+    <p>
+      O conteúdo é o mesmo publicado pelo CFC. O que o site adiciona
+      são recursos de navegação.
+    </p>
+  </details>
+
+  <details>
+    <summary>Como as normas chegaram a este site?</summary>
+    <p>
+      Os arquivos originais são baixados do site do CFC e convertidos
+      para o formato de página web. Sobre esse conteúdo, o projeto
+      adiciona a navegação (sumário, links, âncoras) e eventuais
+      correções de apresentação. O resultado é o que você lê aqui.
+    </p>
   </details>
 
   <details>
     <summary>De onde vêm os arquivos originais?</summary>
-    <p>(resposta)</p>
+    <p>
+      Diretamente do site do Conselho Federal de Contabilidade (CFC),
+      a partir dos endereços oficiais de cada norma. O conteúdo das
+      normas pertence ao CFC.
+    </p>
+  </details>
+
+  <details>
+    <summary>O site está atualizado?</summary>
+    <p>
+      O site reflete os arquivos do CFC no momento em que foram
+      baixados pelo projeto. Se o CFC republicar uma norma (por
+      exemplo, uma nova revisão), o site pode levar algum tempo até
+      refletir a mudança.
+    </p>
+    <p>
+      Para a versão mais recente de qualquer norma, consulte sempre o
+      site do CFC.
+    </p>
+  </details>
+
+  <details>
+    <summary>O texto das normas foi alterado?</summary>
+    <p>
+      O texto normativo em si não é reescrito. O projeto não edita o
+      conteúdo das normas — apenas adiciona recursos de navegação
+      (âncoras, links, sumário).
+    </p>
+    <p>
+      A conversão de formato, porém, pode afetar a apresentação de
+      alguns elementos. Exemplos do que pode sair diferente do
+      original:
+    </p>
+    <ul>
+      <li>
+        <strong>Figuras e diagramas.</strong> Alguns desenhos feitos no
+        Word não são imagens, e sim formas vetoriais. Na conversão,
+        eles podem ser perdidos ou substituídos por uma imagem
+        preparada à mão. Nem todos os casos são cobertos.
+      </li>
+      <li>
+        <strong>Tabelas complexas.</strong> Tabelas com células
+        mescladas, cabeçalhos repetidos ou alinhamentos específicos
+        podem ficar com estrutura mais simples.
+      </li>
+      <li>
+        <strong>Destaques no texto.</strong> Em alguns trechos, o
+        negrito, itálico ou sublinhado pode aparecer em posição
+        diferente, ou aparecer duplicado quando a norma original
+        marcava alterações de revisão.
+      </li>
+      <li>
+        <strong>Numeração de itens.</strong> Em casos raros, um item
+        pode aparecer com a numeração deslocada ou sem o número
+        visível. O projeto corrige automaticamente o que consegue.
+      </li>
+      <li>
+        <strong>Notas de rodapé.</strong> Podem aparecer com
+        formatação diferente ou no fim da seção em vez de no rodapé
+        da página.
+      </li>
+    </ul>
+    <p>
+      O conteúdo normativo é preservado na medida do possível, mas
+      <strong>o texto oficial é o publicado pelo CFC</strong>. Em caso
+      de divergência entre este site e o arquivo original, o arquivo
+      original prevalece.
+    </p>
   </details>
 
   <details>
     <summary>Este site tem vínculo com o CFC?</summary>
-    <p>(resposta)</p>
+    <p>
+      Não. Este é um projeto independente, mantido de forma voluntária
+      e sem fins comerciais. Não tem vínculo, patrocínio, aprovação,
+      parceria ou qualquer forma de afiliação com o CFC, com o CPC ou
+      com qualquer outra entidade. Veja as
+      <a href="./wiki.html#readme/notas-legais">notas legais</a>.
+    </p>
   </details>
 
   <details>
-    <summary>Como reportar um erro?</summary>
-    <p>(resposta)</p>
+    <summary>Posso usar este site como fonte oficial?</summary>
+    <p>
+      Não. Este site é uma ferramenta de consulta. Para qualquer uso
+      oficial, jurídico, contábil ou regulatório, consulte o texto
+      publicado pelo CFC.
+    </p>
+    <p>
+      Se houver divergência entre o que está aqui e o arquivo original
+      do CFC, o arquivo original prevalece.
+    </p>
+  </details>
+
+  <details>
+    <summary>Por que algumas normas ainda não estão disponíveis?</summary>
+    <p>
+      A inclusão das normas é feita de forma incremental — uma a uma,
+      conforme o tempo disponível para revisar a conversão. As normas
+      ainda não disponíveis aparecem em
+      <a href="./site/normas/pendente.html">pendente.html</a>, com
+      link para o arquivo original no CFC. A lista completa, com as
+      disponíveis e as pendentes, está em
+      <a href="./site/normas/todas.html">todas.html</a>.
+    </p>
+  </details>
+
+  <details>
+    <summary>Como encontro uma norma ou um item específico?</summary>
+    <p>
+      Você pode navegar pela <a href="./site/normas/todas.html">lista
+      de normas</a> ou usar a <a href="./busca.html">busca</a> — ela
+      procura no texto de todas as normas disponíveis.
+    </p>
+    <p>
+      Dentro de cada norma, o sumário é clicável e leva direto ao
+      item. Cada item tem um endereço próprio (por exemplo,
+      <code>#item-14</code>), que pode ser copiado e compartilhado.
+    </p>
+  </details>
+
+  <details>
+    <summary>O que é o modo projetor?</summary>
+    <p>
+      É um modo de leitura com texto ampliado, voltado para
+      apresentações ou para leitura à distância. Quando ativo,
+      esconde o cabeçalho e o rodapé do site. Pode ser ativado pelo
+      botão no cabeçalho ou pelo atalho
+      <kbd>Shift</kbd>+<kbd>P</kbd>.
+    </p>
+  </details>
+
+  <details>
+    <summary>Preciso instalar algo para usar o site?</summary>
+    <p>
+      Não. O site funciona em qualquer navegador moderno (Chrome,
+      Firefox, Edge, Safari), em computador, tablet ou celular. Não há
+      nada para instalar, nem cadastro, nem login.
+    </p>
+    <p>
+      O texto das normas, o sumário e os links funcionam mesmo sem
+      JavaScript. Recursos extras — tema escuro, modo projetor, busca
+      — precisam de JavaScript, mas a ausência dele não impede a
+      leitura.
+    </p>
+  </details>
+
+  <details>
+    <summary>Como reportar um erro ou sugerir uma melhoria?</summary>
+    <p>
+      Abra uma
+      <a href="https://github.com/elrunix12/normas-contabeis/issues">issue no repositório</a>
+      descrevendo o problema. Se for um erro de conversão, informe a
+      norma e o trecho específico (de preferência com o link direto
+      para o item). Se for uma sugestão, descreva o que você gostaria
+      de ver no site.
+    </p>
+  </details>
+
+  <details>
+    <summary>Como posso contribuir?</summary>
+    <p>
+      Contribuições são bem-vindas. Você pode abrir issues com relatos
+      de problemas ou enviar pull requests com correções, novas
+      normas ou melhorias no site.
+    </p>
+    <p>
+      Para quem quiser entender como o site é construído, a
+      <a href="./wiki.html">wiki</a> tem os detalhes técnicos.
+    </p>
   </details>
 </section>
 </main>
@@ -80,10 +273,10 @@
   <div class="site-footer-conteudo">
     <p>
       Projeto independente, sem vínculo com o CFC.
-      <a href="./index.html#notas-legais">Notas legais</a>.
+      <a href="./wiki.html#readme/notas-legais">Notas legais</a>.
     </p>
     <p>
-      <a href="https://github.com/SEU-USUARIO/SEU-REPO" rel="noopener">Código-fonte</a>
+      <a href="https://github.com/elrunix12/normas-contabeis" rel="noopener">Código-fonte</a>
     </p>
   </div>
 </footer>

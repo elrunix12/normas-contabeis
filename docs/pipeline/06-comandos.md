@@ -157,66 +157,107 @@ flag, esses arquivos são mantidos sem aviso.
 
 ### O que faz
 
-Para cada norma, executa a seguinte sequência:
+Para cada norma, executa a sequência abaixo. A numeração segue os
+comentários do código; passos com letras são sub-etapas.
 
 1. **Normaliza caminhos de imagem.** Ajusta os caminhos que o Pandoc
    gerou para o formato usado no HTML final (`media/<arquivo>`).
 
-2. **Remove marcadores de tradução.** Apaga resíduos da ferramenta
-   Trados que por vezes aparecem no HTML bruto. Log: `N marcadores de
-   tradução removidos`.
+1a. **Envolve em documento HTML5.** Injeta `<!DOCTYPE>`, `<head>` e
+   `<body>`. O `<head>` inclui `<meta name="color-scheme">`, um
+   `<script>` inline que aplica o tema salvo antes do CSS (evita flash
+   branco no tema escuro) e referências aos três scripts externos com
+   `defer` (`tema.js`, `navegacao.js`, `projetor.js`). Os caminhos
+   ficam relativos à raiz do site (`../../../`).
 
-3. **Achata listas ordenadas.** Converte listas numeradas (`<ol
-   type="1">`) em parágrafos com número literal (`<p id="item-N">N.
-   texto</p>`). Log: `N listas ordenadas achatadas`.
+1b. **Remove marcadores de tradução (Trados).** Quatro passadas, em
+   sequência:
+   - Marcadores completos (`{N>...<}PPP{>...<N}`).
+   - `<sub>`/`<sup>` com resíduos de marcadores (`<sub>{0></sub>` etc.).
+   - Marcadores truncados (sem o `<N}` de fechamento).
+   - Tags de formatação vazias (`<em></em>`, `<strong></strong>`).
 
-4. **Linka o sumário.** Detecta a tabela de sumário e transforma as
+   Cada passada loga o número de itens removidos. Detalhes em
+   [03-estrutura.md](03-estrutura.md).
+
+1c. **Ancora itens já presentes no bruto.** Antes de achatar listas,
+   dá prioridade aos itens `<p>N. ...</p>` que já existem no HTML do
+   Pandoc. Roda nesta posição para que o item real ganhe o `id` antes
+   que o achatamento produza um item equivalente. Log: `N itens
+   ancorados (do bruto)`.
+
+1d. **Achata listas ordenadas.** Converte `<ol type="1">` em parágrafos
+   com número literal (`<p id="item-N">N. texto</p>`). Log: `N listas
+   ordenadas achatadas`.
+
+2. **Linka o sumário.** Detecta a tabela de sumário e transforma as
    entradas em links. Log: `N entradas do sumário linkadas`.
 
-5. **Aplica âncoras.** Processa a seção `ancoras` do override. Log
+3. **Aplica âncoras.** Processa a seção `ancoras` do override. Log
    por entrada: `✓ 'id' → <tag> "texto…"` em caso de sucesso, ou
    `⚠ 'id': texto 'texto' não encontrado`.
 
-6. **Aplica regras.** Processa a seção `rules` do override. Log por
+4. **Aplica regras.** Processa a seção `rules` do override. Log por
    regra: `✓ 'nome': N substituições` ou `⚠ 'nome': 0 substituições
    (não casou)`.
 
-7. **Prepara a pasta de mídia.** Copia imagens do Pandoc e de
+5. **Prepara a pasta de mídia.** Copia imagens do Pandoc e de
    `data/assets/<slug>/` para `site/normas/<slug>/media/`. Detecta
    arquivos órfãos e pergunta antes de apagar.
 
-8. **Atribui ids em títulos.** Adiciona `id` slugificado a
+6. **Atribui ids em títulos.** Adiciona `id` slugificado a
    `<h1>`–`<h6>` sem id. Log: `N headings receberam id`.
 
-9. **Atribui ids em itens numerados.** Adiciona `id="item-N"` a
-   parágrafos numerados que ainda não foram processados. Log: `N
-   itens adicionais ancorados`.
+7. **Restaura números perdidos.** Corrige itens que ficaram sem o
+   número literal no texto. Log: `N números de item restaurados`.
 
-10. **Restaura números perdidos.** Corrige itens que ficaram sem o
-    número literal no texto. Log: `N números de item restaurados`.
+8. **Linka referências.** Processa referências internas
+   (`ver item 14`) e externas (`NBC TG 38`). Log: `N links pra normas
+   pendentes (fallback)` e, quando houver, `⚠ N normas não catalogadas: ...`.
 
-11. **Linka referências.** Processa referências internas
-    (`ver item 14`) e externas (`NBC TG 38`). Log: `N links pra
-    normas pendentes (fallback)` e, quando houver, `⚠ N normas não
-    catalogadas: ...`.
+8b. **Corrige links internos quebrados.** Substitui hrefs para âncoras
+    inexistentes pelo ancestral mais próximo. Log: `N links internos
+    corrigidos por fallback`.
 
-12. **Corrige links internos quebrados.** Substitui hrefs para
-    âncoras inexistentes pelo ancestral mais próximo. Log: `N links
-    internos corrigidos por fallback`.
+9. **Injeta cabeçalho da norma.** Adiciona título, fonte, revisão e
+    data de publicação.
 
-13. **Injeta cabeçalho.** Adiciona o cabeçalho da norma com título,
-    fonte, revisão e data de publicação.
+9b. **Injeta header/footer do site.** Aplica os parciais
+    `data/layout/header.html` e `data/layout/footer.html` com o
+    `{{BASE}}` já resolvido para `../../../`.
 
-14. **Salva.** Grava o HTML final e registra o hash.
+9c. **Limpeza final de tags vazias.** Remove tags de formatação vazias
+    criadas pelos overrides (ex: `<strong></strong>` que sobrou depois
+    de uma substituição de regex). Log: `N tags vazias removidas
+    (pós-override)`.
+
+10. **Salva.** Grava o HTML final em `site/normas/<slug>/index.html`
+    e registra o hash em `data/manifest.json`.
+
+11. **Sincroniza páginas estáticas.** Ao fim do `build`, os blocos
+    `<header class="site-header">` e `<footer class="site-footer">` de
+    `index.html`, `sobre.html`, `faq.html`, `busca.html` e `wiki.html`
+    (na raiz) são substituídos pelo conteúdo de
+    `data/layout/header.html` e `data/layout/footer.html`, com
+    `{{BASE}}` resolvido para `./`. O restante das páginas (conteúdo
+    do `<main>`) não é tocado. Só regrava se houver mudança. Log:
+    `Páginas estáticas sincronizadas: N`.
 
 ### O que muda no disco
 
 - `site/normas/<slug>/index.html` — criado ou substituído.
 - `site/normas/<slug>/media/` — criado ou atualizado.
 - `site/indice-busca.json` — regenerado ao fim da execução,
-  agregando todas as normas processadas.
-- `site/pendente.html` — regenerado ao fim da execução.
+  agregando todas as normas cujo `index.html` existe em `site/normas/`
+  (inclui builds anteriores).
+- `site/normas/pendente.html` — regenerado ao fim da execução.
+- `site/normas/todas.html` — regenerado ao fim da execução.
 - `data/manifest.json` — atualizado com os hashes dos HTMLs gerados.
+- `index.html`, `sobre.html`, `faq.html`, `busca.html`, `wiki.html` —
+  **apenas os blocos `<header class="site-header">` e
+  `<footer class="site-footer">`** são substituídos pelo conteúdo dos
+  parciais em `data/layout/`. O restante de cada arquivo continua
+  editado à mão e não é tocado pelo `build`.
 
 ### Quando usar
 
@@ -312,9 +353,11 @@ A única flag global é `-y` (`--yes`), e ela é específica do comando
 O pipeline retorna `0` em caso de sucesso e `1` em caso de erro. Erros
 típicos:
 
-- Dependência externa ausente (`soffice` ou `pandoc`).
-- Arquivo de entrada não encontrado (`data/raw/<arquivo>` ausente
-  quando `convert` ou `build` é executado).
+- Dependência externa ausente (`soffice` ou `pandoc` em `convert`).
+- Arquivo de entrada não encontrado:
+  - `convert` exige `data/raw/<arquivo>` (rode `fetch` primeiro).
+  - `build` exige `data/bruto/<slug>.html` (rode `convert` primeiro).
+  - `verify` exige `site/normas/<slug>/index.html` (rode `build` primeiro).
 - Hash divergente em `fetch` ou `verify`.
 
 O comando `report` sempre retorna `0`.

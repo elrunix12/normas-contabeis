@@ -106,17 +106,21 @@ LibreOffice, exporte cada desenho como SVG, e salve em
 `data/assets/nbc-tg-27/`. Depois escreva uma regra `rules` para
 substituir o bloco quebrado pelo `<img>` correspondente.
 
-### 7. Gerar o site
+### 7. Gerar a página da norma
 
 ```bash
 python pipeline.py build nbc-tg-27
 ```
 
-O HTML final é gravado em `site/normas/nbc-tg-27/index.html`.
+O HTML final é gravado em `site/normas/nbc-tg-27/index.html`. O
+`build` também regenera, ao final, `site/indice-busca.json`,
+`site/normas/pendente.html` e `site/normas/todas.html` — que passam a
+incluir a norma nova.
 
 ### 8. Revisar
 
-Sirva o site localmente e abra a norma no navegador.
+Sirva o site localmente (a partir da raiz do projeto) e abra a norma
+no navegador.
 
 ```bash
 python -m http.server 8000
@@ -140,7 +144,8 @@ Volte ao passo 5 se algo estiver errado, ajuste o override, e rode o
 Depois que a norma nova está correta, rode o build geral. Isso
 atualiza as demais normas que referenciam a nova. Antes, os links
 para ela apontavam para `pendente.html`. Agora apontam para a própria
-norma.
+norma. Também regenera o `indice-busca.json`, que passa a incluir as
+entradas da nova norma.
 
 ```bash
 python pipeline.py build
@@ -240,7 +245,8 @@ simultaneamente no arquivo e na tela.
 
 ### Filtrar o log
 
-Depois da execução, alguns filtros são úteis.
+Depois da execução, alguns filtros são úteis. Assumem o formato atual
+do log (`[slug] <número> <mensagem>`).
 
 Normas com problemas:
 
@@ -346,14 +352,23 @@ para `NBCTG25(R3).doc`):
 1. Edite `catalogo.json` e atualize `arquivo_original`, `url_fonte`,
    `revisao` e `data_publicacao`.
 2. Apague o arquivo antigo em `data/raw/`.
-3. Apague a entrada de hash correspondente em `data/manifest.json`,
-   ou apague o arquivo inteiro para ser regenerado.
+3. Apague a entrada `raw/<slug>` em `data/manifest.json` (só essa
+   entrada — apagar o arquivo inteiro força o próximo `fetch` geral a
+   rebaixar todos os `.doc` do projeto).
 
 **Se o nome do arquivo não mudou:**
 
 1. Apague a entrada `raw/<slug>` em `data/manifest.json`.
 2. Rode `fetch` de novo. O arquivo é baixado e salvo, sobrescrevendo
    o antigo.
+
+> **Por que apagar só a entrada `raw/<slug>`?** É o único hash que o
+> `fetch` consulta antes de baixar. Os hashes `bruto/<slug>` e
+> `site/<slug>` são sobrescritos incondicionalmente por `convert` e
+> `build` na próxima execução. Apagar o `manifest.json` inteiro
+> também funciona, mas faz o próximo `fetch` sem argumento rebaixar
+> todos os `.doc` do projeto, e faz o `verify` retornar OK para todos
+> os arquivos (hash ausente = "primeira vez") até o próximo `build`.
 
 ### 4. Reprocessar
 
@@ -373,19 +388,38 @@ precisem ser recalculados. Um `build` geral resolve.
 python pipeline.py build
 ```
 
-## Regenerar o site do zero
+## Regenerar as normas do zero
 
-Se algo deu errado em `site/` e você quer reconstruir tudo a partir
-das entradas:
+Se algo deu errado em `site/normas/` e você quer reconstruir todo o
+conteúdo gerado das normas a partir das entradas:
 
 ```bash
 rm -rf site/normas
 python pipeline.py build
 ```
 
-Isso apaga todo o conteúdo gerado das normas (não o `index.html` da
-raiz, que fica fora de `site/normas/`). O `build` reconstrói cada
-norma a partir de `data/bruto/` e dos overrides.
+Isso apaga:
+
+- `site/normas/<slug>/index.html` e `site/normas/<slug>/media/`
+  de todas as normas convertidas.
+- `site/normas/pendente.html` e `site/normas/todas.html` (as páginas
+  auxiliares moram dentro de `site/normas/`).
+
+O `build` reconstrói todos esses arquivos, mais o
+`site/indice-busca.json` (que **não** é apagado por
+`rm -rf site/normas` — mora em `site/` — mas é sobrescrito pelo
+`build` ao final).
+
+**Não são afetados por `rm -rf site/normas`:**
+
+- `data/raw/`, `data/bruto/`, `data/overrides/`, `data/assets/`,
+  `data/layout/`, `data/manifest.json` — fora de `site/`.
+- `catalogo.json`, `pipeline.py`, `requirements.txt`, `docs/` —
+  fora de `site/`.
+- `index.html`, `sobre.html`, `faq.html`, `busca.html` — na raiz
+  do projeto, não em `site/normas/`.
+- `site/css/`, `site/js/`, `site/img/`, `site/dicionario.json` —
+  dentro de `site/`, mas fora de `site/normas/`. Assets manuais.
 
 Se quiser apagar também o HTML bruto e reconstruir tudo desde o
 `.doc`:
@@ -398,8 +432,9 @@ python pipeline.py build
 ```
 
 Nada em `data/raw/`, `data/overrides/`, `data/assets/`,
-`catalogo.json` ou `dicionario.json` é afetado. Essas são as
-entradas reais.
+`data/layout/`, `catalogo.json`, `site/dicionario.json`, `site/css/`,
+`site/js/`, `site/img/` nem nas páginas estáticas da raiz é afetado.
+Essas são as entradas reais.
 
 ## Verificar integridade
 

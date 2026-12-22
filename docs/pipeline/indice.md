@@ -24,8 +24,16 @@ links entre normas). O resultado é gravado como arquivos estáticos em
 [Pipeline]      overrides + transformações automáticas
       │
       ▼
-[site/normas/<slug>/index.html]
+[site/normas/<slug>/index.html]   ← uma por norma
+[site/normas/pendente.html]       ← view do catálogo
+[site/normas/todas.html]          ← view do catálogo
+[site/indice-busca.json]          ← agregado de todas as normas
 ```
+
+Além desses arquivos gerados pelo pipeline, o site tem páginas
+estáticas na raiz (`index.html`, `sobre.html`,
+`faq.html`, `busca.html`) e assets manuais em `site/css/`,
+`site/js/`, `site/img/` e `site/dicionario.json`.
 
 ## Para quem é este manual
 

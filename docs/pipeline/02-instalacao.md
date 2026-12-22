@@ -22,12 +22,23 @@ bibliotecas Python.
 
 As versões mínimas estão em `requirements.txt`.
 
+Os programas externos só são necessários para os comandos que os
+invocam:
+
+- `fetch` — só `requests` (biblioteca Python). Não precisa de
+  LibreOffice nem de Pandoc.
+- `convert` — precisa de `soffice` e `pandoc` no `PATH`.
+- `build` — não precisa de `soffice` nem de `pandoc`. Se
+  `data/bruto/<slug>.html` já existe, o `build` roda só com as
+  bibliotecas Python.
+- `verify` e `report` — só leem arquivos. Nenhum programa externo.
+
 ## Instalação dos programas externos
 
 Em distribuições derivadas do Debian, como Ubuntu:
 
 ```bash
-sudo apt install python3 python3-pip libreoffice pandoc
+sudo apt install python3 python3-pip python3-venv libreoffice pandoc
 ```
 
 A instalação do LibreOffice é grande e demora alguns minutos. O Pandoc
@@ -50,6 +61,13 @@ usam a versão isolada.
 
 Para sair do ambiente virtual, use `deactivate`. Para reativá-lo numa
 nova sessão de terminal, execute novamente o comando `source`.
+
+### Nota sobre distros imutáveis
+
+Em distribuições imutáveis (Silverblue, Kinoite, Bazzite) ou dentro de
+distrobox, `python3 -m venv` pode gerar um venv **sem `pip`**
+(`ensurepip` indisponível) — nesse caso `pip install` falha com
+`No module named pip`.
 
 ## Instalação das bibliotecas Python
 
@@ -79,8 +97,9 @@ python --version
 
 A saída esperada é o caminho completo de cada executável e a versão do
 Python. Se `which soffice` ou `which pandoc` não retornar nada, o
-programa não está instalado ou não está no `PATH`. Neste caso, o
-pipeline falha ao executar os comandos `convert` e `build`.
+programa não está instalado ou não está no `PATH`. Nesse caso,
+`convert` falha com mensagem clara; os outros comandos não são
+afetados (`build` continua funcionando se `data/bruto/` já existe).
 
 Para conferir que as bibliotecas Python foram instaladas:
 
@@ -97,8 +116,10 @@ Após a instalação, o repositório contém:
 ```
 pipeline.py
 catalogo.json
-dicionario.json
 index.html
+sobre.html
+faq.html
+busca.html
 requirements.txt
 data/
 docs/
@@ -109,6 +130,27 @@ venv/
 Nem todos os diretórios precisam existir de imediato. `data/` e
 `site/` são criados pelo pipeline conforme necessário. `docs/`
 contém este manual.
+
+Dentro de `data/`, o pipeline espera (ou cria):
+
+- `data/raw/` — os `.doc` originais, criados por `fetch`.
+- `data/bruto/` — HTML bruto do Pandoc, criado por `convert`.
+- `data/overrides/` — regras de correção por norma (manual).
+- `data/assets/` — imagens manuais por norma (manual).
+- `data/layout/` — parciais de layout: `header.html` e `footer.html`
+  (manual). Usados pelo pipeline em todas as páginas geradas.
+- `data/manifest.json` — hashes para verificação (gerado).
+
+Dentro de `site/`, o pipeline gera (mas não versiona):
+
+- `site/normas/<slug>/index.html` e `site/normas/<slug>/media/`.
+- `site/normas/pendente.html` e `site/normas/todas.html`.
+- `site/indice-busca.json`.
+
+E também ficam em `site/` (manuais, não gerados pelo pipeline):
+
+- `site/css/`, `site/js/`, `site/img/`.
+- `site/dicionario.json`.
 
 ## Observação sobre versões
 

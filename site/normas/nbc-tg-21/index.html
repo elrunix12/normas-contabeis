@@ -4,7 +4,20 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
 <title>NBC TG 21 — Demonstração Intermediária</title>
+<script>
+    (function () {
+      var CHAVE = "tema-nbc", html = document.documentElement;
+      try {
+        var salvo = localStorage.getItem(CHAVE);
+        if (salvo === "claro" || salvo === "escuro") {
+          html.setAttribute("data-tema", salvo);
+          html.style.colorScheme = salvo === "escuro" ? "dark" : "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
 <link href="../../../site/css/estilo.css" rel="stylesheet"/>
 <script defer="" src="../../../site/js/tema.js"></script>
 <script defer="" src="../../../site/js/navegacao.js"></script>
@@ -22,6 +35,7 @@
       <a href="../../../site/normas/todas.html">Normas</a>
       <a href="../../../sobre.html">Sobre</a>
       <a href="../../../faq.html">FAQ</a>
+      <a href="../../../wiki.html">Wiki</a>
     </nav>
 
     <div class="site-acoes">
@@ -2112,12 +2126,12 @@ até a data (<em>year-to-date basis</em>).”</p>
 <p id="item-d4"><a class="ancora-item" href="#item-d4">D4.</a> <a href="../nbc-tg-1/index.html#item-124">O item 124 da NBC TG 01</a> diz que “A desvalorização reconhecida
 para o ágio por expectativa de rentabilidade futura (<em>goodwill</em>)
 não deve ser revertida em período subsequente.”</p>
-<p><del>D5. <a href="#item-69">O item 69</a> da NBC TG 38 - Instrumentos Financeiros:
+<p><del>D5. O item 69 da NBC TG 38 - Instrumentos Financeiros:
 Reconhecimento e Mensuração diz que as perdas por <em>impairment</em>
 reconhecidas de investimentos em instrumentos patrimoniais classificados
 como disponíveis para venda não podem ser revertidas por meio da
 demonstração do resultado.</del> (Eliminado pela NBC TG 21 (R4))</p>
-<p><del>D6. <a href="#item-66">O item 66</a> da NBC TG 38 requer que perdas por
+<p><del>D6. O item 66 da NBC TG 38 requer que perdas por
 <em>impairment</em> de ativos financeiros avaliados pelo custo (tais
 como perdas por <em>impairment</em> de instrumentos patrimoniais não
 cotados que não são avaliados pelo valor justo porque seu valor justo
@@ -3073,12 +3087,12 @@ ser feitas em bases anuais.”</del></p>
 <p><del>D4. <a href="../nbc-tg-1/index.html#item-119">O item 119 da NBC TG 01</a> diz que “A desvalorização
 reconhecida para esse ágio (<em>goodwill</em>) não deve ser revertida em
 período subsequente.”</del></p>
-<p><del>D5. <a href="#item-69">O item 69</a> da NBC TG 38 – Instrumentos Financeiros:
+<p><del>D5. O item 69 da NBC TG 38 – Instrumentos Financeiros:
 Reconhecimento e Mensuração diz que perdas por <em>impairment</em>
 reconhecidas de investimentos em instrumentos patrimoniais classificados
 como disponíveis para venda não podem ser revertidas por meio da
 demonstração do resultado.</del></p>
-<p><del>D6. <a href="#item-66">O item 66</a> da NBC TG 38 – Instrumentos Financeiros:
+<p><del>D6. O item 66 da NBC TG 38 – Instrumentos Financeiros:
 Reconhecimento e Mensuração requer que perdas por <em>impairment</em> de
 ativos financeiros avaliados pelo custo (tais como perdas por
 <em>impairment</em> de instrumentos patrimoniais não cotados que não são
@@ -3189,10 +3203,10 @@ produzindo seus efeitos a partir de 1º de janeiro de 2018.</p>
   <div class="site-footer-conteudo">
     <p>
       Projeto independente, sem vínculo com o CFC.
-      <a href="../../../index.html#notas-legais">Notas legais</a>.
+      <a href="../../../wiki.html#readme/notas-legais">Notas legais</a>.
     </p>
     <p>
-      <a href="https://github.com/SEU-USUARIO/SEU-REPO" rel="noopener">Código-fonte</a>
+      <a href="https://github.com/elrunix12/normas-contabeis" rel="noopener">Código-fonte</a>
     </p>
   </div>
 </footer>

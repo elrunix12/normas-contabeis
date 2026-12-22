@@ -9,7 +9,8 @@ publicado foi fiel.
 
 O arquivo `data/manifest.json` guarda hashes SHA-256 de arquivos de
 entrada e de saída. É gerado e mantido pelo pipeline. Não deve ser
-editado à mão.
+editado em circunstâncias normais — há exceções descritas em
+[07-fluxo.md](07-fluxo.md), na seção "Atualizar uma norma republicada".
 
 Estrutura:
 
@@ -50,8 +51,10 @@ ele corresponde ao publicado.
 
 ## Verificação
 
-O comando `verify` recalcula os hashes dos HTMLs gerados e compara
-com o manifesto.
+O comando `verify` recalcula os hashes dos **HTMLs finais** em
+`site/normas/<slug>/index.html` e compara com o manifesto. Hashes de
+`raw/` e `bruto/` **não** são conferidos por `verify` — apenas os de
+`site/`.
 
 ```bash
 python pipeline.py verify
@@ -83,6 +86,24 @@ O build sobrescreve o arquivo com a versão atual. Se a intenção era
 manter a edição manual, ela deveria estar no override, não no HTML
 gerado.
 
+### Conferir hashes de `bruto/` manualmente
+
+Não há comando pronto para isso. Se precisar conferir se o HTML bruto
+gerado agora bate com o hash registrado:
+
+```bash
+python -c "
+import hashlib, json
+m = json.load(open('data/manifest.json'))
+slug = 'nbc-tg-25'
+h = hashlib.sha256(open(f'data/bruto/{slug}.html', 'rb').read()).hexdigest()
+print(h == m.get(f'bruto/{slug}'))
+"
+```
+
+Imprime `True` se coincide, `False` se divergiu (ou se a chave não
+existe).
+
 ## Quando o hash do `.doc` muda
 
 O CFC republica normas periodicamente. Quando isso ocorre, o `fetch`
@@ -94,7 +115,7 @@ Procedimento completo em [07-fluxo.md](07-fluxo.md), na seção
 1. Investigar a mudança comparando o `.doc` antigo com o novo.
 2. Decidir se atualiza.
 3. Atualizar `catalogo.json` (revisão, data, nome do arquivo).
-4. Remover a entrada de hash em `manifest.json`.
+4. Remover a entrada `raw/<slug>` em `manifest.json`.
 5. Rodar `fetch` de novo.
 6. Revisar o HTML bruto, ajustar o override se necessário.
 7. Rodar `convert` e `build`.
@@ -104,16 +125,47 @@ Procedimento completo em [07-fluxo.md](07-fluxo.md), na seção
 ## O que versionar no git
 
 O repositório contém arquivos que são entradas do pipeline e arquivos
-que são saídas. Ambos devem ser versionados.
+que são saídas. Ambos devem ser versionados — ver "Por que versionar
+as saídas" adiante.
 
 ### Versionar
+
+**Código e configuração:**
+
+- `pipeline.py` — o script de build.
+- `requirements.txt` — dependências Python.
+- `catalogo.json` — catálogo de normas.
+
+**Entradas manuais do pipeline:**
+
+- `data/overrides/` — regras de correção por norma.
+- `data/assets/` — imagens manuais por norma.
+- `data/layout/` — parciais `header.html` e `footer.html`.
+- `data/manifest.json` — hashes de verificação. Precisa ser
+  versionado; sem ele, `verify` num clone novo retorna "OK" para
+  todos os arquivos (hash ausente = primeira vez).
+
+**Saídas publicadas:**
+
+- `site/` — o conteúdo publicado (inclui `site/normas/`,
+  `site/indice-busca.json`, `site/css/`, `site/js/`, `site/img/`,
+  `site/dicionario.json`).
+- `index.html` — página inicial (raiz).
+- `sobre.html` — página Sobre (raiz).
+- `faq.html` — página FAQ (raiz).
+- `busca.html` — página de busca (raiz).
+
+**Documentação:**
+
+- `docs/` — este manual.
+- `README.md` — apresentação do repositório.
 
 ### Não versionar
 
 - `venv/` — ambiente virtual Python. Reconstruível a partir de
   `requirements.txt`.
 - `data/bruto/` — HTML intermediário do Pandoc. Reconstruível a
-  partir de `data/raw/`.
+  partir de `data/raw/` (comando `convert`).
 - `data/raw/` — os `.doc` originais. Reconstruíveis a partir das
   URLs em `catalogo.json`, desde que o CFC mantenha os arquivos
   disponíveis.
@@ -122,33 +174,15 @@ Arquivos adicionais que costumam aparecer e não devem ser
 versionados:
 
 - `build.log` — log de build.
-- `.DS_Store`, `Thumbs.db` — metadados de sistema operacional.
-
-**Saídas:**
-
-- `site/` — o conteúdo publicado.
-- `index.html` — a página inicial (está na raiz).
-
-**Documentação:**
-
-- `docs/` — este manual.
-- `README.md` — a apresentação do repositório.
-
-### Não versionar
-
-- `venv/` — ambiente virtual Python. Reconstruível a partir de
-  `requirements.txt`.
-
-Arquivos adicionais que costumam aparecer e não devem ser
-versionados:
-
-- `build.log` — log de build.
+- `__pycache__/`, `*.pyc` — cache do Python.
 - `.DS_Store`, `Thumbs.db` — metadados de sistema operacional.
 
 ### `.gitignore` sugerido
 
 ```
 venv/
+data/raw/
+data/bruto/
 build.log
 __pycache__/
 *.pyc
@@ -187,6 +221,7 @@ Os inputs são:
   no momento da build.
 - Os overrides em `data/overrides/`.
 - Os assets em `data/assets/`.
+- Os parciais em `data/layout/`.
 - O código em `pipeline.py`.
 - O catálogo em `catalogo.json`.
 - As versões das dependências (LibreOffice, Pandoc, bibliotecas
@@ -215,27 +250,25 @@ Um terceiro pode reproduzir a build da seguinte forma.
 1. Clonar o repositório.
 2. Instalar as dependências conforme
    [02-instalacao.md](02-instalacao.md).
-3. Rodar `python pipeline.py fetch` para baixar os `.doc`. Este passo
-   depende de o CFC manter os arquivos disponíveis nas URLs
-   registradas em `catalogo.json`.
-4. Rodar `python pipeline.py verify`.
+3. Rodar `python pipeline.py verify` — confere os hashes dos HTMLs
+   publicados em `site/` contra `data/manifest.json`. Se todos
+   passam, o conteúdo publicado corresponde aos hashes registrados.
+4. (Opcional) Rodar `python pipeline.py fetch` para baixar os `.doc`
+   de novo. Este passo depende de o CFC manter os arquivos
+   disponíveis nas URLs registradas em `catalogo.json`. Se os
+   `.doc` remotos não mudaram desde a última build, os hashes de
+   `raw/<slug>` no manifesto continuam válidos.
 
-Se todos os arquivos passam, o conteúdo publicado corresponde aos
-hashes registrados.
+Para verificar a **fidelidade da conversão** (não só dos HTMLs
+finais):
 
-Para verificar também a fidelidade da conversão:
-
-1. Rodar `python pipeline.py convert` para todas as normas.
-
-2. Comparar os hashes de `bruto/<slug>` com os registrados no
-   manifesto.
-
-   ```bash
-   python pipeline.py verify
-   ```
-
-3. Rodar `python pipeline.py build` e comparar os hashes de
-   `site/<slug>`.
+1. Rodar `python pipeline.py convert` para todas as normas. Isso
+   regenera `data/bruto/<slug>.html`.
+2. Conferir manualmente os hashes de `bruto/<slug>` contra o
+   manifesto (script na seção "Conferir hashes de `bruto/`
+   manualmente").
+3. Rodar `python pipeline.py build` e depois
+   `python pipeline.py verify`.
 
 Divergências nos hashes de `bruto/` indicam diferenças de versão do
 LibreOffice ou do Pandoc. Divergências em `site/` indicam diferenças

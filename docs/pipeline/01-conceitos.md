@@ -15,8 +15,7 @@ página por seção. Foi descartada por três razões.
 
 Primeiro, acessibilidade. Um leitor de tela lê um HTML único de forma
 linear, sem depender de JavaScript para carregar partes do conteúdo.
-Com `Ctrl+F`, o usuário pesquisa em toda a norma. A impressão em papel
-ou em braile funciona sem configuração adicional.
+Com `Ctrl+F`, o usuário pesquisa em toda a norma.
 
 Segundo, navegação interna. Um sumário com links `#item-N` funciona
 sem JavaScript, sem roteamento, sem estado. Clicar em "item 14" rola
@@ -28,7 +27,7 @@ lógica para decidir onde uma seção começa ou termina.
 O volume de dados é compatível com essa escolha. A norma mais longa do
 projeto, a NBC TG 48, gera aproximadamente 536 KB de HTML. Com
 compressão gzip, ativada por padrão no GitHub Pages, o arquivo
-transferido ao navegador fica em torno de 100 KB.
+transferido ao navegador fica menor.
 
 ## Override separado do código
 
@@ -65,38 +64,53 @@ Em `data/` ficam os arquivos de entrada:
 - `data/overrides/` — as regras de correção por norma.
 - `data/assets/` — as imagens que o pipeline não extrai sozinho
   (fluxogramas, por exemplo), guardadas por pasta de norma.
+- `data/layout/` — os parciais de layout do site. `header.html` e
+  `footer.html` são aplicados pelo pipeline em todas as páginas
+  geradas (normas, pendente, todas).
 - `data/bruto/` — o HTML gerado pelo Pandoc, antes dos overrides.
   É descartável: pode ser apagado e regenerado a qualquer momento.
 - `data/manifest.json` — os hashes usados para verificar
   reprodutibilidade.
 
-Em `site/` fica a saída do pipeline:
+Em `site/` fica o conteúdo gerado pelo pipeline:
 
 - `site/normas/` — uma pasta por norma, com `index.html` e `media/`.
+- `site/normas/pendente.html` — página que lista as normas ainda não
+  convertidas, gerada a partir do catálogo.
+- `site/normas/todas.html` — página que lista todas as normas
+  catalogadas, com marcação das pendentes.
 - `site/indice-busca.json` — índice consumido pela busca do site.
+
+Junto com esses, dentro de `site/`, ficam também os assets manuais do
+site (não gerados pelo pipeline):
+
+- `site/css/` — a folha de estilo.
+- `site/js/` — os scripts do cliente (`tema.js`, `navegacao.js`,
+  `projetor.js`, `busca.js`).
+- `site/img/` — os ícones e imagens do site.
 - `site/dicionario.json` — glossário global, consumido pelo site.
 
-Além desses, existem dois arquivos fora de `data/`:
+Além desses, existem arquivos fora de `data/`:
 
-- `index.html` — a página inicial do site, na raiz do repositório.
-  É escrita manualmente, não é gerada pelo pipeline.
+- `index.html`, `sobre.html`, `faq.html`, `busca.html` — páginas
+  estáticas da raiz do site. Escritas manualmente, não geradas pelo
+  pipeline.
 - `pipeline.py` — o script que gera o conteúdo de `site/`.
 
 A regra prática é: **os arquivos editados manualmente são
-`index.html`, `catalogo.json`, `site/dicionario.json`,
-`data/overrides/` e `data/assets/`. Todo o resto é gerado pelo
-pipeline.** Se algum outro arquivo dentro de `site/` for editado à
-mão, a próxima build sobrescreve a alteração.
+`index.html`, `sobre.html`, `faq.html`, `busca.html`,
+`catalogo.json`, `site/dicionario.json`, `site/css/`, `site/js/`,
+`site/img/`, `data/overrides/`, `data/assets/`, e os parciais
+`data/layout/header.html` e `data/layout/footer.html`.** Todo o resto
+é gerado pelo pipeline. Se algum arquivo gerado dentro de `site/` for
+editado à mão, a próxima build sobrescreve a alteração.
 
-O `site/dicionario.json` é a única exceção à regra de não editar
-arquivos dentro de `site/`. Ele mora lá porque é onde o site o
-consome, e é mantido manualmente.
-
-Essa separação permite reconstruir o conteúdo de `site/` do zero a
-partir de `data/`, sem depender de nenhum arquivo gerado. Também
-permite que `site/` seja removido por acidente sem perda de trabalho.
-O `dicionario.json` é a exceção: se for apagado, precisa ser
-reconstruído à mão.
+Essa separação permite reconstruir o conteúdo gerado de `site/` do
+zero a partir de `data/`, sem depender de nenhum arquivo gerado.
+Também permite que o conteúdo gerado de `site/` seja removido por
+acidente sem perda de trabalho. Os assets manuais (`css/`, `js/`,
+`img/`, `dicionario.json`) e as páginas estáticas da raiz ficam fora
+dessa garantia: se forem apagados, precisam ser reconstruídos à mão.
 
 ## Determinismo e hashes
 
@@ -128,13 +142,11 @@ catálogo. Comandos com argumentos processam apenas os slugs indicados.
 
 Essa escolha foi feita desde a primeira versão, mesmo quando havia
 apenas uma norma convertida. A lógica de override, hash e referências
-cruzadas é a mesma para uma norma ou para cinquenta. Não faria sentido
-escrever código para uma norma e refatorá-lo depois.
+cruzadas é a mesma para uma norma ou para cinquenta.
 
-## Acessibilidade como diretriz
+## Acessibilidade
 
-Acessibilidade não é um item adicionado no final do projeto. É uma
-diretriz que orienta decisões de arquitetura.
+Acessibilidade é uma diretriz que orienta decisões de arquitetura.
 
 Alguns exemplos:
 
@@ -147,6 +159,3 @@ Alguns exemplos:
   navegador recebe HTML pronto.
 - Cada norma é uma página. O usuário não precisa navegar por menus
   dinâmicos para chegar ao conteúdo.
-
-A regra que orienta as decisões é: **se é conteúdo normativo, o
-pipeline resolve. Se é aparência, o CSS resolve.**

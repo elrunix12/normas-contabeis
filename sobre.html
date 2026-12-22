@@ -3,7 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Sobre — Summarium</title>
+  <script>
+    (function () {
+      var CHAVE = "tema-nbc", html = document.documentElement;
+      try {
+        var salvo = localStorage.getItem(CHAVE);
+        if (salvo === "claro" || salvo === "escuro") {
+          html.setAttribute("data-tema", salvo);
+          html.style.colorScheme = salvo === "escuro" ? "dark" : "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./site/css/estilo.css">
   <script src="./site/js/tema.js" defer></script>
   <script src="./site/js/navegacao.js" defer></script>
@@ -21,6 +34,7 @@
       <a href="./site/normas/todas.html">Normas</a>
       <a href="./sobre.html">Sobre</a>
       <a href="./faq.html">FAQ</a>
+      <a href="./wiki.html">Wiki</a>
     </nav>
 
     <div class="site-acoes">
@@ -57,21 +71,75 @@
 <section class="home-secao">
   <h2>O que é este site</h2>
   <p>
-    (texto aqui)
+    O Summarium apresenta as Normas Brasileiras de Contabilidade
+    (NBCs) publicadas pelo Conselho Federal de Contabilidade (CFC) em
+    formato de página web navegável.
+  </p>
+  <p>
+    O conteúdo é o mesmo publicado pelo CFC. O que o site adiciona são
+    recursos de navegação que os arquivos originais não oferecem:
+    sumário clicável, links diretos para cada item, links entre normas
+    que se referenciam, e busca no texto de todas as normas.
+  </p>
+  <p>
+    O projeto é independente, mantido de forma voluntária e sem fins
+    comerciais. Não tem vínculo com o CFC.
   </p>
 </section>
 
 <section class="home-secao">
   <h2>Como funciona</h2>
   <p>
-    (texto aqui)
+    Cada norma chega ao site a partir do arquivo original publicado
+    pelo CFC. O processo tem três etapas principais: baixar o arquivo,
+    converter para o formato de página web, e adicionar recursos de
+    navegação.
+  </p>
+
+  <details id="fluxo-details">
+    <summary>Ver o fluxo completo</summary>
+    <pre class="mermaid">
+flowchart TD
+  A["Arquivo original<br/>publicado pelo CFC"] --> B["Baixa e guarda<br/>o arquivo original"]
+  B --> C["Converte para<br/>formato de página web"]
+  C --> D["Ajusta a apresentação<br/>(quando necessário)"]
+  D --> E["Adiciona navegação:<br/>sumário, links, âncoras"]
+  E --> F["Página da norma<br/>publicada no site"]
+    </pre>
+  </details>
+
+  <p>
+    O texto das normas não é reescrito — apenas a apresentação é
+    ajustada. Em alguns casos, elementos visuais (figuras, tabelas)
+    podem sair diferentes do original. Mais detalhes no
+    <a href="./faq.html">FAQ</a>.
+  </p>
+  <p>
+    Para quem quiser entender os detalhes técnicos, a
+    <a href="./wiki.html">wiki</a> tem o passo a passo completo.
+  </p>
+</section>
+
+<section class="home-secao">
+  <h2>Contribuidores</h2>
+  <p>
+    Este projeto é mantido de forma voluntária. Contribuições de
+    qualquer tipo — correções, sugestões, novas normas — são
+    bem-vindas.
+  </p>
+  <p>
+    A lista de pessoas que contribuíram está
+    <a href="https://github.com/elrunix12/normas-contabeis/graphs/contributors">aqui</a>.
   </p>
 </section>
 
 <section class="home-secao">
   <h2>Notas legais</h2>
   <p>
-    (texto aqui)
+    Este projeto é independente, sem vínculo com o CFC ou com qualquer
+    outra entidade. O conteúdo das normas pertence ao CFC. Para os
+    detalhes, veja as
+    <a href="./wiki.html#readme/notas-legais">notas legais completas</a>.
   </p>
 </section>
 </main>
@@ -79,12 +147,34 @@
   <div class="site-footer-conteudo">
     <p>
       Projeto independente, sem vínculo com o CFC.
-      <a href="./index.html#notas-legais">Notas legais</a>.
+      <a href="./wiki.html#readme/notas-legais">Notas legais</a>.
     </p>
     <p>
-      <a href="https://github.com/SEU-USUARIO/SEU-REPO" rel="noopener">Código-fonte</a>
+      <a href="https://github.com/elrunix12/normas-contabeis" rel="noopener">Código-fonte</a>
     </p>
   </div>
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (typeof mermaid === "undefined") return;
+    const details = document.getElementById("fluxo-details");
+    if (!details) return;
+    details.addEventListener("toggle", function () {
+      if (!this.open) return;
+      const temaAttr = document.documentElement.getAttribute("data-tema");
+      const prefereEscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const escuro = temaAttr === "escuro" || (!temaAttr && prefereEscuro);
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: escuro ? "dark" : "default"
+      });
+      this.querySelectorAll(".mermaid:not([data-processed])").forEach(function (el) {
+        mermaid.run({ nodes: [el] });
+      });
+    });
+  });
+</script>
 </body>
 </html>

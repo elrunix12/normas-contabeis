@@ -1460,3 +1460,233 @@ body.modo-projetor .botao-sair-projetor {
   white-space: nowrap;
   border: 0;
 }
+
+/* -------------------------------------------------------------------------
+   18. Wiki (documentação)
+   ------------------------------------------------------------------------- */
+
+.wiki-layout {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: var(--espaco-5);
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--espaco-5) var(--espaco-4);
+  min-height: 60vh;
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .wiki-layout {
+    grid-template-columns: 1fr;
+    padding: var(--espaco-4);
+  }
+}
+
+.wiki-sidebar {
+  position: sticky;
+  top: 5rem;
+  align-self: start;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .wiki-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+.wiki-sidebar h2 {
+  margin: var(--espaco-4) 0 var(--espaco-3);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-muted);
+  font-weight: 600;
+}
+
+.wiki-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.wiki-sidebar li {
+  margin: 0;
+}
+
+.wiki-sidebar a {
+  display: block;
+  padding: var(--espaco-2) var(--espaco-3);
+  color: var(--fg-secondary);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.wiki-sidebar a:hover,
+.wiki-sidebar a:focus-visible {
+  background-color: var(--bg-subtle);
+  color: var(--fg-primary);
+}
+
+.wiki-sidebar a.ativo {
+  background-color: var(--accent-bg);
+  color: var(--accent-fg);
+}
+
+#wiki-busca {
+  width: 100%;
+  padding: var(--espaco-2) var(--espaco-3);
+  font: inherit;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-view);
+  color: var(--fg-primary);
+}
+
+#wiki-busca:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(53, 132, 228, 0.15);
+}
+
+.wiki-content {
+  min-width: 0;
+}
+
+.wiki-content h1:first-child {
+  margin-top: 0;
+}
+
+.wiki-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: var(--espaco-4);
+  font-size: 0.95rem;
+}
+
+.wiki-content th,
+.wiki-content td {
+  padding: var(--espaco-2) var(--espaco-3);
+  text-align: start;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.wiki-content th {
+  background-color: var(--bg-subtle);
+  font-weight: 700;
+}
+
+.wiki-content blockquote {
+  margin-block: var(--espaco-4);
+  padding-inline-start: var(--espaco-4);
+  border-inline-start: 3px solid var(--border-strong);
+  color: var(--fg-secondary);
+  font-style: italic;
+}
+
+.wiki-sidebar li strong {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: 0.15rem;
+}
+
+.wiki-trecho {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--fg-secondary);
+  line-height: 1.35;
+}
+
+.wiki-trecho mark {
+  background: var(--mark-bg);
+  color: inherit;
+  padding: 0 0.1em;
+  border-radius: 2px;
+}
+
+/* Botão "Sumário" — escondido no desktop, aparece no mobile */
+.wiki-sumario-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .wiki-sumario-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    width: 100%;
+    padding: var(--espaco-2) var(--espaco-3);
+    margin-bottom: var(--espaco-3);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--fg-primary);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+  }
+
+  .wiki-sumario-btn::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    background-color: var(--fg-secondary);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M6 3.5L10.5 8 6 12.5'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M6 3.5L10.5 8 6 12.5'/%3E%3C/svg%3E") no-repeat center / contain;
+    transition: transform 200ms ease;
+  }
+
+  .wiki-sumario-btn[aria-expanded="true"]::before {
+    transform: rotate(90deg);
+  }
+
+  .wiki-sumario-btn:hover {
+    background-color: var(--bg-subtle);
+  }
+
+  .wiki-sumario-btn:active {
+    background-color: var(--border);
+  }
+
+  .wiki-sumario-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  #wiki-nav-wrap {
+    display: none;
+  }
+
+  #wiki-nav-wrap.aberto {
+    display: block;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   19. Mermaid (fluxogramas)
+   ------------------------------------------------------------------------- */
+
+pre.mermaid[data-processed="true"] {
+  background: transparent;
+  padding: 0;
+  border: none;
+  text-align: center;
+  overflow-x: auto;
+}
+
+pre.mermaid[data-processed="true"] svg {
+  margin-inline: auto;
+}

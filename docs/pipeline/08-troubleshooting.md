@@ -113,14 +113,21 @@ referência é diferente do que o pipeline reconhece.
 
    ```
    [nbc-tg-25] ⚠  4 normas não catalogadas: nbc-tg-11, nbc-tg-17, nbc-tg-30, nbc-tg-38
+   [nbc-tg-25] 3 links pra normas pendentes (fallback)
    ```
 
-   Se a norma aparece na lista, ela não está no catálogo. Adicione-a
-   como `"pendente"` e o link passa a funcionar.
+   A primeira linha mostra **quais** normas referenciadas não estão no
+   catálogo (lista por nome). A segunda mostra **quantos** links foram
+   gerados para `pendente.html`, mas não lista quais normas — só a
+   contagem.
 
-2. Se a norma não aparece nem na lista de pendentes nem na de não
-   catalogadas, o formato da referência não é reconhecido. Os formatos
-   cobertos pelo pipeline são:
+2. Se a norma aparece na lista de "não catalogadas", ela não está no
+   catálogo. Adicione-a como `"pendente"` e o link passa a funcionar
+   na próxima build (apontando para `../pendente.html#<slug>`).
+
+3. Se a norma **está** no catálogo (pendente ou convertida), mas o
+   HTML final não tem link, o formato da referência não é reconhecido
+   pelo pipeline. Os formatos cobertos são:
 
    - `NBC TG 38`
    - `NBC TG 38, 39 e 40` (lista)
@@ -128,7 +135,7 @@ referência é diferente do que o pipeline reconhece.
    - `item 5 da NBC TG 38`
    - `NBC TG ESTRUTURA CONCEITUAL`
 
-3. Se o formato é outro, é possível que precise ser ajustado no
+4. Se o formato é outro, é possível que precise ser ajustado no
    pipeline, não no override.
 
 ### Link interno não funciona
@@ -359,18 +366,20 @@ imagem não carrega no navegador.
      Pandoc.
    - `data/assets/nbc-tg-25/` — imagens manuais.
 
-3. Se a imagem é manual, confirme que está em `data/assets/<slug>/` e
-   não em `site/normas/<slug>/media/`. A segunda pasta é gerada pelo
-   pipeline e seus arquivos são sobrescritos.
+3. Se a imagem é manual, confirme que está em `data/assets/<slug>/`
+   (não em `site/normas/<slug>/media/`). O pipeline copia o conteúdo
+   dessas duas origens para `site/normas/<slug>/media/`; arquivos
+   nessa pasta que não vierem de nenhuma das duas são tratados como
+   órfãos e perguntados antes de apagar.
 
 ### Aviso sobre arquivos órfãos
 
 **Sintoma.** Log:
 
 ```
-⚠  arquivos em site/normas/nbc-tg-25/media não serão regenerados:
-     - arvore-decisao.svg
-   Apagar esses arquivos? [s/N]
+  ⚠  arquivos em site/normas/nbc-tg-25/media não serão regenerados:
+       - arvore-decisao.svg
+     Apagar esses arquivos? [s/N]
 ```
 
 **Causa.** Existe um arquivo em `site/normas/<slug>/media/` que não
@@ -407,8 +416,8 @@ O build geral recalcula os links em todas as normas.
 
 ### Página de pendentes vazia
 
-**Sintoma.** `site/pendente.html` mostra "Nenhuma norma pendente no
-catálogo", mesmo havendo normas não convertidas.
+**Sintoma.** `site/normas/pendente.html` mostra "Nenhuma norma
+pendente no catálogo", mesmo havendo normas não convertidas.
 
 **Causa.** As normas não convertidas não estão catalogadas. A página
 é gerada a partir do catálogo, não do que existe em `site/`.

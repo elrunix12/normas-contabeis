@@ -1,14 +1,8 @@
-/* Alternância de tema. Aplica antes do render pra evitar flash. */
+/* Alternância de tema. O estado inicial (data-tema) é aplicado inline no
+   <head> pra evitar flash; aqui fica só a interação do botão. */
 (function () {
   const CHAVE = "tema-nbc";
   const html = document.documentElement;
-
-  try {
-    const salvo = localStorage.getItem(CHAVE);
-    if (salvo === "claro" || salvo === "escuro") {
-      html.setAttribute("data-tema", salvo);
-    }
-  } catch (e) { /* localStorage bloqueado, ignora */ }
 
   document.addEventListener("DOMContentLoaded", () => {
     const btn = document.querySelector('[data-action="toggle-tema"]');
