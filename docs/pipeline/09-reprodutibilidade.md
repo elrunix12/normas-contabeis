@@ -135,6 +135,8 @@ as saídas" adiante.
 - `pipeline.py` — o script de build.
 - `requirements.txt` — dependências Python.
 - `catalogo.json` — catálogo de normas.
+- `Containerfile` — receita da imagem de reprodutibilidade.
+- `podman-pipeline.sh` — wrapper que executa o pipeline em container.
 
 **Entradas manuais do pipeline:**
 
@@ -154,6 +156,7 @@ as saídas" adiante.
 - `sobre.html` — página Sobre (raiz).
 - `faq.html` — página FAQ (raiz).
 - `busca.html` — página de busca (raiz).
+- `wiki.html` — página da wiki (raiz).
 
 **Documentação:**
 
@@ -243,21 +246,131 @@ O `verify` detecta divergências, mas não as classifica. Se o hash
 mudou, é preciso investigar se foi por mudança intencional ou por
 alteração de ambiente.
 
+## Reprodutibilidade em container
+
+O jeito mais confiável de garantir um ambiente idêntico é executar o
+pipeline dentro de um container. O repositório traz dois arquivos
+para isso:
+
+- **`Containerfile`** — receita da imagem: `debian:13.8-slim` com
+  digest fixo, versões exatas de LibreOffice e Pandoc, Python 3.13
+  do Debian, venv em `/opt/venv` com as bibliotecas de
+  `requirements.txt`.
+- **`podman-pipeline.sh`** — wrapper que constrói a imagem (se
+  necessário) e executa o pipeline dentro dela.
+
+### Por que container
+
+O ambiente do host tem variáveis que mudam a saída:
+LibreOffice (a conversão `.doc → .docx` muda entre versões),
+Pandoc, locale, timezone, versão do Python, bibliotecas Python.
+Fixar tudo isso no host é frágil. O container fixa de uma vez.
+
+Além do isolamento, o `Containerfile` define variáveis de ambiente
+que afetam a saída:
+
+- `LC_ALL=C`, `LANG=C` — locale neutro (o conteúdo em português das
+  normas vem dos `.doc` originais, não do locale).
+- `TZ=UTC` — timezone neutro.
+- `SOURCE_DATE_EPOCH=0` — timestamp fixo, para ferramentas que gravam
+  datas em metadata.
+- `PYTHONHASHSEED=0` — ordem de iteração determinística no Python.
+
+### Como usar
+
+Na raiz do projeto:
+
+```bash
+chmod +x podman-pipeline.sh   # só na primeira vez
+
+./podman-pipeline.sh fetch
+./podman-pipeline.sh convert
+./podman-pipeline.sh build
+./podman-pipeline.sh verify
+```
+
+O script aceita os mesmos subcomandos e argumentos que o
+`pipeline.py`:
+
+```bash
+./podman-pipeline.sh build nbc-tg-25
+./podman-pipeline.sh build -y
+./podman-pipeline.sh convert nbc-tg-25
+```
+
+Na primeira execução, o script constrói a imagem (baixa ~500–700 MB
+de pacotes; leva alguns minutos). Nas execuções seguintes, reutiliza
+a imagem. Se `Containerfile` ou `requirements.txt` mudarem de
+conteúdo, o script pergunta se quer reconstruir.
+
+### O que o container garante
+
+- **Versões fixas**: LibreOffice, Pandoc e Python são os do Debian
+  13.8 com versões pinadas no `Containerfile`. Não dependem do que
+  está instalado no host.
+- **Locale e timezone**: `C` e `UTC`.
+- **Imagem base**: digest `sha256:…` fixo — a mesma base em qualquer
+  host que construa a imagem.
+- **Ambiente Python isolado**: venv em `/opt/venv` dentro do
+  container, com as dependências de `requirements.txt`. O `venv/`
+  do host é ignorado quando o pipeline roda em container.
+
+### O que o container **não** garante
+
+- **`requirements.txt` usa versões mínimas** (`requests>=2.31`,
+  `beautifulsoup4>=4.12`, `PyYAML>=6.0`). Cada `podman build` pode
+  baixar versões mais novas das bibliotecas Python.
+- **Pacotes do Debian pinados** (LibreOffice e Pandoc): se a versão
+  pinada sair do repositório Debian (por exemplo, atualização de
+  segurança), o `apt-get install` falha. É necessário ajustar o
+  `Containerfile`.
+- **Imagem base**: o digest fixo impede mudança silenciosa da imagem
+  base, mas se quiser aplicar atualizações de segurança da base, é
+  preciso atualizar o digest manualmente.
+- **Arquivos em `data/raw/`**: como não são versionados, o `fetch`
+  depende do CFC manter os arquivos disponíveis nas URLs de
+  `catalogo.json`.
+
+### Relação com o `venv/` do host
+
+São dois ambientes independentes:
+
+- **`venv/` no host** — usado se você rodar `python pipeline.py …`
+  diretamente no host (sem container).
+- **`/opt/venv` no container** — usado automaticamente quando você
+  roda `./podman-pipeline.sh …`.
+
+Quando o pipeline roda em container, o `venv/` do host é montado em
+`/work/venv` (via volume) mas **não é usado** — o `PATH` dentro do
+container aponta para `/opt/venv/bin`.
+
+Você pode apagar o `venv/` do host se só for usar o container.
+
 ## Verificação externa
 
-Um terceiro pode reproduzir a build da seguinte forma.
+Um terceiro pode reproduzir a build de duas formas.
+
+### Com container (recomendado)
+
+1. Clonar o repositório.
+2. Ter Podman instalado.
+3. Rodar `./podman-pipeline.sh build` — o script constrói a imagem
+   com as versões fixas e executa o pipeline.
+4. Rodar `./podman-pipeline.sh verify`.
+
+Se tudo passar, o conteúdo publicado corresponde ao que a imagem
+produz — com as versões documentadas no `Containerfile`.
+
+### Sem container (ambiente próprio)
 
 1. Clonar o repositório.
 2. Instalar as dependências conforme
    [02-instalacao.md](02-instalacao.md).
 3. Rodar `python pipeline.py verify` — confere os hashes dos HTMLs
-   publicados em `site/` contra `data/manifest.json`. Se todos
-   passam, o conteúdo publicado corresponde aos hashes registrados.
+   publicados em `site/` contra `data/manifest.json`.
 4. (Opcional) Rodar `python pipeline.py fetch` para baixar os `.doc`
    de novo. Este passo depende de o CFC manter os arquivos
-   disponíveis nas URLs registradas em `catalogo.json`. Se os
-   `.doc` remotos não mudaram desde a última build, os hashes de
-   `raw/<slug>` no manifesto continuam válidos.
+   disponíveis nas URLs registradas em `catalogo.json`.
 
 Para verificar a **fidelidade da conversão** (não só dos HTMLs
 finais):
@@ -273,15 +386,3 @@ finais):
 Divergências nos hashes de `bruto/` indicam diferenças de versão do
 LibreOffice ou do Pandoc. Divergências em `site/` indicam diferenças
 no pipeline ou nos overrides.
-
-## Observação sobre versões
-
-O manifesto registra hashes, não versões das ferramentas. Se um
-terceiro usa uma versão diferente de LibreOffice ou Pandoc, os hashes
-do HTML bruto provavelmente vão divergir. Os hashes do HTML final
-podem ou não divergir, dependendo do que a diferença de versão afeta.
-
-Para auditoria estrita, o ideal é registrar as versões usadas. Isso
-não é feito atualmente. Se necessário, é possível adicionar um campo
-de metadados no manifesto, com as versões de `python`, `soffice` e
-`pandoc` no momento da build.
