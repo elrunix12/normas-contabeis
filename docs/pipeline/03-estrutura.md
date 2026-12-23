@@ -1,4 +1,3 @@
-```markdown
 # 03 — Estrutura
 
 Este arquivo descreve a organização dos diretórios e arquivos do
@@ -153,7 +152,7 @@ Quando o pipeline roda em container (via `podman-pipeline.sh`), o
 container tem o seu próprio venv em `/opt/venv`. Você pode apagar o
 `venv/` do host se só for usar o container.
 
-## Regra de ouro
+## Observação
 
 Edita-se manualmente apenas o que está listado em "Arquivos de
 conteúdo editados manualmente". Todo o resto é gerado pelo pipeline.

@@ -195,7 +195,7 @@ Dentro de `data/`, o pipeline espera (ou cria):
   (manual). Usados pelo pipeline em todas as páginas geradas.
 - `data/manifest.json` — hashes para verificação (gerado).
 
-Dentro de `site/`, o pipeline gera (mas não versiona):
+Dentro de `site/`, o pipeline gera:
 
 - `site/normas/<slug>/index.html` e `site/normas/<slug>/media/`.
 - `site/normas/pendente.html` e `site/normas/todas.html`.
