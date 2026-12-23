@@ -118,37 +118,45 @@ Mais detalhes sobre as decisões de acessibilidade estão em
 ├── faq.html                página FAQ (manual)
 ├── busca.html              página de busca (manual)
 ├── wiki.html               wiki com a documentação (manual)
-├── catalogo.json           catálogo de normas
-├── pipeline.py             script de conversão e build
-├── requirements.txt        dependências Python
+├── catalogo.json           catálogo de normas (manual)
+├── requirements.txt        dependências Python (manual)
+├── pipeline.py             o script de build (manual)
+├── Containerfile           receita da imagem de reprodutibilidade (manual)
+├── podman-pipeline.sh      wrapper que executa o pipeline em container (manual)
 │
 ├── data/                   entradas do pipeline
-│   ├── raw/                .doc originais baixados do CFC (não versionado)
-│   ├── overrides/          regras de correção por norma
-│   ├── assets/             imagens manuais, por norma
-│   ├── layout/             parciais de layout (header, footer)
+│   ├── raw/                .doc baixados do CFC (não versionado)
+│   ├── overrides/          regras por norma (manual)
+│   ├── assets/             imagens manuais, por norma (manual)
+│   ├── layout/             parciais de layout (manual)
+│   │   ├── header.html
+│   │   └── footer.html
 │   ├── bruto/              HTML cru do Pandoc (descartável)
-│   └── manifest.json       hashes de verificação
+│   └── manifest.json       hashes de verificação (gerado)
 │
 ├── site/                   saída do pipeline + assets manuais
-│   ├── normas/             uma pasta por norma
-│   │   ├── <slug>/         index.html + media/
-│   │   ├── pendente.html   normas não convertidas (gerado)
-│   │   └── todas.html      lista completa (gerado)
-│   ├── css/                folhas de estilo
-│   ├── js/                 scripts do site
-│   ├── img/                ícones e imagens
-│   ├── indice-busca.json   índice consumido pela busca
-│   └── dicionario.json     glossário global
+│   ├── normas/             uma pasta por norma (gerado)
+│   │   ├── <slug>/
+│   │   │   ├── index.html
+│   │   │   └── media/
+│   │   ├── pendente.html
+│   │   └── todas.html
+│   ├── css/                folhas de estilo (manual)
+│   ├── js/                 scripts do site (manual)
+│   ├── img/                ícones e imagens (manual)
+│   ├── indice-busca.json   índice consumido pela busca (gerado)
+│   └── dicionario.json     glossário (manual)
 │
-└── docs/                   documentação
-    └── pipeline/           manual do pipeline
+├── docs/                   este manual
+│   └── pipeline/
+│
+└── venv/                   ambiente virtual Python (não versionado)
 ```
 
 ## Como rodar o pipeline
 
 Se você só quer ler o site publicado, não precisa disto — basta
-abrir os HTMLs (ou servir `site/` com qualquer servidor estático).
+abrir os HTMLs (ou servir `site/` com qualquer servidor estático) ou acessar o site [aqui](https://elrunix12.github.io/normas-contabeis/).
 Esta seção é para quem quer regerar **o conteúdo normativo** do
 site a partir dos arquivos originais do CFC.
 

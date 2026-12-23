@@ -1,3 +1,4 @@
+```markdown
 # 03 — Estrutura
 
 Este arquivo descreve a organização dos diretórios e arquivos do
@@ -12,9 +13,12 @@ manualmente e arquivos gerados pelo pipeline.
 ├── sobre.html              página Sobre (manual)
 ├── faq.html                página FAQ (manual)
 ├── busca.html              página de busca (manual)
+├── wiki.html               wiki com a documentação (manual)
 ├── catalogo.json           catálogo de normas (manual)
-├── requirements.txt        dependências Python
-├── pipeline.py             o script de build
+├── requirements.txt        dependências Python (manual)
+├── pipeline.py             o script de build (manual)
+├── Containerfile           receita da imagem de reprodutibilidade (manual)
+├── podman-pipeline.sh      wrapper que executa o pipeline em container (manual)
 │
 ├── data/                   entradas do pipeline
 │   ├── raw/                .doc baixados do CFC (não versionado)
@@ -28,7 +32,7 @@ manualmente e arquivos gerados pelo pipeline.
 │
 ├── site/                   saída do pipeline + assets manuais
 │   ├── normas/             uma pasta por norma (gerado)
-│   │   ├── <slug>/         pasta de determinada norma (ex.: nbc-tg-15)
+│   │   ├── <slug>/
 │   │   │   ├── index.html
 │   │   │   └── media/
 │   │   ├── pendente.html
@@ -39,8 +43,8 @@ manualmente e arquivos gerados pelo pipeline.
 │   ├── indice-busca.json   índice consumido pela busca (gerado)
 │   └── dicionario.json     glossário (manual)
 │
-├── docs/                   manual
-│   └── pipeline/           este manual
+├── docs/                   este manual
+│   └── pipeline/
 │
 └── venv/                   ambiente virtual Python (não versionado)
 ```
@@ -58,6 +62,8 @@ São mantidos à mão:
 - `faq.html` — página de perguntas frequentes.
 - `busca.html` — página de busca. Consome `site/indice-busca.json` e
   referencia `site/js/busca.js`.
+- `wiki.html` — página da wiki. Renderiza os documentos de
+  `docs/pipeline/` e o `README.md`, com busca por substring.
 
 **Catálogo e glossário:**
 
@@ -93,11 +99,20 @@ São mantidos à mão:
   geradas. Contém o `{{BASE}}` como placeholder de caminho relativo.
 - `data/layout/footer.html` — rodapé comum a todas as páginas geradas.
 
-**Código e documentação:**
+**Código, configuração e documentação:**
 
 - `pipeline.py` — o script de build.
 - `requirements.txt` — dependências Python.
+- `Containerfile` — receita da imagem de reprodutibilidade: base
+  Debian 13.8-slim com digest fixo, versões pinadas de LibreOffice e
+  Pandoc, venv em `/opt/venv` com as bibliotecas de
+  `requirements.txt`. Ver [09-reprodutibilidade.md](09-reprodutibilidade.md),
+  seção "Reprodutibilidade em container".
+- `podman-pipeline.sh` — wrapper que constrói a imagem (se
+  necessário) e executa o pipeline dentro dela. Aceita os mesmos
+  subcomandos e argumentos que o `pipeline.py`.
 - `docs/` — este manual.
+- `README.md` — apresentação do repositório.
 
 ## Arquivos e diretórios gerados
 
@@ -128,12 +143,17 @@ regenerados.
 
 ## `venv/`
 
-Ambiente virtual Python. Não faz parte do repositório — deve ser
-adicionado ao `.gitignore`. Contém as bibliotecas instaladas via
+Ambiente virtual Python do host. Não faz parte do repositório — deve
+ser adicionado ao `.gitignore`. Contém as bibliotecas instaladas via
 `pip`. Pode ser apagado e recriado a qualquer momento seguindo o
 procedimento descrito em [02-instalacao.md](02-instalacao.md).
 
-## Observação
+Quando o pipeline roda em container (via `podman-pipeline.sh`), o
+`venv/` do host é montado em `/work/venv` mas **não é usado** — o
+container tem o seu próprio venv em `/opt/venv`. Você pode apagar o
+`venv/` do host se só for usar o container.
+
+## Regra de ouro
 
 Edita-se manualmente apenas o que está listado em "Arquivos de
 conteúdo editados manualmente". Todo o resto é gerado pelo pipeline.
@@ -143,10 +163,6 @@ Se um arquivo dentro de `data/raw/`, `data/bruto/` ou
 arquivo. Ela deve ser feita no override correspondente, ou no
 pipeline, dependendo do caso. A edição direta é desfeita na execução
 seguinte.
-
-As exceções dentro de `site/` são `site/dicionario.json`,
-`site/css/`, `site/js/` e `site/img/`, que são mantidos à mão por
-serem consumidos apenas pelo site.
 
 Exceção parcial: nas páginas estáticas da raiz (`index.html`,
 `sobre.html`, `faq.html`, `busca.html`, `wiki.html`), os blocos

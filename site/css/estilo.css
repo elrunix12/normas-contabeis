@@ -580,7 +580,7 @@ a.ancora-item:focus-visible::after {
   margin-block-start: var(--espaco-6);
   border-block-start: 1px solid var(--border);
   background-color: var(--bg-subtle);
-  padding-block: var(--espaco-5);
+  padding: 12px 0;
   font-size: 0.9rem;
   color: var(--fg-secondary);
 }
@@ -589,23 +589,13 @@ a.ancora-item:focus-visible::after {
   max-width: 60rem;
   margin-inline: auto;
   padding-inline: var(--espaco-4);
+  text-align: center;
 }
 
-.site-footer p {
-  margin-block: var(--espaco-2);
-}
-
-/* Reduz o espaçamento interno (altura) do footer */
-.site-footer {
-  padding: 12px 0;
-}
-
-/* Remove ou diminui as margens padrão dos parágrafos internos */
 .site-footer-conteudo p {
-  margin: 0 0 4px 0;
+  margin: 0 0 4px;
 }
 
-/* Se houver apenas um parágrafo ou quiser zerar a margem do último */
 .site-footer-conteudo p:last-child {
   margin-bottom: 0;
 }
