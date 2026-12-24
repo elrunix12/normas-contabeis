@@ -1,4 +1,4 @@
-# Normas Brasileiras de Contabilidade
+# Summarium
 
 Um site para consultar as Normas Brasileiras de Contabilidade (NBCs) em HTML, com navegação entre itens e normas, busca integrada e recursos de leitura.
 
